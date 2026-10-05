@@ -1,0 +1,170 @@
+---
+title: "Coverage Data analysis"
+author: "Claudia Campanini"
+date: '`r Sys.Date()`'
+output:
+  word_document:
+    toc: true
+  html_document:
+    toc: true
+    number_sections: true
+  pdf_document:
+    toc: true
+editor_options:
+  markdown:
+    wrap: 72
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = TRUE, tidy = "styler"
+)
+```
+
+# SETUP 
+
+LOAD LIBRARIES
+
+```{r, show = F}
+library(here)
+library(dplyr)
+library(ggplot2)
+library(readxl)   # to import excel data sets
+library(magrittr)
+library(stringr) #many data wrangling functions
+library(readxl)
+```
+
+
+# IMPORT DATASHEETS FOR EACH SITE IN A SINGLE LIST OF LISTS
+
+```{r}
+coverage_extracted <- list.files(path = here("Photoquadrats","Data","1-Data-Annotations_w_summary"),
+             pattern = "*.xlsx",
+             full.names =T) %>%  
+  sapply(rio::import_list, #rio package needed
+         simplify = F, 
+         USE.NAMES = T) 
+
+
+names(coverage_extracted) = str_remove_all(names(coverage_extracted),
+                                           paste(c("C:/Users/claud/Documents/COMUNE/STUDIO_LAVORO/Data_analysis/Projects/PhD_functional_coralligenous/Photoquadrats/Data/1-Data-Annotations_w_summary/","_cov_data.xlsx"), 
+                                                 collapse = "|"))
+```
+
+
+# Create a data frame with mean coverage per taxonomic unit per transect
+
+```{r}
+avg_cov_transect <- list()
+for (i in names(coverage_extracted)) {
+  avg_cov_transect[[i]] <- as.data.frame(cbind(coverage_extracted[[i]][["Summary_by_class"]]$Class,
+                             coverage_extracted[[i]][["Summary_by_class"]]$`Mean Coverage (%)`))
+  names(avg_cov_transect[[i]]) <- c("Label","Mean_cov_perc")
+  avg_cov_transect[[i]][[1]] <- as.factor(avg_cov_transect[[i]][[1]])
+  avg_cov_transect[[i]][[2]] <- as.numeric(avg_cov_transect[[i]][[2]])
+}
+rm(i)
+```
+
+
+```{r}
+library(dplyr)
+library(purrr)
+library(tidyr)
+
+merged_avg_cov_transect <- avg_cov_transect %>%
+  purrr::imap(~ rename(.x, !!.y := Mean_cov_perc)) %>%   # rename coverage column to transect name
+  purrr::reduce(full_join, by = "Label") %>%    # merge all transects
+  mutate(across(where(is.numeric), ~tidyr::replace_na(., 0)))
+```
+
+```{r}
+sort(levels(merged_avg_cov_transect$Label))
+```
+
+
+```{r}
+writexl::write_xlsx(list(env_tot,realms, prov_tot, prov_per_record_df, ecoreg_tot, ecoreg_per_record_df),
+           here("Extracted_data_analysis","global","Output-Transformed_data","geographical_distribution_summary.xlsx"))
+```
+
+
+```{r}
+write.csv(as.vector(sort(levels(merged_avg_cov_transect$Taxonomic_unit))), here("labels.csv"),row.names = FALSE)
+```
+
+# TAXONOMIC DIVERSITY ANALYSIS
+
+```{r}
+labels_groups <-read_excel(here("Photoquadrats","Data","labels_groups.xlsx"))
+str(labels_groups)
+```
+
+
+```{r}
+grouped_merged_avg_cov_transect <- 
+  left_join(merged_avg_cov_transect, labels_groups, by = 'Label') %>% 
+  mutate(across(where(is.numeric), ~tidyr::replace_na(., 0)))
+```
+
+
+```{r}
+group_cov_transect <- grouped_merged_avg_cov_transect %>%
+  group_by(`Group name`) %>%
+  summarise(
+    across(where(is.numeric), ~ sum(.x, na.rm = TRUE)),
+    .groups = "drop"
+  ) %>%
+  mutate(
+    across(
+      -`Group name`,
+      ~ .x / sum(.x) * 100
+    )
+  )
+
+```
+
+```{r}
+group_cov_transect_long <- group_cov_transect %>%
+  pivot_longer(
+    cols = -`Group name`,
+    names_to = "Transect",
+    values_to = "Coverage"
+  )
+```
+
+
+
+```{r}
+library(ggplot2)
+
+ggplot(group_cov_transect_long,
+       aes(x = Transect,
+           y = Coverage,
+           fill = `Group name`)) +
+  geom_col() +
+  labs(
+    x = "Transect",
+    y = "Coverage (%)",
+    fill = "Group"
+  ) +
+  theme_bw() +
+  theme(
+    axis.text.x = element_text(angle = 45, hjust = 1)
+  )
+```
+
+# Session info
+
+```{r}
+sessionInfo()
+```
+
+# References
+
+```{r}
+library(report)
+report(sessionInfo())
+```
+
