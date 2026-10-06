@@ -1113,7 +1113,7 @@
     },
     {
       "confidence": 0.45292365550994873,
-      "label": "Dead encrusting calcified Rhodophyta",
+      "label": "Dead Encrusting calcified Rhodophyta",
       "points": [
         [
           2649.0,
@@ -3165,7 +3165,7 @@
       "mask": null
     },
     {
-      "label": "Dead encrusting calcified Rhodophyta",
+      "label": "Dead Encrusting calcified Rhodophyta",
       "points": [
         [
           2393.7368421052633,
@@ -3889,7 +3889,7 @@
       "mask": null
     },
     {
-      "label": "Dead encrusting calcified Rhodophyta",
+      "label": "Dead Encrusting calcified Rhodophyta",
       "points": [
         [
           2251.5,
