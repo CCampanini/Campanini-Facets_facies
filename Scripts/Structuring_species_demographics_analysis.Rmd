@@ -1,0 +1,959 @@
+---
+title: "Structuring species demographics"
+author: "Claudia Campanini"
+date: '`r Sys.Date()`'
+output:
+  word_document:
+    toc: true
+  html_document:
+    toc: true
+    number_sections: true
+  pdf_document:
+    toc: true
+editor_options:
+  markdown:
+    wrap: 72
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = TRUE, tidy = "styler"
+)
+```
+
+# Library
+
+LOAD LIBRARIES
+
+```{r, show = F}
+library(here)
+library(dplyr)
+library(ggplot2)
+library(readxl)   # to import excel data sets
+library(magrittr)
+library(stringr) #many data wrangling functions
+library(readxl)
+```
+
+# Data preparation
+
+```{r}
+ss_raw <-read_excel(here("Data","Structuring_species_demographic.xlsx"))
+str(ss_raw)
+```
+
+```{r}
+plot_data <- ss_raw %>%
+  group_by(Area, Abbr, Transect, Species, `Class Size`) %>%
+  summarise(
+    N = n(),
+    .groups = "drop"
+  ) %>%
+  group_by(Area, Abbr, Species, `Class Size`) %>%
+  summarise(
+    Mean_N = mean(N),
+    SE = sd(N) / sqrt(n()),
+    .groups = "drop"
+  )
+```
+
+# Density
+
+```{r}
+SS_dens_transect_last <- ss_raw %>%
+      filter(
+    Species %in% c(
+      "Paramuricea clavata",
+      "Eunicella cavolini",
+      "Eunicella singularis",
+      "Leptogorgia sarmentosa",
+      "Corallium rubrum",
+      "Axinella polypoides")
+    ) %>%
+  count(
+    Area,
+    Abbr,
+    Transect,
+    Species,
+    name = "Abundance"
+  ) %>%
+  mutate(
+    Density = round(Abundance / 15, 2)
+  )
+```
+
+
+```{r}
+species_cols <- c("Paramuricea clavata" = "maroon",
+                  "Eunicella cavolini" = "orange",
+                  "Eunicella singularis" = "lightyellow3",
+                  "Leptogorgia sarmentosa"= "salmon2",
+                  "Corallium rubrum" = "#FF4040",
+                  "Axinella polypoides" = "yellow2")
+```
+
+
+
+```{r}
+library(ggplot2)
+library(ggh4x)
+
+ggplot(
+  SS_dens_transect_last,
+  aes(
+    x = factor(Transect),
+    y = Density,
+    fill = Species
+  )
+) +
+  geom_col() +
+  facet_nested(
+    ~ Area + Abbr,
+    scales = "free_x",
+    space = "free_x"
+  ) +
+  labs(
+    x = "Transect",
+    y = expression(Density~(ind.~m^-2)),
+    fill = "Species"
+  ) +scale_fill_manual(values = species_cols,
+                      drop = FALSE)+
+  theme_bw() +
+  theme(
+    axis.text.x = element_text(angle = 45, hjust = 1),
+    strip.background = element_rect(fill = "grey95"),
+    legend.text = element_text(face = "italic")
+  )
+```
+```{r}
+SS_dens_transect <- ss_raw %>%
+    filter(
+    Species %in% c(
+      "Paramuricea clavata",
+      "Eunicella cavolini",
+      "Eunicella singularis",
+      "Leptogorgia sarmentosa",
+      "Corallium rubrum",
+      "Axinella polypoides"
+    )
+  ) %>%
+  count(
+    Abbr,
+    Transect,
+    Species,
+    name = "Abundance"
+  ) %>%
+  mutate(
+    Density = round(Abundance / 15, 2)
+  )
+library(tidyr)
+
+dens_transect <- ss_raw %>%
+      filter(
+    Species %in% c(
+      "Paramuricea clavata",
+      "Eunicella cavolini",
+      "Eunicella singularis",
+      "Leptogorgia sarmentosa",
+      "Corallium rubrum",
+      "Axinella polypoides")
+    ) %>%
+  count(
+    Area,
+    Abbr,
+    Transect,
+    Species,
+    name = "Abundance"
+  ) %>%
+  tidyr::complete(
+    Area,
+    Abbr,
+    Transect,
+    Species,
+    fill = list(Abundance = 0)
+  ) %>%
+  mutate(
+    Density = Abundance / 15
+  )
+```
+
+
+
+```{r}
+ggplot(
+  SS_dens_transect_last,
+  aes(
+    x = factor(Transect),
+    y = Density,
+    fill = Species
+  )
+) +
+  geom_col() +
+  facet_wrap(~ Abbr, scales = "free_x") +
+  labs(
+    x = "Transect",
+    y = expression(paste("Density (individual/colony ", m^{-2}, ")")),
+    fill = "Species"
+  ) +
+  scale_fill_manual(values = species_cols,
+                      drop = FALSE)+
+  theme_bw() +
+  theme(
+    legend.text = element_text(face = "italic"),
+    axis.text.x = element_text(
+      angle = 45,
+      hjust = 1
+    )
+  )
+```
+
+
+```{r}
+main_ss <- c(
+  "Paramuricea clavata",
+  "Eunicella cavolini",
+  "Eunicella singularis",
+  "Leptogorgia sarmentosa",
+  "Corallium rubrum",
+  "Axinella polypoides"
+)
+
+SS_dens_transect_last$Species <- factor(
+  SS_dens_transect_last$Species,
+  levels = main_ss
+)
+make_plot <- function(area_name){
+  
+  ggplot(
+    filter(SS_dens_transect_last, Area == area_name),
+    aes(
+      x = factor(Transect),
+      y = Density,
+      fill = Species
+    )
+  ) +
+    geom_col() +
+    facet_wrap(~Abbr, scales = "free_x") +
+    scale_fill_manual(values = species_cols,
+                      limits = main_ss,
+                      drop = FALSE)+
+    labs(title = area_name) +
+    theme_bw()+
+      theme(
+    axis.title.x = element_blank(),
+    legend.text = element_text(face = "italic")
+    )
+  
+}
+
+p_lig <- make_plot("Liguria")
+p_tos <- make_plot("Toscana")
+p_cat <- make_plot("Catalunya")
+
+ggpubr::ggarrange(
+  p_lig,
+  p_tos,
+  p_cat,
+  ncol = 1,
+  common.legend = T,
+  legend = "right"
+)
+```
+
+# Size classes
+
+## Erect layer (bafflers)
+
+```{r}
+plot_data$Species <- as.factor(plot_data$Species)
+
+plot_data_mainSS <- plot_data %>%
+  filter(
+    Species %in% c(
+      "Paramuricea clavata",
+      "Eunicella cavolini",
+      "Eunicella singularis",
+      "Leptogorgia sarmentosa",
+      "Corallium rubrum",
+      "Axinella polypoides"
+    )
+  )
+```
+
+
+```{r}
+ggplot(plot_data,
+       aes(x = `Class Size`,
+           y = Mean_N,
+           fill = Species)) +
+  geom_col(
+    position = position_dodge(width = 0.9)
+  ) +
+  geom_errorbar(
+    aes(
+      ymin = Mean_N - SE,
+      ymax = Mean_N + SE
+    ),
+    width = 0.2,
+    position = position_dodge(width = 0.9)
+  ) +
+  facet_wrap(~Abbr) +
+  labs(
+    x = "Size class",
+    y = "Mean abundance per transect"
+  ) +
+  theme_bw()
+```
+
+```{r}
+ggplot(plot_data_mainSS,
+       aes(x = `Class Size`,
+           y = Mean_N,
+           fill = Species)) +
+  geom_col(
+    position = position_dodge(width = 0.9)
+  ) +
+  geom_errorbar(
+    aes(
+      ymin = Mean_N - SE,
+      ymax = Mean_N + SE
+    ),
+    width = 0.2,
+    position = position_dodge(width = 0.9)
+  ) +
+  facet_wrap(~Abbr) +
+  labs(
+    x = "Size class",
+    y = "Mean abundance per transect"
+  ) +
+  theme_bw()
+```
+
+```{r}
+ggplot(subset(plot_data_mainSS,plot_data_mainSS$Abbr == "PL"),
+       aes(x = `Class Size`,
+           y = Mean_N,
+           fill = Species)) +
+  geom_col(
+    position = position_dodge(width = 0.9)
+  ) +
+  geom_errorbar(
+    aes(
+      ymin = Mean_N,
+      ymax = Mean_N + SE
+    ),
+    width = 0.2,
+    position = position_dodge(width = 0.9)
+  ) +
+  facet_wrap(~Abbr) +
+  labs(
+    x = "Size class",
+    y = "Mean abundance per transect"
+  ) +
+  theme_bw()
+```
+
+## Intermediate layer (secondary binders and bafflers)
+
+```{r}
+intermediate <- ss_raw %>%
+  filter(Species %in% c(
+      "Myriapora truncata",
+      "Pentapora fascialis",
+      "Axinella damicornis",
+      "Agelas oroides",
+      "Irciniidae",
+      "Branching bryozoa",
+      "Sarcotragus foetidus",
+      "Axinella sp.")
+      )
+
+intermediate_labels <- c(
+  expression(italic("Myriapora truncata")),
+  expression(italic("Pentapora fascialis")),
+  expression(italic("Axinella damicornis")),
+  expression(italic("Agelas oroides")),
+  "Irciniidae",
+  "Branching bryozoa",
+  expression(italic("Sarcotragus foetidus")),
+  expression(italic("Axinella sp."))
+)
+
+RColorBrewer::brewer.pal(8, "Set2")
+
+intermediate_colors <- c(palette()
+# [1] "black"     "#DF536B"   "#61D04F"   "#2297E6"   "#28E2E5"   "#CD0BBC"   "#F5C710"   "gray62"
+)
+```
+
+
+```{r}
+library(ggbeeswarm)
+ggplot(
+  intermediate,
+  aes(
+    x = Species,
+    y = Height,
+    fill = Species,
+    color = Species
+  )
+) +
+  geom_beeswarm(
+    cex = 0.8,
+    alpha = 0.7,
+    size = 1.2
+  ) +
+  geom_boxplot(
+    width = 0.2,
+    outlier.shape = NA,
+    alpha = 0.3,
+    color = "black"
+  )+
+  ggh4x::facet_nested(
+    ~ Area + Abbr,
+    scales = "free_x",
+    space = "free_x"
+  ) +
+  scale_fill_manual(
+  values = RColorBrewer::brewer.pal(8, "Set2")
+,
+  labels = intermediate_labels,
+  drop = FALSE
+) +
+scale_color_manual(
+  values = RColorBrewer::brewer.pal(8, "Set2")
+,
+  labels = intermediate_labels,
+  drop = FALSE
+)+
+  theme_bw()+  
+  theme(
+    axis.title.x = element_blank(),
+    axis.text.x = element_blank(),
+    axis.ticks.x = element_blank(),
+    legend.position = "bottom"
+  )
+```
+
+Add sample size labels (i.e. N of individual/colony)
+
+```{r}
+intermediate_n_site_labs <- intermediate %>%
+  group_by(Area, Abbr, Species) %>%
+  summarise(
+    n = n(),
+    ymax = max(Height, na.rm = TRUE),
+    .groups = "drop"
+  )
+```
+
+
+```{r}
+ggplot(
+  intermediate,
+  aes(
+    x = Species,
+    y = Height,
+    fill = Species,
+    color = Species
+  )
+) +
+  geom_beeswarm(
+    cex = 0.8,
+    alpha = 0.5,
+    size = 1.2
+  ) +
+  geom_boxplot(
+    width = 0.2,
+    outlier.shape = NA,
+    alpha = 0.3,
+    color = "black"
+  )+
+  ggh4x::facet_nested(
+    ~ Area + Abbr,
+    scales = "free_x",
+    space = "free_x"
+  ) +
+  scale_fill_manual(values = RColorBrewer::brewer.pal(8, "Set2"),
+                     labels = intermediate_labels,
+                      drop = FALSE)+
+  scale_color_manual(values = RColorBrewer::brewer.pal(8, "Set2"),
+                     labels = intermediate_labels,
+                      drop = FALSE)+
+  theme_bw()+  
+  theme(
+    axis.title.x = element_blank(),
+    axis.text.x = element_blank(),
+    axis.ticks.x = element_blank(),
+    legend.position = "bottom"
+  )+
+  geom_text(
+  data = intermediate_n_site_labs,
+  aes(
+    x = Species,
+    y = max(intermediate$Height, na.rm = TRUE) * 1.05,
+    label = paste0("n=", n)
+  ),
+  inherit.aes = FALSE,
+  size = 3,
+  colour = "black"
+)
+```
+
+
+# Erect layer size average
+
+## Erect layer size by species per site
+
+### Half violin + jitter
+
+```{r}
+ss_main <- ss_raw %>%
+  filter(Species %in% c(
+      "Paramuricea clavata",
+      "Eunicella cavolini",
+      "Eunicella singularis",
+      "Leptogorgia sarmentosa",
+      "Corallium rubrum",
+      "Axinella polypoides")
+      )
+
+ggplot(ss_main, aes(x = Species,
+                      y = Height,
+                      fill = Species,
+                      color = Species)
+         ) +
+  gghalves::geom_half_violin(alpha = 0.5,
+              trim = FALSE,
+              side = "r"
+              ) +
+  geom_jitter(
+    width = 0.2,
+    height = 0,
+    size = 1,
+    alpha = 0.6
+  ) +
+  ggh4x::facet_nested(
+    ~ Area + Abbr,
+    scales = "free_x",
+    space = "free_x"
+  ) +
+  scale_fill_manual(values = species_cols,
+                      drop = FALSE)+
+  scale_color_manual(values = species_cols,
+                      drop = FALSE)+
+  theme_bw()+  
+  theme(
+    axis.title.x = element_blank(),
+    axis.text.x = element_blank(),
+    axis.ticks.x = element_blank(),
+    legend.position = "bottom",
+    legend.text = element_text(face = "italic")
+  )
+```
+
+### Half-eye (density + interval) plot (shortcut stat)
+
+```{r}
+library(ggdist)
+
+
+ggplot(
+  ss_main,
+  aes(
+    x = Species,
+    y = Height,
+    fill = Species,
+    color = Species
+  )
+) +
+  ggdist::stat_halfeye(
+    justification = -0.2,
+    .width = 0,
+    alpha = 0.7
+  ) +
+  geom_jitter(
+    width = 0.08,
+    alpha = 0.6,
+    size =0.81
+  ) +
+  ggh4x::facet_nested(
+    ~ Area + Abbr,
+    scales = "free_x",
+    space = "free_x"
+  ) +
+  scale_fill_manual(values = species_cols,
+                      drop = FALSE)+
+  scale_color_manual(values = species_cols,
+                      drop = FALSE)+
+  theme_bw()+  
+  theme(
+    axis.title.x = element_blank(),
+    axis.text.x = element_blank(),
+    axis.ticks.x = element_blank(),
+    legend.position = "bottom",
+    legend.text = element_text(face = "italic")
+  )
+```
+
+### Beeswarm and half eye
+
+```{r}
+ggplot(
+  ss_main,
+  aes(
+    x = Species,
+    y = Height,
+    fill = Species,
+    color = Species
+  )
+) +
+  ggdist::stat_halfeye(
+    justification = -0.2,
+    .width = 0,
+    alpha = 0.7
+  ) +
+  geom_beeswarm(
+    cex = 0.7,
+    alpha = 0.5,
+    size = 0.5
+  ) +
+  ggh4x::facet_nested(
+    ~ Area + Abbr,
+    scales = "free_x",
+    space = "free_x"
+  ) +
+  scale_fill_manual(values = species_cols,
+                      drop = FALSE)+
+  scale_color_manual(values = species_cols,
+                      drop = FALSE)+
+  theme_bw()+  
+  theme(
+    axis.title.x = element_blank(),
+    axis.text.x = element_blank(),
+    axis.ticks.x = element_blank(),
+    legend.position = "bottom",
+    legend.text = element_text(face = "italic")
+  )
+
+```
+
+### Only bee swarm 
+
+```{r}
+ggplot(
+  ss_main,
+  aes(
+    x = Species,
+    y = Height,
+    fill = Species,
+    color = Species
+  )
+) +
+  geom_beeswarm(
+    cex = 0.8,
+    alpha = 0.5,
+    size = 1.2
+  ) +
+  geom_boxplot(
+    width = 0.2,
+    outlier.shape = NA,
+    alpha = 0.3,
+    color = "black"
+  )+
+  ggh4x::facet_nested(
+    ~ Area + Abbr,
+    scales = "free_x",
+    space = "free_x"
+  ) +
+  scale_fill_manual(values = species_cols,
+                      drop = FALSE)+
+  scale_color_manual(values = species_cols,
+                      drop = FALSE)+
+  theme_bw()+  
+  theme(
+    axis.title.x = element_blank(),
+    axis.text.x = element_blank(),
+    axis.ticks.x = element_blank(),
+    legend.position = "bottom",
+    legend.text = element_text(face = "italic")
+  )
+```
+
+Add sample size labels (i.e. N of individual/colony)
+
+```{r}
+n_labels <- ss_main %>%
+  group_by(Area, Abbr, Species) %>%
+  summarise(
+    n = n(),
+    ymax = max(Height, na.rm = TRUE),
+    .groups = "drop"
+  )
+```
+
+
+```{r}
+ggplot(
+  ss_main,
+  aes(
+    x = Species,
+    y = Height,
+    fill = Species,
+    color = Species
+  )
+) +
+  geom_beeswarm(
+    cex = 0.8,
+    alpha = 0.5,
+    size = 1.2
+  ) +
+  geom_boxplot(
+    width = 0.2,
+    outlier.shape = NA,
+    alpha = 0.3,
+    color = "black"
+  )+
+  ggh4x::facet_nested(
+    ~ Area + Abbr,
+    scales = "free_x",
+    space = "free_x"
+  ) +
+  scale_fill_manual(values = species_cols,
+                      drop = FALSE)+
+  scale_color_manual(values = species_cols,
+                      drop = FALSE)+
+  theme_bw()+  
+  theme(
+    axis.title.x = element_blank(),
+    axis.text.x = element_blank(),
+    axis.ticks.x = element_blank(),
+    legend.position = "bottom",
+    legend.text = element_text(face = "italic")
+  )+
+  geom_text(
+  data = n_labels,
+  aes(
+    x = Species,
+    y = max(ss_main$Height, na.rm = TRUE) * 1.05,
+    label = paste0("n=", n)
+  ),
+  inherit.aes = FALSE,
+  size = 3,
+  colour = "black"
+)
+```
+
+
+
+## Average erect layer size  per site
+
+```{r}
+ss_average <- ss_main %>%
+  group_by(Area, Abbr) %>%
+  mutate(Species = "Average") %>%
+  ungroup()
+
+ss_avg_height_site <- bind_rows(
+  ss_main,
+  ss_average
+)
+
+species_order <- c(
+  "Paramuricea clavata",
+  "Eunicella cavolini",
+  "Eunicella singularis",
+  "Leptogorgia sarmentosa",
+  "Corallium rubrum",
+  "Axinella polypoides",
+  "Mean"
+)
+
+ss_avg_height_site$Species <- factor(
+  ss_avg_height_site$Species,
+  levels = species_order
+)
+```
+
+
+```{r}
+species_cols_mean <- c(
+  "Paramuricea clavata"   = "maroon",
+  "Eunicella cavolini"    = "orange",
+  "Eunicella singularis"  = "lightyellow3",
+  "Leptogorgia sarmentosa" = "salmon2",
+  "Corallium rubrum"      = "#FF4040",
+  "Axinella polypoides"   = "yellow",
+  "Mean"               = "black"
+)
+
+ggplot(
+  ss_avg_height_site,
+  aes(
+    x = Species,
+    y = Height,
+    fill = Species,
+    color = Species
+  )
+) +
+  geom_beeswarm(
+    cex = 0.8,
+    alpha = 0.5,
+    size = 1.2
+  ) +
+  geom_boxplot(
+    width = 0.2,
+    outlier.shape = NA,
+    alpha = 0.3,
+    color = "black"
+  )+
+  ggh4x::facet_nested(
+    ~ Area + Abbr,
+    scales = "free_x",
+    space = "free_x"
+  ) +
+  scale_fill_manual(values = species_cols_mean,
+                      drop = FALSE)+
+  scale_color_manual(values = species_cols_mean,
+                      drop = FALSE)+
+  theme_bw()+  
+  theme(
+    axis.title.x = element_blank(),
+    axis.text.x = element_blank(),
+    axis.ticks.x = element_blank(),
+    legend.position = "bottom",
+    legend.text = element_text(face = "italic")
+  )+
+  geom_text(
+  data = n_labels,
+  aes(
+    x = Species,
+    y = ymax + 3,
+    label = paste0("(", n,")")
+  ),
+  inherit.aes = FALSE,
+  size = 3,
+  colour = "black"
+)
+```
+
+```{r}
+species_cols_mean <- c(
+  "Paramuricea clavata"   = "maroon",
+  "Eunicella cavolini"    = "orange",
+  "Eunicella singularis"  = "lightyellow3",
+  "Leptogorgia sarmentosa" = "salmon2",
+  "Corallium rubrum"      = "#FF4040",
+  "Axinella polypoides"   = "yellow",
+  "Mean"               = "black"
+)
+
+ggplot(
+  ss_avg_height_site,
+  aes(
+    x = Species,
+    y = Height,
+    fill = Species,
+    color = Species
+  )
+) +
+  gghalves::geom_half_violin(alpha = 0.5,
+              trim = FALSE,
+              side = "r"
+              ) +
+  geom_boxplot(
+    width = 0.2,
+    outlier.shape = NA,
+    alpha = 0.3,
+    color = "black"
+  )+
+  ggh4x::facet_nested(
+    ~ Area + Abbr,
+    scales = "free_x",
+    space = "free_x"
+  ) +
+  scale_fill_manual(values = species_cols_mean,
+                      drop = FALSE)+
+  scale_color_manual(values = species_cols_mean,
+                      drop = FALSE)+
+  theme_bw()+  
+  theme(
+    axis.title.x = element_blank(),
+    axis.text.x = element_blank(),
+    axis.ticks.x = element_blank(),
+    legend.position = "bottom",
+    legend.text = element_text(face = "italic")
+  )+
+  geom_text(
+  data = n_labels,
+  aes(
+    x = Species,
+    y = ymax + 3,
+    label = paste0("(", n,")")
+  ),
+  inherit.aes = FALSE,
+  size = 3,
+  colour = "black"
+)
+```
+
+
+
+```{r}
+ss_per_site <- ss_main %>%
+  group_by(Area, Abbr) %>%
+  summarise(
+    n = n(),
+    ymax = max(Height, na.rm = TRUE),
+    .groups = "drop"
+  )
+
+ggplot(ss_main,
+       aes(x = Abbr,
+           y = Height,
+           fill = Abbr,
+           color = Abbr)) +
+  geom_beeswarm(
+    cex = 0.8,
+    alpha = 0.5,
+    size = 1.2
+  ) +
+  geom_boxplot(
+    width = 0.2,
+    outlier.shape = NA,
+    alpha = 0.3) +
+  facet_wrap(~ Area, scales = "free_x") +
+  theme_bw()+
+    geom_text(
+  data = ss_per_site,
+  aes(
+    x = Abbr,
+    y = ymax + 7,
+    label = paste0("(", n,")")
+  ),
+  inherit.aes = FALSE,
+  size = 3,
+  colour = "black"
+)
+```
+
+
+# Health status
+
+```{r}
+
+```
+
+
+# Session info
+
+```{r}
+sessionInfo()
+```
+
+# References
+
+```{r}
+library(report)
+report(sessionInfo())
+```
