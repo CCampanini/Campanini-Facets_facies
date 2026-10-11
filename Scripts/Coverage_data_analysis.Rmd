@@ -1,0 +1,349 @@
+---
+title: "Coverage Data analysis"
+author: "Claudia Campanini"
+date: '`r Sys.Date()`'
+output:
+  word_document:
+    toc: true
+  html_document:
+    toc: true
+    number_sections: true
+  pdf_document:
+    toc: true
+editor_options:
+  markdown:
+    wrap: 72
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = TRUE, tidy = "styler"
+)
+```
+
+# SETUP 
+
+LOAD LIBRARIES
+
+```{r, show = F}
+library(here)
+library(dplyr)
+library(ggplot2)
+library(readxl)   # to import excel data sets
+library(magrittr)
+library(stringr) #many data wrangling functions
+library(readxl)
+```
+
+
+# DATA PREPARATION
+
+IMPORT DATASHEETS FOR EACH SITE IN A SINGLE LIST OF LISTS
+
+```{r import coverage_extracted}
+coverage_extracted <- list.files(path = here("Data","1-Photoquadrats-Data-Annotations_w_summary"),
+             pattern = "*.xlsx",
+             full.names =T) %>%  
+  sapply(rio::import_list, #rio package needed
+         simplify = F, 
+         USE.NAMES = T) 
+
+
+names(coverage_extracted) = str_remove_all(names(coverage_extracted),
+                                           paste(c("C:/Users/claud/Documents/COMUNE/STUDIO_LAVORO/Data_analysis/Projects/PhD_functional_coralligenous/Data/1-Photoquadrats-Data-Annotations_w_summary/","_cov_data.xlsx"), 
+                                                 collapse = "|"))
+```
+
+# Create a data frame with mean coverage per taxonomic unit per transect
+
+```{r}
+avg_cov_transect <- list()
+for (i in names(coverage_extracted)) {
+  avg_cov_transect[[i]] <- as.data.frame(cbind(coverage_extracted[[i]][["Summary_by_class"]]$Class,
+                             coverage_extracted[[i]][["Summary_by_class"]]$`Mean Coverage (%)`))
+  names(avg_cov_transect[[i]]) <- c("Label","Mean_cov_perc")
+  avg_cov_transect[[i]][[1]] <- as.factor(avg_cov_transect[[i]][[1]])
+  avg_cov_transect[[i]][[2]] <- as.numeric(avg_cov_transect[[i]][[2]])
+}
+rm(i)
+```
+
+
+```{r}
+library(dplyr)
+library(purrr)
+library(tidyr)
+
+merged_avg_cov_transect <- avg_cov_transect %>%
+  purrr::imap(~ rename(.x, !!.y := Mean_cov_perc)) %>%   # rename coverage column to transect name
+  purrr::reduce(full_join, by = "Label") %>%    # merge all transects
+  mutate(across(where(is.numeric), ~tidyr::replace_na(., 0)))
+```
+
+Import labels_group with taxonomic information
+
+```{r import labels_group with taxonomic information}
+labels_groups <-read_excel(here("Data","labels_groups.xlsx"))
+str(labels_groups)
+```
+
+```{r}
+setdiff(unique(merged_avg_cov_transect$Label), unique(labels_groups$Label))
+```
+NEW ITEMS / LABELS WITH RESPECT TO AI
+
+```{r}
+setdiff(unique(labels_groups$Label), unique(merged_avg_cov_transect$Label))
+```
+
+
+```{r}
+grouped_merged_avg_cov_transect <- 
+  left_join(merged_avg_cov_transect, labels_groups, by = 'Label') %>% 
+  mutate(across(where(is.numeric), ~tidyr::replace_na(., 0)))
+```
+
+Eliminate sampling gears, dark areas, and humans
+
+```{r}
+grouped_merged_avg_cov_transect %<>%
+  filter(`Group name` != "Not applicable")
+
+str(grouped_merged_avg_cov_transect)
+```
+```{r export community matrix}
+write.csv(grouped_merged_avg_cov_transect[,-c(20:23)],
+           file = here("Data","community_matrix.csv")
+           )
+```
+
+# TAXONOMIC ANALYSIS
+
+## Benthic macrocategories
+
+Lump into macrocategories 
+
+```{r}
+macrocategories <- grouped_merged_avg_cov_transect %>%
+  mutate(
+    `Group name` = if_else(
+      `Group name` %in% c(
+        "Crevice",
+        "Non-identifiable / Mixture Complex",
+        "Non-living substrate"
+      ),
+      `Group name`,
+      "Structured community"
+    )
+  )
+```
+
+Recalculate relative cover in %
+
+```{r}
+macrocategories %<>%
+  group_by(`Group name`) %>%
+  summarise(
+    across(where(is.numeric), ~ sum(.x, na.rm = TRUE)),
+    .groups = "drop"
+  ) %>%
+  mutate(
+    across(
+      -`Group name`,
+      ~ .x / sum(.x) * 100
+    )
+  )
+```
+
+```{r}
+macrocategories_long <- macrocategories %>%
+  pivot_longer(
+    cols = -`Group name`,
+    names_to = "Transect",
+    values_to = "Coverage"
+  )
+```
+
+Add site and area columns
+
+```{r}
+macrocategories_long %<>%
+  mutate(Site = str_sub(Transect, end=-2))
+
+macrocategories_long %<>%
+  mutate(Abbr = case_when(Site == 'ElGat' ~ "EG",
+                          Site == "PotadeLlop" ~ "PL",
+                          Site == 'PuntaSecca' ~ "PS",
+                          Site == 'CalaDeiSanti' ~ "CS",
+                          Site == 'PuntaDelFaro' ~ "PF",
+                          Site == 'Gallinara' ~ "GA")
+  )
+
+macrocategories_long %<>%
+  mutate(Area = case_when(Abbr == 'EG' | Abbr == "PL" ~ "Catalunya",
+                          Abbr == 'PS'| Abbr == "CS" ~ "Toscana",
+                          Abbr == 'PF'| Abbr == "GA"  ~ "Liguria")
+  )
+
+macrocategories_long %<>%
+  mutate(TransectN = str_sub(Transect, -1))
+```
+
+Stacked bar plot with relative coverage of the structured community
+
+```{r}
+library(ggh4x)
+
+ggplot(
+  macrocategories_long,
+  aes(
+    x = TransectN,
+    y = Coverage,
+    fill = `Group name`
+  )
+) +
+  geom_col() +
+  ggh4x::facet_nested(
+    ~ Area + Site,
+    scales = "free_x",
+    space = "free_x"
+  ) +
+  labs(
+    x = "Transect",
+    y = "Relative coverage (%)",
+    fill = "Group"
+  ) +
+  theme_bw()+
+  theme(
+    legend.position = "bottom"
+  )
+```
+
+## Structured community
+
+```{r}
+structured_community <- grouped_merged_avg_cov_transect %>%
+  filter(`Group name` != "Crevice" &
+           `Group name` != "Non-identifiable / Mixture Complex" &
+           `Group name` != "Non-living substrate" &
+           `Group name` != "Vagile fauna")
+```
+
+Recalculate relative cover in %
+
+```{r}
+structured_community <- structured_community %>%
+  group_by(`Group name`) %>%
+  summarise(
+    across(where(is.numeric), ~ sum(.x, na.rm = TRUE)),
+    .groups = "drop"
+  ) %>%
+  mutate(
+    across(
+      -`Group name`,
+      ~ .x / sum(.x) * 100
+    )
+  )
+```
+
+```{r}
+structured_community_long <- structured_community %>%
+  pivot_longer(
+    cols = -`Group name`,
+    names_to = "Transect",
+    values_to = "Coverage"
+  )
+```
+
+Add site and area columns
+
+```{r}
+structured_community_long %<>%
+  mutate(Site = str_sub(Transect, end=-2))
+
+structured_community_long %<>%
+  mutate(Abbr = case_when(Site == 'ElGat' ~ "EG",
+                          Site == "PotadeLlop" ~ "PL",
+                          Site == 'PuntaSecca' ~ "PS",
+                          Site == 'CalaDeiSanti' ~ "CS",
+                          Site == 'PuntaDelFaro' ~ "PF",
+                          Site == 'Gallinara' ~ "GA")
+  )
+
+structured_community_long %<>%
+  mutate(Area = case_when(Abbr == 'EG' | Abbr == "PL" ~ "Catalunya",
+                          Abbr == 'PS'| Abbr == "CS" ~ "Toscana",
+                          Abbr == 'PF'| Abbr == "GA"  ~ "Liguria")
+  )
+
+structured_community_long %<>%
+  mutate(TransectN = str_sub(Transect, -1))
+```
+
+Stacked bar plot with relative coverage of the structured community
+
+```{r}
+library(ggh4x)
+
+ggplot(
+  structured_community_long,
+  aes(
+    x = TransectN,
+    y = Coverage,
+    fill = `Group name`
+  )
+) +
+  geom_col() +
+  ggh4x::facet_nested(
+    ~ Area + Site,
+    scales = "free_x",
+    space = "free_x"
+  ) +
+  labs(
+    x = "Transect",
+    y = "Relative coverage (%)",
+    fill = "Group"
+  ) +
+  paletteer:: scale_fill_paletteer_d("ggthemes::Tableau_20")+
+  theme_bw()
+```
+# DIVERSITY
+
+alpha - beta - gamma?
+```{r}
+
+```
+
+Nestedness and turnover
+
+
+
+Plot see Fig. 5 Casas-Guell et al., 2025
+
+
+## MANTEL TEST for geographic distance
+
+## PERMANOVA
+
+
+## PERMDISP
+
+## PCoA
+
+## PLOT
+
+
+
+# Session info
+
+```{r}
+sessionInfo()
+```
+
+# References
+
+```{r}
+library(report)
+report(sessionInfo())
+```
+
