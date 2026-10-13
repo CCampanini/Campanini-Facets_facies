@@ -47,18 +47,18 @@ except ImportError:                                    # shapely < 1.8
 # =============================================================================
 CONFIG = {
     "paths": {
-        "json_dir":    r"C:\Users\claud\Documents\COMUNE\STUDIO_LAVORO\Data_analysis\Projects\PhD_functional_coralligenous\Photoquadrats\Data\0-Data-Raw_annotations_JSON\PF3",
-        "output_xlsx": r"C:\Users\claud\Documents\COMUNE\STUDIO_LAVORO\Data_analysis\Projects\PhD_functional_coralligenous\Photoquadrats\Data\1-Data-Annotations_w_summary\PuntaDelFaro3_cov_data.xlsx",
+        "json_dir":    r"C:\Users\claud\Documents\COMUNE\STUDIO_LAVORO\Data_analysis\Projects\PhD_functional_coralligenous\Data\0-Photoquadrats-Raw_annotations_JSON\EG3",
+        "output_xlsx": r"C:\Users\claud\Documents\COMUNE\STUDIO_LAVORO\Data_analysis\Projects\PhD_functional_coralligenous\Data\1-Photoquadrats-Data-Annotations_w_summary\ElGat3_cov_data.xlsx",
         # Set to None to disable label validation
-        "library_xlsx": r"C:\Users\claud\Documents\COMUNE\STUDIO_LAVORO\Data_analysis\Projects\PhD_functional_coralligenous\Photoquadrats\Data\Library_CORAL_AI.xlsx",
+        "library_xlsx": r"C:\Users\claud\Documents\COMUNE\STUDIO_LAVORO\Data_analysis\Projects\PhD_functional_coralligenous\Data\Library_CORAL_AI.xlsx",
     },
 
     # Fixed metadata: one transect / station per folder
     "metadata": {
-        "Zone":     "Liguria",
-        "Station":  "Punta del faro",
+        "Zone":     "Catalunya",
+        "Station":  "El Gat",
         "Transect": "3",
-        "Date":     "2026-04-20",
+        "Date":     "2025-06-18",
     },
 
     "library": {
