@@ -1,0 +1,535 @@
+---
+title: "Functional Data analysis"
+author: "Claudia Campanini"
+date: '`r Sys.Date()`'
+output:
+  word_document:
+    toc: true
+  html_document:
+    toc: true
+    number_sections: true
+  pdf_document:
+    toc: true
+editor_options:
+  markdown:
+    wrap: 72
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = TRUE, tidy = "styler"
+)
+```
+
+# SETUP 
+
+LOAD LIBRARIES FOR
+
+```{r load libraries for data wrangling}
+library(dplyr)
+library(magrittr) 
+library(stringr)
+library(tidyr)
+library(tibble)
+```
+
+
+```{r, show = F}
+library(here)
+library(ggplot2) # plotting
+library(readxl)   # to import excel data sets
+library(readxl) # read Excel
+```
+
+# DATA PREPARATION
+
+Import community matrix
+
+```{r}
+community <-read.csv(here("Data/community_matrix.csv"))
+```
+
+Import trait matrix
+
+```{r import labels_group with taxonomic information}
+traits <-read_excel(here("Data","traits_compiled.xlsx"))
+str(traits)
+```
+
+```{r}
+setdiff(unique(traits$Label), unique(community$Label))
+```
+```{r}
+setdiff(unique(community$Label),unique(traits$Label))
+```
+
+```{r}
+str(traits)
+traits <- traits[,-c(14:21)] |>
+  filter(Label %in% unique(community$Label))
+```
+
+
+```{r}
+community <- community[,-1] |>
+  filter(Label %in% unique(traits$Label)) |>
+  mutate(
+    across(
+      -Label,
+      ~ .x / sum(.x, na.rm = TRUE)
+    )
+  )
+```
+
+Check for missing labels
+```{r}
+print("Missing labels in traits df")
+setdiff(unique(traits$Label),unique(community$Label))
+print("Missing labels in community df")
+setdiff(unique(community$Label),unique(traits$Label))
+```
+Check for NAs in traits
+
+```{r}
+print("Position of missing values by column wise")
+sapply(traits, function(x) which(is.na(x)))
+
+print("Count of missing values by column wise")
+sapply(traits, function(x) sum(is.na(x)))
+```
+
+Check for NAs in community 
+
+```{r}
+print("Count of missing values by column wise")
+sapply(community, function(x) sum(is.na(x)))
+```
+Clean and assign trait category to each trait in the trait matrix
+
+```{r}
+str(traits)
+
+traits %<>% 
+  # Clean label column
+    mutate(Label = gsub("[./\\\\]", " ",Label),
+         Label = gsub("\\s+", " ", Label),
+         Label = str_trim(Label)) %>% 
+  # Assign trait category to each trait in the trait matrix
+  mutate(
+    across(c(Morphology,
+             Feeding, 
+             Photosyntetic.pigment,
+             Physical.defences), 
+           factor),
+    across(c(Maximum.longevity,
+             Solitary.colonial, 
+             Height,
+             Width,
+             Epibiosis,
+             Energetic.resource,
+             Age.at.reproduction,
+             Growth.rates),
+           ordered)
+  )
+
+str(traits)
+
+traits <- as.data.frame(traits)
+```
+
+Creating dissimilarity matrix based on the 12 traits values without trait grouping 
+
+```{r}
+gaw <- gawdis(traits[,-1], 
+              w.type = "equal"
+              )
+warnings()
+```
+
+```{r}
+cors.gaw <- attr(gaw, "correls")
+cors.gaw[13] <- vegan::mantel(gaw, gowdis(traits[, 8:10]), # traits[, 8:10] are traits related to trophic ecology
+                              na.rm = T)$statistic
+names(cors.gaw)[13] <- "trophic"
+cors.gaw
+```
+Creating dissimilarity matrix based on the 12 traits values without trait grouping
+using the `groups`argument of the function `gawdis`
+
+Rationale:
+Energetic resource, Feeding strategy, and Major photosynthetic pigment are related to trophic ecology
+
+```{r}
+gaw.groups <- gawdis(traits[,-1], 
+              w.type = "equal",
+              groups.weight = T,
+              groups = c(1, 2, 3, 4, 5, 6, 7, 7, 7, 8, 9, 10)
+              )
+```
+Warning in gawdis(FEs, groups.weight = T, w.type = "equal", groups = c(1,  :
+  Consider removing traits: Morphology Maximum.longevity Feeding Age.at.reproduction Growth.rates Physical.defences, because of unbalanced distribution.
+
+```{r}
+cors.gaw.gr <- attr(gaw.groups, "correls")
+cors.gaw.gr[13] <- vegan::mantel(gaw.groups, gowdis(traits[, 8:10]), 
+                              na.rm = T)$statistic
+names(cors.gaw.gr)[13] <- "trophic"
+cors.gaw.gr
+```
+With grouping the overall contribution of the traits related to the trophic ecology is comparable to the contribution of any other single trait 
+
+```{r}
+library(ape)
+pcoa_res <- pcoa(gaw.groups)
+length(pcoa_res$values)
+
+round(
+pcoa_res$values$Relative_eig * 100, 2
+)
+```
+
+```{r}
+traits_pcoa <- as.data.frame(
+  pcoa_res$vectors[, 1:4]
+)
+rownames(traits_pcoa) <- traits[,1]
+```
+
+
+```{r}
+community %<>%
+  arrange(Label)
+```
+
+```{r}
+all(
+  rownames(community) == rownames(traits_pcoa)
+)
+```
+```{r}
+library(TPD)
+
+TPDs_obj <- TPDs(
+  species = rownames(traits_pcoa),
+  traits = traits_pcoa,
+  samples = rownames(traits_pcoa)
+)
+```
+
+```{r}
+transect <- cbind(community, traits_pcoa)
+```
+
+
+
+## Transect as species level
+
+```{r}
+colnames(community)
+```
+
+
+# 12/10
+
+
+## PCA
+
+
+Identify Functional Entities (FEs)
+
+```{r}
+Sp_FEs <- community %>% 
+  ungroup() %>% 
+  reframe(Label = as.character(unique(Label))) %>% 
+  left_join(traits, by = "Label") %>% 
+  tidyr::unite("FE",2:13,sep ="", remove = F) %>% 
+  arrange(FE)
+```
+
+Create a matrix for functional entities
+
+```{r}
+FEs <- Sp_FEs %>%
+  select(-Label) %>% 
+  distinct(FE, .keep_all = T) %>%
+  arrange(FE) %>% 
+  tibble::column_to_rownames(var="FE")
+```
+
+Creating dissimilarity matrix based on the 12 traits values without trait grouping 
+
+```{r}
+gaw <- gawdis(FEs, 
+              w.type = "equal"
+              )
+```
+
+```{r}
+cors.gaw <- attr(gaw, "correls")
+cors.gaw[13] <- vegan::mantel(gaw, gowdis(FEs[, 7:9]), 
+                              na.rm = T)$statistic
+names(cors.gaw)[13] <- "trophic"
+cors.gaw
+```
+
+Creating dissimilarity matrix based on the 12 traits values without trait grouping
+using the `groups`argument of the function `gawdis`
+
+Rationale:
+Energetic resource, Feeding strategy, and Major photosynthetic pigment are related to trophic ecology
+
+```{r}
+gaw.groups <- gawdis(FEs, 
+              w.type = "equal",
+              groups.weight = T,
+              groups = c(1, 2, 3, 4, 5, 6, 7, 7, 7, 8, 9, 10)
+              )
+```
+Warning in gawdis(FEs, groups.weight = T, w.type = "equal", groups = c(1,  :
+  Consider removing traits: Morphology Maximum.longevity Feeding Age.at.reproduction Growth.rates Physical.defences, because of unbalanced distribution.
+
+```{r}
+cors.gaw.gr <- attr(gaw.groups, "correls")
+cors.gaw.gr[13] <- vegan::mantel(gaw.groups, gowdis(FEs[, 7:9]), 
+                              na.rm = T)$statistic
+names(cors.gaw.gr)[13] <- "trophic"
+cors.gaw.gr
+```
+With grouping the overall contribution of the traits related to the trophic ecology is comparable to the contribution of any other single trait 
+
+Functional space quality
+
+```{r}
+# Check functional space dim
+quality <- mFD::quality.fspaces(sp_dist = gaw.groups, 
+                                maxdim_pcoa = 11,
+                                fdendro = "average", 
+                           deviation_weighting = c("absolute", "squared"))
+
+quality$quality_fspaces
+
+
+mFD::quality.fspaces.plot(fspaces_quality = quality, 
+                     quality_metric = "mad",
+                     fspaces_plot  = c("pcoa_2d", "pcoa_3d",
+                                       "pcoa_4d", 'pcoa_5d'))
+```
+
+Select min
+```{r}
+apply(quality$quality_fspaces, 2, which.min)
+```
+
+
+```{r}
+library(ape)
+pcoa_res <- pcoa(gaw.groups)
+length(pcoa_res$values)
+
+round(
+pcoa_res$values$Relative_eig * 100,
+)
+```
+
+```{r}
+traits_pcoa <- as.data.frame(
+  pcoa_res$vectors[, 1:4]
+)
+```
+
+
+```{r}
+rownames(traits_pcoa) <- rownames(FEs)
+```
+
+
+
+
+
+12/10 20:30
+
+
+```{r}
+traits <- as.data.frame(traits)
+rownames(traits) <- traits$Label
+traits <- traits[, -1]
+```
+
+
+```{r}
+community %<>% 
+  arrange(Label)
+
+rownames(community) <- community$Label
+community <- community[, -1]
+```
+
+
+```{r}
+library(TPD)
+
+TPDs <- TPDs(species = rownames(traits),
+             traits = traits)
+```
+
+
+
+Transpose community matrix for TPD
+
+```{r}
+transects <- colnames(community[-1])
+t_community <- t(community)
+labels <- t_community[1,]
+t_community <- t_community[-1,]
+colnames(t_community) <-  labels
+```
+
+
+```{r}
+t_community <- matrix(
+  as.numeric(t_community), ncol = 140) 
+rowSums(t_community)
+```
+```{r}
+colSums(community[,-1])
+rownames(community) <- community$Label
+community <- community[, -1]
+```
+
+```{r}
+community <- community[rownames(traits), ]
+rownames(traits) <- labels
+```
+
+
+
+
+```{r}
+TPDs_pops <- TPDs(species = sp_matrix, traits = traits_matrix, samples = traits$Plot)
+```
+
+
+
+# FUNCTIONAL
+
+```{r}
+library(FD)
+library(gawdis)
+```
+
+Gawdis with and without groups
+
+```{r}
+gaw.groups <- gawdis(tussock.trait.log, w.type = "optimized", opti.maxiter = 300,
+                     groups.weight = T, groups = c(1, 2, 2, 2, 2, 2, 3, 4, 5, 6, 7)) 
+```
+
+CWM
+
+```{r}
+resCWM <- functcomp(spxt, log(t(spxp) + 1), CWM.type = "all")
+# resCWM<-functcomp(spxt, t(spxp), CWM.type = "all")#option without log tranformation
+head(resCWM)
+```
+
+CWM PER TRAIT AMONG SITES
+
+```{r}
+par(mfrow = c(2, 2))
+par(mar = c(3, 4, 2, 1))
+plot(envxp$moisture.index, resCWM$SLA, xlab = "moisture index",
+     ylab = "CWM SLA [log mm2/mg]",  pch = 20)
+plot(envxp$moisture.index, resCWM$GrowhtForm_shrub,  xlab = "moisture index",
+     ylab = "% of Shrubs",  pch = 20)
+plot(envxp$moisture.index, resCWM$LEG_1, xlab = "moisture index",
+     ylab = "% of Legumes", pch = 20)
+plot(envxp$moisture.index, resCWM$LF_Th, xlab = "moisture index",
+     ylab = "% of Therophytes", pch = 20)
+```
+
+# TPD
+
+```{r}
+community <- community[,-1]
+TPDs_result <- TPDs(species = community$Label, traits[,-1])
+```
+
+
+```{r}
+library(TPD)
+TPDc_result <- TPDc(TPDs = traits, sampUnit = community[,-c(1:2)] )
+```
+
+# TPD NOW
+
+```{r}
+TPDs_pops <- TPDs(species = sp_matrix, traits = traits_matrix, samples = traits$Plot)
+```
+
+TPD PER SPECIES PLOTS
+
+```{r}
+plantagoPops <- which(substr(names(TPDs_pops$TPDs),  1, 7) == "Pla_lag")
+plotTPD(TPD = TPDs_pops, whichPlot = plantagoPops) 
+```
+
+Plot the differnt species
+```{r}
+# Let's plot these TPDs together:
+
+par(mfrow=c(1, 1))
+plot(TPDsSix$data$evaluation_grid, TPDsSix$TPDs[[1]], type="n", 
+  ylim = c(0, 0.02))
+
+for (i in 1:length(TPDsSix$TPDs)){
+  lines(TPDsSix$data$evaluation_grid, TPDsSix$TPDs[[i]], lwd=2, col=i)
+}
+legend("topright", bty = "n", lwd = 2, col = 1:length(TPDsSix$TPDs),
+  legend = names(TPDsSix$TPDs)[1:6])
+
+# The plot shows that some species are rather similar in their height distribution, as shown by the relatively high overlap between their TPDs's (for example Ech_pla and Dac_glo). Other species are very different, with only a very small proportion of their TPDs's overlapping (e.g. Leo_tar and Ech_pla). We can use the `dissim` function to accurately estimate these differences:
+
+dissimSix <- dissim(TPDsSix)
+dissimSix$populations$dissimilarity
+```
+
+
+## TPD for community
+
+```{r}
+TPDc_result <- TPDc(TPDs = TPDs_pops, sampUnit = commMatrix )
+
+```
+
+
+
+# FUNCTIONAL IDENTITY
+
+## Trait categories cover among sites (stacked bar plot?)
+
+## PERMANOVA
+
+```{r}
+
+```
+
+## PERMDISP
+
+
+# CHANGES IN TRAITS AMONG SITES
+
+## DISTLM
+
+# Session info
+
+```{r}
+sessionInfo()
+```
+
+# References
+
+```{r}
+library(report)
+report(sessionInfo())
+```
+
