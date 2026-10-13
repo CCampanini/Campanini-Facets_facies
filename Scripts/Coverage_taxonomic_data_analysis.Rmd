@@ -21,17 +21,22 @@ knitr::opts_chunk$set(
 )
 ```
 
-# SETUP 
+# SETUP
 
-LOAD LIBRARIES
+LOAD LIBRARIES FOR DATA WRANGLING
+
+```{r}
+library(tidyr)
+library(dplyr)
+library(magrittr)
+library(stringr) #many data wrangling functions
+```
+
 
 ```{r, show = F}
 library(here)
-library(dplyr)
 library(ggplot2)
 library(readxl)   # to import excel data sets
-library(magrittr)
-library(stringr) #many data wrangling functions
 library(readxl)
 ```
 
@@ -323,15 +328,267 @@ Plot see Fig. 5 Casas-Guell et al., 2025
 
 ## MANTEL TEST for geographic distance
 
-## PERMANOVA
+
+# QUADRAT DATA
+
+# Create a data frame with mean coverage per taxonomic unit per transect
+
+IMPORT DATASHEETS FOR EACH SITE IN A SINGLE LIST OF LISTS
+
+```{r import coverage_extracted}
+coverage_extracted <- list.files(path = here("Data","1-Photoquadrats-Data-Annotations_w_summary"),
+             pattern = "*.xlsx",
+             full.names =T) %>%  
+  sapply(rio::import_list, #rio package needed
+         simplify = F, 
+         USE.NAMES = T) 
 
 
-## PERMDISP
+names(coverage_extracted) = str_remove_all(names(coverage_extracted),
+                                           paste(c("C:/Users/claud/Documents/COMUNE/STUDIO_LAVORO/Data_analysis/Projects/PhD_functional_coralligenous/Data/1-Photoquadrats-Data-Annotations_w_summary/","_cov_data.xlsx"), 
+                                                 collapse = "|"))
+```
 
-## PCoA
 
-## PLOT
+```{r}
+cov_quad <- list()
 
+
+for (i in names(coverage_extracted)) {
+  cov_quad[[i]] <- coverage_extracted[[i]][["Coverage"]][, c(1:3, 5, 6, 9)]
+
+  cov_quad[[i]][, 1:5] <- lapply(cov_quad[[i]][, 1:5], factor)
+
+  cov_quad[[i]][, 6] <- as.numeric(cov_quad[[i]][, 6])
+}
+
+rm(i)
+```
+
+
+```{r}
+all_cover <- bind_rows(cov_quad)
+
+all_cover %<>%
+  rename(Site = Station) |>
+  mutate(Transect =  paste(Site, Transect)) |>
+  mutate(across(where(is.numeric), 
+                ~tidyr::replace_na(., 0)))
+```
+
+```{r}
+photo_sums <- all_cover %>%
+  group_by(Zone, Site, Transect, Photo_ID) %>%
+  summarise(
+    total_cover = sum(`Coverage (%)`, na.rm = TRUE),
+    .groups = "drop"
+  )
+
+summary(photo_sums$total_cover)
+```
+
+```{r}
+all_cover <- all_cover %>%
+  filter(!Class %in% c(
+    "Dark", # Not assigned
+    "Unknown", # Not assigned
+    "Human", # Not relevant
+    "Human 2", # Not relevant
+    "Sampling gear", # Not relevant
+    "Crevice", # Non-living substrate
+    "Sediment", # Non-living substrate
+    "Faeces", # Non-living substrate
+    "Paramuricea clavata", # Structuring species
+    "Leptogorgia sarmentosa", # Structuring species
+    "Eunicella cavolini", # Structuring species
+    "Corallium rubrum", # Structuring species
+    "Eunicella singularis", # Structuring species
+    "Nudibranchia", # Vagile taxon
+    "Hacelia attenuata", # Vagile taxon
+    "Gastropoda" # Vagile taxon
+  )) %>%
+  group_by(Zone, Site, Transect, Photo_ID) %>%
+  mutate(
+    total = sum(`Coverage (%)`),
+    `Coverage (%)` = 100 * `Coverage (%)` / total
+  ) %>%
+  ungroup() %>%
+  select(-total)
+```
+
+
+```{r}
+photo_sums <- all_cover %>%
+  group_by(Zone, Site, Transect, Photo_ID) %>%
+  summarise(
+    total_cover = sum(`Coverage (%)`, na.rm = TRUE),
+    .groups = "drop"
+  )
+
+summary(photo_sums$total_cover)
+```
+
+Aggregate class per photoquadrat 
+
+```{r}
+cover_rescaled <- all_cover %>%
+  group_by(Zone, Site, Transect, Photo_ID, Class) %>%
+  summarise(
+    Cover = mean(`Coverage (%)`, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  group_by(Photo_ID) %>%
+  mutate(
+    Cover = Cover / sum(Cover) * 100
+  ) %>%
+  ungroup()
+
+cover_rescaled %>%
+  group_by(Photo_ID) %>%
+  summarise(total = sum(Cover))
+```
+
+```{r}
+str(cover_rescaled)
+```
+
+
+Create the community matrix and metadata of the photoquadrats
+```{r}
+meta <- all_cover |>
+  distinct(Zone, Site, Transect, Photo_ID) |>
+  mutate(Transect = paste(Site,Transect))
+
+comm <- cover_rescaled |>
+  group_by(Photo_ID, Class) |>
+  summarise(Cover = sum(Cover), .groups = "drop") |>
+  pivot_wider(
+    names_from = Class,
+    values_from = Cover,
+    values_fill = 0
+  )
+```
+
+UNBALANCED DESIGN
+
+```{r}
+n_quadrats <- all_cover %>%
+  group_by(Zone, Site, Transect) %>%
+  summarise(
+    Number_quadrat_transect = n_distinct(Photo_ID),
+    .groups = "drop"
+  )
+
+n_quadrats
+```
+
+# PERMANOVA
+
+```{r}
+comm <- comm %>%
+tibble::column_to_rownames("Photo_ID")
+
+all(meta$Photo_ID == rownames(comm))
+```
+
+# NOW
+
+
+
+
+```{r}
+library(vegan)
+set.seed(7)
+adonis2(
+  comm ~ Site + Transect,
+  data = meta,
+  method = "bray",
+  permutations = 9999
+)
+```
+```{r}
+broom::tidy(permanova_CB) %>%
+  mutate(across(where(is.numeric), ~ round(., 3))) %>%
+  flextable() %>%
+  autofit()
+```
+
+```{r}
+library(permute)
+
+perm <- how(nperm = 9999)
+setBlocks(perm) <- meta$Transect
+
+adonis2(
+  comm ~ Site + Transect,
+  data = meta,
+  method = "bray",
+  permutations = perm
+)
+```
+
+```{r}
+bc <- vegdist(Y, method = "bray")
+
+disp <- betadisper(bc, meta$Site)
+permutest(disp, permutations = 9999)
+```
+
+```{r}
+plot(disp, hull = F, ellipse = TRUE)
+boxplot(disp)
+```
+```{r}
+disp$distances
+```
+```{r}
+library(pairwiseAdonis)
+
+pairwise.adonis2(
+  Y ~ Site,
+  data = meta,
+  perm = 9999,
+  method = "bray"
+)
+```
+
+# PERMANOVA MANUAL
+
+
+Step 1: Test "Transect within Site" (Correctly uses Plot Residuals)
+
+To test if transects within a site differ from each other, you restrict permutations so that plots are only shuffled within the same Transect (or within the same Site if transects are the exchangeable units)
+
+```{r}
+perm_transect <- how(
+  blocks = meta$Transect, # Assuming unique IDs for each transect (e.g., Site1_T1)
+  nperm = 999
+)
+
+# Run PERMANOVA
+# Site must come first in a Type-I sequential formula
+test_transect <- adonis2(
+  comm[,-1] ~ Site / Transect, 
+  data = meta, 
+  method = "bray", 
+  permutations = perm_transect,
+  by = "terms" # Strictly evaluates Site first, then Transect within Site
+)
+
+permanova_transect
+
+broom::tidy(permanova_transect) %>%
+  mutate(across(where(is.numeric), ~ round(., 3))) %>%
+  flextable::flextable() %>%
+  flextable::autofit()
+```
+
+
+# Diversity
+
+```{r}
+
+```
 
 
 # Session info
