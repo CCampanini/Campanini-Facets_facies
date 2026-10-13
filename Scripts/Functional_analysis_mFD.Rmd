@@ -1,0 +1,338 @@
+---
+title: "Functional Data analysis"
+author: "Claudia Campanini"
+date: '`r Sys.Date()`'
+output:
+  word_document:
+    toc: true
+  html_document:
+    toc: true
+    number_sections: true
+  pdf_document:
+    toc: true
+editor_options:
+  markdown:
+    wrap: 72
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = TRUE, tidy = "styler"
+)
+```
+
+# SETUP 
+
+LOAD LIBRARIES
+
+```{r, show = F}
+library(here)
+library(dplyr)
+library(ggplot2)
+library(readxl)   # to import excel data sets
+library(magrittr)
+library(stringr) #many data wrangling functions
+library(readxl)
+```
+
+# DATA PREPARATION
+
+Import community matrix
+
+```{r}
+community <-read.csv(here("Data/community_matrix.csv"))
+```
+
+Import trait matrix
+
+```{r import labels_group with taxonomic information}
+traits <-read_excel(here("Data","traits_compiled.xlsx"))
+str(traits)
+```
+
+
+```{r}
+# Display the table:
+knitr::kable(head(traits[,-1]),
+             caption = "Species x traits data frame")
+```
+
+
+
+```{r}
+setdiff(unique(traits$Label), unique(community$Label))
+```
+
+```{r}
+setdiff(unique(community$Label),unique(traits$Label))
+```
+
+```{r}
+str(traits)
+traits <- traits[,-c(14:21)] |>
+  filter(Label %in% unique(community$Label))
+```
+
+
+```{r}
+community <- community[,-1] |>
+  filter(Label %in% unique(traits$Label)) |>
+  mutate(
+    across(
+      -Label,
+      ~ .x / sum(.x, na.rm = TRUE)
+    )
+  )
+
+colSums(community[,-1])
+```
+
+Check for missing labels
+```{r}
+print("Missing labels in traits df")
+setdiff(unique(traits$Label),unique(community$Label))
+print("Missing labels in community df")
+setdiff(unique(community$Label),unique(traits$Label))
+```
+Check for NAs in traits
+
+```{r}
+print("Count of missing values by column wise")
+sapply(traits, function(x) sum(is.na(x)))
+```
+
+Check for NAs in community 
+
+```{r}
+print("Count of missing values by column wise")
+sapply(community, function(x) sum(is.na(x)))
+```
+
+Clean and assign trait category to each trait in the trait matrix
+
+```{r}
+str(traits)
+
+traits %<>% 
+  # Assign trait category to each trait in the trait matrix
+  mutate(
+    across(c(Morphology,
+             Feeding, 
+             Photosyntetic.pigment,
+             Physical.defences), 
+           factor),
+    across(c(Maximum.longevity,
+             Solitary.colonial, 
+             Height,
+             Width,
+             Epibiosis,
+             Energetic.resource,
+             Age.at.reproduction,
+             Growth.rates),
+           ordered)
+  )
+
+str(traits)
+
+traits <- as.data.frame(traits)
+Label <- traits$Label
+rownames(traits) <- Label
+```
+
+```{r}
+community %<>% 
+  arrange(Label)
+
+rownames(community) <- community$Label
+```
+
+
+Identify Functional Entities (FEs)
+
+```{r}
+Sp_FEs <- community %>% 
+  ungroup() %>% 
+  reframe(Label = as.character(unique(Label))) %>% 
+  left_join(traits, by = "Label") %>% 
+  tidyr::unite("FE",2:13,sep ="", remove = F) %>% 
+  arrange(FE)
+```
+
+Create a matrix for functional entities
+
+```{r}
+FEs <- Sp_FEs %>%
+  select(-Label) %>% 
+  distinct(FE, .keep_all = T) %>%
+  arrange(FE) %>% 
+  tibble::column_to_rownames(var="FE")
+```
+
+Creating dissimilarity matrix based on the 12 traits values without trait grouping 
+
+```{r}
+gaw <- gawdis(FEs, 
+              w.type = "equal"
+              )
+```
+
+```{r}
+cors.gaw <- attr(gaw, "correls")
+cors.gaw[13] <- vegan::mantel(gaw, gowdis(FEs[, 7:9]), 
+                              na.rm = T)$statistic
+names(cors.gaw)[13] <- "trophic"
+cors.gaw
+```
+
+Creating dissimilarity matrix based on the 12 traits values without trait grouping
+using the `groups`argument of the function `gawdis`
+
+Rationale:
+Energetic resource, Feeding strategy, and Major photosynthetic pigment are related to trophic ecology
+
+```{r}
+gaw.groups <- gawdis(FEs, 
+              w.type = "equal",
+              groups.weight = T,
+              groups = c(1, 2, 3, 4, 5, 6, 7, 7, 7, 8, 9, 10)
+              )
+```
+Warning in gawdis(FEs, groups.weight = T, w.type = "equal", groups = c(1,  :
+  Consider removing traits: Morphology Maximum.longevity Feeding Age.at.reproduction Growth.rates Physical.defences, because of unbalanced distribution.
+
+```{r}
+cors.gaw.gr <- attr(gaw.groups, "correls")
+cors.gaw.gr[13] <- vegan::mantel(gaw.groups, gowdis(FEs[, 7:9]), 
+                              na.rm = T)$statistic
+names(cors.gaw.gr)[13] <- "trophic"
+cors.gaw.gr
+```
+With grouping the overall contribution of the traits related to the trophic ecology is comparable to the contribution of any other single trait 
+
+### Functional space quality
+
+```{r}
+# Check functional space dim
+quality <- mFD::quality.fspaces(sp_dist = gaw.groups, 
+                                maxdim_pcoa = 11,
+                                fdendro = "average",
+                                deviation_weighting = c("absolute", "squared"))
+
+quality$quality_fspaces
+
+mFD::quality.fspaces.plot(fspaces_quality = quality, 
+                     quality_metric = "mad",
+                     fspaces_plot  = c("pcoa_2d", "pcoa_3d",
+                                       "pcoa_4d", 'pcoa_5d'))
+```
+
+```{r}
+mFD::quality.fspaces.plot(
+  fspaces_quality            = quality,
+  quality_metric             = "mad",
+  fspaces_plot               = c("tree_average", "pcoa_2d", "pcoa_3d", 
+                                 "pcoa_4d", "pcoa_5d", "pcoa_6d"),
+  name_file                  = NULL,
+  range_dist                 = NULL,
+  range_dev                  = NULL,
+  range_qdev                 = NULL,
+  gradient_deviation         = c(neg = "darkblue", nul = "grey80", pos = "darkred"),
+  gradient_deviation_quality = c(low = "yellow", high = "red"),
+  x_lab                      = "Trait-based distance")
+```
+
+
+
+```{r}
+faxes_coord <- quality$"details_fspaces"$"sp_pc_coord"
+```
+
+
+```{r}
+faxes_1_4 <- mFD::traits.faxes.cor(
+  sp_tr          = FEs[,c(1:6)], 
+  sp_faxes_coord = faxes_coord[ , c("PC1", "PC2", "PC3", "PC4")], 
+  plot           = TRUE)
+faxes_1_4
+```
+```{r}
+faxes_5_8 <- mFD::traits.faxes.cor(
+  sp_tr          = FEs[,c(5:8)], 
+  sp_faxes_coord = faxes_coord[ , c("PC1", "PC2", "PC3", "PC4","PC5")], 
+  plot           = TRUE)
+faxes_5_8
+```
+
+```{r}
+faxes_9_12 <- mFD::traits.faxes.cor(
+  sp_tr          = FEs[,c(9:12)], 
+  sp_faxes_coord = faxes_coord[ , c("PC1", "PC2", "PC3", "PC4","PC5")], 
+  plot           = TRUE)
+faxes_9_12
+```
+
+```{r}
+# Print traits with significant effect:
+faxes_1_4$"tr_faxes_stat"[which(faxes_1_4$"tr_faxes_stat"$"p.value" < 0.05), ]
+faxes_5_8$"tr_faxes_stat"[which(faxes_5_8$"tr_faxes_stat"$"p.value" < 0.05), ]
+faxes_9_12$"tr_faxes_stat"[which(faxes_9_12$"tr_faxes_stat"$"p.value" < 0.05), ]
+```
+
+
+```{r}
+sp_faxes_coord <- quality$"details_fspaces"$"sp_pc_coord"
+
+big_plot <- mFD::funct.space.plot(
+  sp_faxes_coord  = sp_faxes_coord[ , c("PC1", "PC2", "PC3", "PC4")],
+  faxes           = c("PC1", "PC2", "PC3", "PC4"),
+  name_file       = NULL,
+  faxes_nm        = NULL,
+  range_faxes     = c(NA, NA),
+  color_bg        = "grey95",
+  color_pool      = "darkgreen",
+  fill_pool       = "white",
+  shape_pool      = 21,
+  plot_ch         = TRUE,
+  color_ch        = "black",
+  fill_ch         = "white",
+  alpha_ch        = 0.5,
+  plot_vertices   = TRUE,
+  color_vert      = "blueviolet",
+  fill_vert       = "blueviolet",
+  shape_vert      = 23,
+  size_vert       = 1,
+  plot_sp_nm      = NULL,
+  nm_size         = 3,
+  nm_color        = "black",
+  nm_fontface     = "plain",
+  check_input     = TRUE)
+
+big_plot
+```
+
+```{r}
+alpha_fd_indices_fruits <- mFD::alpha.fd.multidim(
+  sp_faxes_coord   = sp_faxes_coord[ , c("PC1", "PC2", "PC3", "PC4")],
+  asb_sp_w         = baskets_fruits_weights,
+  ind_vect         = c("fdis", "fmpd", "fnnd", "feve", "fric", "fdiv", "fori", 
+                       "fspe", "fide"),
+  scaling          = TRUE,
+  check_input      = TRUE,
+  details_returned = TRUE)
+```
+
+
+
+# Session info
+
+```{r}
+sessionInfo()
+```
+
+# References
+
+```{r}
+library(report)
+report(sessionInfo())
+```
+
