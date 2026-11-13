@@ -1,5 +1,5 @@
 ﻿Zone,Station,Transect,Date,Photo_ID,Class,In_Library,Confidence,Coverage (%)
-Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Paramuricea clavata,YES,0.8687,3.1285
+Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Paramuricea clavata,YES,0.8687,3.2734
 Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Yellow encrusting  Porifera,YES,0.8205,0.0229
 Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Human,YES,0.7831,0.6229
 Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Leptopsammia pruvoti,YES,0.7197,0.0532
@@ -19,10 +19,10 @@ Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Orange encrusting Bryozoa,YES,0.407
 Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Yellow encrusting  Porifera,YES,0.3804,0.0419
 Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Orange encrusting Bryozoa,YES,0.3609,0.1526
 Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Orange encrusting Bryozoa,YES,0.3364,0.166
-Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Paramuricea clavata,YES,0.3229,0.0645
+Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Paramuricea clavata,YES,0.3229,0.05
 Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Yellow encrusting  Porifera,YES,0.3228,0.0514
 Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Yellow encrusting  Porifera,YES,0.2993,0.071
-Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Mesophyllum alternans,YES,0.2962,0.4258
+Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Paramuricea clavata,YES,0.2962,0.4258
 Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Yellow encrusting  Porifera,YES,0.2938,0.1079
 Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Orange encrusting Bryozoa,YES,0.2913,0.1352
 Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Paramuricea clavata,YES,0.2783,0.4806
@@ -36,18 +36,17 @@ Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Yellow encrusting  Porifera,YES,0.2
 Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Yellow encrusting  Porifera,YES,0.2234,0.0416
 Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Yellow encrusting  Porifera,YES,0.2221,0.0385
 Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Yellow encrusting  Porifera,YES,0.2199,0.0494
-Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Paramuricea clavata,YES,0.2149,0.4826
 Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Flabellia petiolata,YES,0.1979,0.091
 Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Palmophyllum crassum,YES,0.1958,0.0924
 Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Flabellia petiolata,YES,0.1937,0.0462
 Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Leptopsammia pruvoti,YES,0.1932,0.0431
 Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Yellow encrusting  Porifera,YES,0.192,0.0445
-Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Yellow encrusting  Porifera,YES,0.188,0.0538
+Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Yellow encrusting  Porifera,YES,0.188,0.0316
 Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Peyssonnelia spp.,YES,0.1833,0.1697
 Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Grey/White encrusting  Porifera,YES,0.1808,0.457
 Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Aplidium spp.,YES,0.1731,0.0977
 Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Paramuricea clavata,YES,0.1632,0.1342
-Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Palmophyllum crassum,YES,0.163,0.3039
+Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Dark,YES,0.163,0.3039
 Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Leptopsammia pruvoti,YES,0.1594,0.0298
 Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Caryophyllia inornata,YES,0.1541,0.0197
 Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Parazoanthus axinellae,YES,0.1513,0.0301
@@ -55,7 +54,7 @@ Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Adeonella calveti/Smittina cervicor
 Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Adeonella calveti/Smittina cervicornis,YES,,0.0156
 Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Adeonella calveti/Smittina cervicornis,YES,,0.0197
 Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Adeonella calveti/Smittina cervicornis,YES,,0.0621
-Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Adeonella calveti/Smittina cervicornis,YES,,0.0395
+Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Adeonella calveti/Smittina cervicornis,YES,,0.037
 Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Adeonella calveti/Smittina cervicornis,YES,,0.0506
 Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Adeonella calveti/Smittina cervicornis,YES,,0.018
 Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Adeonella calveti/Smittina cervicornis,YES,,0.0136
@@ -69,7 +68,38 @@ Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Leptopsammia pruvoti,YES,,0.215
 Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Leptopsammia pruvoti,YES,,0.0757
 Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Leptopsammia pruvoti,YES,,0.1112
 Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Crambe crambe/Spirastrella cunctratrix,NO,,0.2087
-Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Non-identifiable / Mixture Complex,YES,,88.4779
+Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Crevice,YES,,1.5903
+Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Sediment,YES,,2.1549
+Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Adeonella calveti/Smittina cervicornis,YES,,0.0851
+Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Crevice,YES,,3.1426
+Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Parazoanthus axinellae,YES,,0.2045
+Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Sediment,YES,,1.6938
+Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Unknown,NO,,0.9722
+Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Sampling gear,YES,,2.6985
+Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Crevice,YES,,1.4125
+Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Serpulidae,YES,,0.1162
+Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Serpulidae,YES,,0.6293
+Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Leptopsammia pruvoti,YES,,0.1376
+Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Sediment,YES,,0.8482
+Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Sediment,YES,,2.1448
+Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Sediment,YES,,0.9459
+Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Sediment,YES,,2.0067
+Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Orange encrusting Porifera,YES,,0.1839
+Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Sediment,YES,,0.4599
+Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Sediment,YES,,0.9974
+Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Dark,YES,,0.335
+Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Encrusting calcified Rhodophyta,YES,,0.0702
+Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Crevice,YES,,0.4903
+Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Leptopsammia pruvoti,YES,,0.0428
+Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Leptopsammia pruvoti,YES,,0.0769
+Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Paramuricea clavata,YES,,0.201
+Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Dead gorgonian,NO,,10.5716
+Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Dead gorgonian,NO,,1.0768
+Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Dead gorgonian,NO,,0.5396
+Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Leptopsammia pruvoti,YES,,0.0403
+Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Sediment,YES,,0.7845
+Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Crevice,YES,,0.4459
+Toscana,Cala dei santi,1,2025-08-04,IMG_3875,Non-identifiable / Mixture Complex,YES,,51.7679
 Toscana,Cala dei santi,1,2025-08-04,IMG_3876,Reteporella spp.,YES,0.894,0.113
 Toscana,Cala dei santi,1,2025-08-04,IMG_3876,Yellow encrusting  Porifera,YES,0.7955,0.2165
 Toscana,Cala dei santi,1,2025-08-04,IMG_3876,Yellow encrusting  Porifera,YES,0.7779,0.0306
@@ -145,7 +175,15 @@ Toscana,Cala dei santi,1,2025-08-04,IMG_3876,Paramuricea clavata,YES,,0.0213
 Toscana,Cala dei santi,1,2025-08-04,IMG_3876,Unknown,NO,,0.4149
 Toscana,Cala dei santi,1,2025-08-04,IMG_3876,Paramuricea clavata,YES,,0.0509
 Toscana,Cala dei santi,1,2025-08-04,IMG_3876,Leptopsammia pruvoti,YES,,0.1073
-Toscana,Cala dei santi,1,2025-08-04,IMG_3876,Non-identifiable / Mixture Complex,YES,,88.4669
+Toscana,Cala dei santi,1,2025-08-04,IMG_3876,Sediment,YES,,3.917
+Toscana,Cala dei santi,1,2025-08-04,IMG_3876,Sediment,YES,,2.5269
+Toscana,Cala dei santi,1,2025-08-04,IMG_3876,Parazoanthus axinellae,YES,,0.2701
+Toscana,Cala dei santi,1,2025-08-04,IMG_3876,Sediment,YES,,1.1943
+Toscana,Cala dei santi,1,2025-08-04,IMG_3876,Dead gorgonian,NO,,5.2388
+Toscana,Cala dei santi,1,2025-08-04,IMG_3876,Dead gorgonian,NO,,2.4378
+Toscana,Cala dei santi,1,2025-08-04,IMG_3876,Dark,YES,,1.7881
+Toscana,Cala dei santi,1,2025-08-04,IMG_3876,Sediment,YES,,1.0439
+Toscana,Cala dei santi,1,2025-08-04,IMG_3876,Non-identifiable / Mixture Complex,YES,,70.0676
 Toscana,Cala dei santi,1,2025-08-04,IMG_3877,Leptopsammia pruvoti,YES,0.8168,0.2701
 Toscana,Cala dei santi,1,2025-08-04,IMG_3877,Leptopsammia pruvoti,YES,0.8082,0.0809
 Toscana,Cala dei santi,1,2025-08-04,IMG_3877,Leptopsammia pruvoti,YES,0.8016,0.356
@@ -236,7 +274,11 @@ Toscana,Cala dei santi,1,2025-08-04,IMG_3877,Orange encrusting Porifera,YES,,0.1
 Toscana,Cala dei santi,1,2025-08-04,IMG_3877,Paramuricea clavata,YES,,2.6484
 Toscana,Cala dei santi,1,2025-08-04,IMG_3877,Leptopsammia pruvoti,YES,,0.0846
 Toscana,Cala dei santi,1,2025-08-04,IMG_3877,Leptopsammia pruvoti,YES,,0.0929
-Toscana,Cala dei santi,1,2025-08-04,IMG_3877,Non-identifiable / Mixture Complex,YES,,78.1931
+Toscana,Cala dei santi,1,2025-08-04,IMG_3877,Leptopsammia pruvoti,YES,,0.6224
+Toscana,Cala dei santi,1,2025-08-04,IMG_3877,Leptopsammia pruvoti,YES,,0.1483
+Toscana,Cala dei santi,1,2025-08-04,IMG_3877,Green encrusting Bryozoa,YES,,0.0868
+Toscana,Cala dei santi,1,2025-08-04,IMG_3877,Serpulidae,YES,,0.0095
+Toscana,Cala dei santi,1,2025-08-04,IMG_3877,Non-identifiable / Mixture Complex,YES,,77.3262
 Toscana,Cala dei santi,1,2025-08-04,IMG_3879,Paramuricea clavata,YES,0.9187,0.5981
 Toscana,Cala dei santi,1,2025-08-04,IMG_3879,Leptopsammia pruvoti,YES,0.8205,0.2132
 Toscana,Cala dei santi,1,2025-08-04,IMG_3879,Paramuricea clavata,YES,0.7708,0.199
@@ -262,7 +304,7 @@ Toscana,Cala dei santi,1,2025-08-04,IMG_3879,Yellow encrusting  Porifera,YES,0.2
 Toscana,Cala dei santi,1,2025-08-04,IMG_3879,Leptopsammia pruvoti,YES,0.2851,0.074
 Toscana,Cala dei santi,1,2025-08-04,IMG_3879,Yellow encrusting  Porifera,YES,0.2808,0.1008
 Toscana,Cala dei santi,1,2025-08-04,IMG_3879,Yellow encrusting  Porifera,YES,0.2792,0.1747
-Toscana,Cala dei santi,1,2025-08-04,IMG_3879,Orange encrusting Porifera,YES,0.2661,0.1558
+Toscana,Cala dei santi,1,2025-08-04,IMG_3879,Orange encrusting Porifera,YES,0.2661,0.1507
 Toscana,Cala dei santi,1,2025-08-04,IMG_3879,Yellow encrusting  Porifera,YES,0.24,0.0687
 Toscana,Cala dei santi,1,2025-08-04,IMG_3879,Yellow encrusting  Porifera,YES,0.2349,0.0452
 Toscana,Cala dei santi,1,2025-08-04,IMG_3879,Yellow encrusting  Porifera,YES,0.219,0.0568
@@ -276,14 +318,17 @@ Toscana,Cala dei santi,1,2025-08-04,IMG_3879,Dysidea spp.,YES,0.1736,0.7147
 Toscana,Cala dei santi,1,2025-08-04,IMG_3879,Yellow encrusting  Porifera,YES,0.1689,0.1568
 Toscana,Cala dei santi,1,2025-08-04,IMG_3879,Leptopsammia pruvoti,YES,0.1588,0.3092
 Toscana,Cala dei santi,1,2025-08-04,IMG_3879,Paramuricea clavata,YES,0.1541,1.0754
-Toscana,Cala dei santi,1,2025-08-04,IMG_3879,Non-identifiable / Mixture Complex,YES,,87.0952
+Toscana,Cala dei santi,1,2025-08-04,IMG_3879,Sediment,YES,,12.7322
+Toscana,Cala dei santi,1,2025-08-04,IMG_3879,Leptopsammia pruvoti,YES,,0.1842
+Toscana,Cala dei santi,1,2025-08-04,IMG_3879,Reteporella spp.,YES,,0.3938
+Toscana,Cala dei santi,1,2025-08-04,IMG_3879,Non-identifiable / Mixture Complex,YES,,73.7937
 Toscana,Cala dei santi,1,2025-08-04,IMG_3881,Leptopsammia pruvoti,YES,0.6406,0.0997
 Toscana,Cala dei santi,1,2025-08-04,IMG_3881,Leptopsammia pruvoti,YES,0.6218,0.2858
 Toscana,Cala dei santi,1,2025-08-04,IMG_3881,Peyssonnelia spp.,YES,0.5819,0.1782
 Toscana,Cala dei santi,1,2025-08-04,IMG_3881,Orange encrusting Porifera,YES,0.5463,0.1887
 Toscana,Cala dei santi,1,2025-08-04,IMG_3881,Yellow encrusting  Porifera,YES,0.4404,0.1051
-Toscana,Cala dei santi,1,2025-08-04,IMG_3881,Peyssonnelia spp.,YES,0.3631,2.1952
-Toscana,Cala dei santi,1,2025-08-04,IMG_3881,Peyssonnelia spp.,YES,0.3541,0.7557
+Toscana,Cala dei santi,1,2025-08-04,IMG_3881,Peyssonnelia spp.,YES,0.3631,2.4894
+Toscana,Cala dei santi,1,2025-08-04,IMG_3881,Orange encrusting Porifera,YES,0.3541,0.7557
 Toscana,Cala dei santi,1,2025-08-04,IMG_3881,Yellow encrusting  Porifera,YES,0.3352,0.5966
 Toscana,Cala dei santi,1,2025-08-04,IMG_3881,Yellow encrusting  Porifera,YES,0.3265,0.2036
 Toscana,Cala dei santi,1,2025-08-04,IMG_3881,Yellow encrusting  Porifera,YES,0.3052,0.2245
@@ -316,13 +361,23 @@ Toscana,Cala dei santi,1,2025-08-04,IMG_3881,Orange encrusting Porifera,YES,,0.0
 Toscana,Cala dei santi,1,2025-08-04,IMG_3881,Encrusting calcified Rhodophyta,YES,,0.2899
 Toscana,Cala dei santi,1,2025-08-04,IMG_3881,Encrusting calcified Rhodophyta,YES,,0.0385
 Toscana,Cala dei santi,1,2025-08-04,IMG_3881,Sediment,YES,,4.0933
-Toscana,Cala dei santi,1,2025-08-04,IMG_3881,Sediment,YES,,10.4656
-Toscana,Cala dei santi,1,2025-08-04,IMG_3881,Non-identifiable / Mixture Complex,YES,,69.5904
+Toscana,Cala dei santi,1,2025-08-04,IMG_3881,Sediment,YES,,11.1827
+Toscana,Cala dei santi,1,2025-08-04,IMG_3881,Sediment,YES,,1.9754
+Toscana,Cala dei santi,1,2025-08-04,IMG_3881,Orange encrusting Porifera,YES,,0.4266
+Toscana,Cala dei santi,1,2025-08-04,IMG_3881,Orange encrusting Porifera,YES,,0.9451
+Toscana,Cala dei santi,1,2025-08-04,IMG_3881,Encrusting calcified Rhodophyta,YES,,0.1268
+Toscana,Cala dei santi,1,2025-08-04,IMG_3881,Halimeda tuna,YES,,0.0255
+Toscana,Cala dei santi,1,2025-08-04,IMG_3881,Halimeda tuna,YES,,0.0096
+Toscana,Cala dei santi,1,2025-08-04,IMG_3881,Sediment,YES,,3.3638
+Toscana,Cala dei santi,1,2025-08-04,IMG_3881,Orange encrusting Bryozoa,YES,,0.0921
+Toscana,Cala dei santi,1,2025-08-04,IMG_3881,Dark,YES,,2.7841
+Toscana,Cala dei santi,1,2025-08-04,IMG_3881,Dark,YES,,1.685
+Toscana,Cala dei santi,1,2025-08-04,IMG_3881,Non-identifiable / Mixture Complex,YES,,57.1451
 Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Leptopsammia pruvoti,YES,0.9137,0.1569
 Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Leptopsammia pruvoti,YES,0.8382,0.0916
 Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Leptopsammia pruvoti,YES,0.8254,0.099
 Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Leptopsammia pruvoti,YES,0.8148,0.2016
-Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Leptopsammia pruvoti,YES,0.8125,0.1495
+Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Leptopsammia pruvoti,YES,0.8125,0.1457
 Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Leptopsammia pruvoti,YES,0.8063,0.1265
 Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Leptopsammia pruvoti,YES,0.777,0.13
 Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Leptopsammia pruvoti,YES,0.7681,0.3655
@@ -331,7 +386,7 @@ Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Leptopsammia pruvoti,YES,0.7298,0.1
 Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Leptopsammia pruvoti,YES,0.7212,0.1005
 Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Leptopsammia pruvoti,YES,0.6999,0.1914
 Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Leptopsammia pruvoti,YES,0.6881,0.1975
-Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Petrosia ficiformis,YES,0.6822,1.3649
+Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Petrosia ficiformis,YES,0.6822,1.4679
 Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Yellow encrusting  Porifera,YES,0.675,0.1143
 Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Leptopsammia pruvoti,YES,0.6725,0.1388
 Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Leptopsammia pruvoti,YES,0.6707,0.1993
@@ -369,7 +424,7 @@ Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Leptopsammia pruvoti,YES,0.381,0.14
 Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Leptopsammia pruvoti,YES,0.3721,0.1965
 Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Leptopsammia pruvoti,YES,0.3714,0.0981
 Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Leptopsammia pruvoti,YES,0.3641,0.1183
-Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Leptopsammia pruvoti,YES,0.3542,0.0745
+Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Leptopsammia pruvoti,YES,0.3542,0.0621
 Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Leptopsammia pruvoti,YES,0.3536,0.1322
 Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Leptopsammia pruvoti,YES,0.3536,0.1185
 Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Leptopsammia pruvoti,YES,0.329,0.2449
@@ -384,7 +439,7 @@ Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Leptopsammia pruvoti,YES,0.243,0.08
 Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Sampling gear,YES,0.2357,0.031
 Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Leptopsammia pruvoti,YES,0.2347,0.0897
 Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Grey/White encrusting  Porifera,YES,0.2266,0.2158
-Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Petrosia ficiformis,YES,,10.1903
+Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Petrosia ficiformis,YES,,11.9534
 Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Petrosia ficiformis,YES,,5.0466
 Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Leptopsammia pruvoti,YES,,0.0782
 Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Leptopsammia pruvoti,YES,,0.1887
@@ -402,9 +457,30 @@ Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Leptopsammia pruvoti,YES,,0.0405
 Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Orange encrusting Porifera,YES,,0.1345
 Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Leptopsammia pruvoti,YES,,0.1058
 Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Leptopsammia pruvoti,YES,,0.0885
-Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Non-identifiable / Mixture Complex,YES,,71.7394
+Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Leptopsammia pruvoti,YES,,0.2982
+Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Dark,YES,,1.8085
+Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Leptopsammia pruvoti,YES,,0.0679
+Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Human 2,YES,,0.6897
+Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Leptopsammia pruvoti,YES,,0.3284
+Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Leptopsammia pruvoti,YES,,0.2894
+Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Leptopsammia pruvoti,YES,,0.3129
+Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Leptopsammia pruvoti,YES,,0.2289
+Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Serpulidae,YES,,0.0428
+Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Dark,YES,,1.5
+Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Dark,YES,,1.885
+Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Dark,YES,,4.7456
+Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Leptopsammia pruvoti,YES,,0.1533
+Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Leptopsammia pruvoti,YES,,0.2206
+Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Leptopsammia pruvoti,YES,,0.0865
+Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Dark,YES,,2.7021
+Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Serpulidae,YES,,0.036
+Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Serpulidae,YES,,0.0237
+Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Leptopsammia pruvoti,YES,,0.0604
+Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Serpulidae,YES,,0.3876
+Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Sediment,YES,,2.641
+Toscana,Cala dei santi,1,2025-08-04,IMG_3882,Non-identifiable / Mixture Complex,YES,,51.3875
 Toscana,Cala dei santi,1,2025-08-04,IMG_3883,Myriapora truncata,YES,0.7348,0.0904
-Toscana,Cala dei santi,1,2025-08-04,IMG_3883,Paramuricea clavata,YES,0.629,7.5532
+Toscana,Cala dei santi,1,2025-08-04,IMG_3883,Paramuricea clavata,YES,0.629,8.2467
 Toscana,Cala dei santi,1,2025-08-04,IMG_3883,Human 2,YES,0.5383,0.7805
 Toscana,Cala dei santi,1,2025-08-04,IMG_3883,Yellow encrusting  Porifera,YES,0.5021,0.2789
 Toscana,Cala dei santi,1,2025-08-04,IMG_3883,Myriapora truncata,YES,0.4061,0.0836
@@ -425,20 +501,37 @@ Toscana,Cala dei santi,1,2025-08-04,IMG_3883,Peyssonnelia spp.,YES,,0.4721
 Toscana,Cala dei santi,1,2025-08-04,IMG_3883,Paramuricea clavata,YES,,0.2522
 Toscana,Cala dei santi,1,2025-08-04,IMG_3883,Paramuricea clavata,YES,,0.1512
 Toscana,Cala dei santi,1,2025-08-04,IMG_3883,Paramuricea clavata,YES,,0.1112
-Toscana,Cala dei santi,1,2025-08-04,IMG_3883,Non-identifiable / Mixture Complex,YES,,84.5262
+Toscana,Cala dei santi,1,2025-08-04,IMG_3883,Sediment,YES,,27.2013
+Toscana,Cala dei santi,1,2025-08-04,IMG_3883,Encrusting calcified Rhodophyta,YES,,0.9011
+Toscana,Cala dei santi,1,2025-08-04,IMG_3883,Dead gorgonian,NO,,1.5513
+Toscana,Cala dei santi,1,2025-08-04,IMG_3883,Sediment,YES,,1.2274
+Toscana,Cala dei santi,1,2025-08-04,IMG_3883,Sediment,YES,,8.4831
+Toscana,Cala dei santi,1,2025-08-04,IMG_3883,Encrusting calcified Rhodophyta,YES,,0.3298
+Toscana,Cala dei santi,1,2025-08-04,IMG_3883,Unknown,NO,,0.0505
+Toscana,Cala dei santi,1,2025-08-04,IMG_3883,Unknown,NO,,0.0529
+Toscana,Cala dei santi,1,2025-08-04,IMG_3883,Leptopsammia pruvoti,YES,,0.0295
+Toscana,Cala dei santi,1,2025-08-04,IMG_3883,Sediment,YES,,3.5253
+Toscana,Cala dei santi,1,2025-08-04,IMG_3883,Non-identifiable / Mixture Complex,YES,,40.4936
 Toscana,Cala dei santi,1,2025-08-04,IMG_3884,Yellow encrusting  Porifera,YES,0.7162,0.0827
-Toscana,Cala dei santi,1,2025-08-04,IMG_3884,Paramuricea clavata,YES,0.6223,8.855
+Toscana,Cala dei santi,1,2025-08-04,IMG_3884,Paramuricea clavata,YES,0.6223,10.469
 Toscana,Cala dei santi,1,2025-08-04,IMG_3884,Yellow encrusting  Porifera,YES,0.5299,0.1257
 Toscana,Cala dei santi,1,2025-08-04,IMG_3884,Yellow encrusting  Porifera,YES,0.4872,0.3147
 Toscana,Cala dei santi,1,2025-08-04,IMG_3884,Yellow encrusting  Porifera,YES,0.375,0.0821
-Toscana,Cala dei santi,1,2025-08-04,IMG_3884,Ircinia oros,YES,0.3278,2.0187
+Toscana,Cala dei santi,1,2025-08-04,IMG_3884,Ircinia oros,YES,0.3278,0.8807
 Toscana,Cala dei santi,1,2025-08-04,IMG_3884,Yellow encrusting  Porifera,YES,0.2487,0.4045
 Toscana,Cala dei santi,1,2025-08-04,IMG_3884,Orange encrusting Bryozoa,YES,0.1983,0.4906
 Toscana,Cala dei santi,1,2025-08-04,IMG_3884,Leptopsammia pruvoti,YES,0.1967,0.1457
 Toscana,Cala dei santi,1,2025-08-04,IMG_3884,Yellow encrusting  Porifera,YES,0.1778,0.0816
 Toscana,Cala dei santi,1,2025-08-04,IMG_3884,Orange encrusting Porifera,YES,0.1643,0.5183
 Toscana,Cala dei santi,1,2025-08-04,IMG_3884,Yellow encrusting  Porifera,YES,0.1557,0.2703
-Toscana,Cala dei santi,1,2025-08-04,IMG_3884,Non-identifiable / Mixture Complex,YES,,86.61
+Toscana,Cala dei santi,1,2025-08-04,IMG_3884,Paramuricea clavata,YES,,0.3319
+Toscana,Cala dei santi,1,2025-08-04,IMG_3884,Polycitor/Pseudodistoma type,YES,,0.19
+Toscana,Cala dei santi,1,2025-08-04,IMG_3884,Sediment,YES,,27.5889
+Toscana,Cala dei santi,1,2025-08-04,IMG_3884,Leptopsammia pruvoti,YES,,0.1051
+Toscana,Cala dei santi,1,2025-08-04,IMG_3884,Leptopsammia pruvoti,YES,,0.0206
+Toscana,Cala dei santi,1,2025-08-04,IMG_3884,Black encrusting Porifera,YES,,0.4026
+Toscana,Cala dei santi,1,2025-08-04,IMG_3884,Yellow encrusting  Porifera,YES,,3.2646
+Toscana,Cala dei santi,1,2025-08-04,IMG_3884,Non-identifiable / Mixture Complex,YES,,54.2409
 Toscana,Cala dei santi,1,2025-08-04,IMG_3886,Yellow encrusting  Porifera,YES,0.8677,0.1711
 Toscana,Cala dei santi,1,2025-08-04,IMG_3886,Leptopsammia pruvoti,YES,0.7745,0.1552
 Toscana,Cala dei santi,1,2025-08-04,IMG_3886,Yellow encrusting  Porifera,YES,0.7429,0.0447
@@ -489,7 +582,7 @@ Toscana,Cala dei santi,1,2025-08-04,IMG_3886,Non-identifiable / Mixture Complex,
 Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Yellow encrusting  Porifera,YES,0.9632,0.0611
 Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Paramuricea clavata,YES,0.8575,0.1895
 Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Leptopsammia pruvoti,YES,0.8324,0.1648
-Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Leptopsammia pruvoti,YES,0.8225,0.1155
+Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Leptopsammia pruvoti,YES,0.8225,0.1082
 Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Paramuricea clavata,YES,0.8187,0.1551
 Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Yellow encrusting  Porifera,YES,0.8128,0.033
 Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Orange encrusting Porifera,YES,0.7994,0.3208
@@ -517,7 +610,6 @@ Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Orange encrusting Porifera,YES,0.57
 Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Leptopsammia pruvoti,YES,0.5565,0.0869
 Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Leptopsammia pruvoti,YES,0.5356,0.0468
 Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Leptopsammia pruvoti,YES,0.5137,0.0808
-Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Orange encrusting Porifera,YES,0.5124,0.1039
 Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Leptopsammia pruvoti,YES,0.5089,0.0814
 Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Leptopsammia pruvoti,YES,0.5061,0.0341
 Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Leptopsammia pruvoti,YES,0.5013,0.099
@@ -537,7 +629,7 @@ Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Paramuricea clavata,YES,0.3957,0.14
 Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Yellow encrusting  Porifera,YES,0.3845,0.0846
 Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Yellow encrusting  Porifera,YES,0.3547,0.0651
 Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Yellow encrusting  Porifera,YES,0.3405,0.0203
-Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Orange encrusting Porifera,YES,0.3389,0.7757
+Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Crella pulvinar,YES,0.3389,0.8123
 Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Orange encrusting Porifera,YES,0.3378,0.1156
 Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Leptopsammia pruvoti,YES,0.3355,0.072
 Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Yellow encrusting  Porifera,YES,0.3313,0.1187
@@ -549,10 +641,10 @@ Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Orange encrusting Bryozoa,YES,0.300
 Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Yellow encrusting  Porifera,YES,0.3001,0.0447
 Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Corynactis viridis,YES,0.2912,0.0386
 Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Orange encrusting Bryozoa,YES,0.2867,0.2227
-Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Yellow encrusting  Porifera,YES,0.2861,0.1807
+Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Leptopsammia pruvoti,YES,0.2861,0.3027
 Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Leptopsammia pruvoti,YES,0.2713,0.0762
 Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Leptopsammia pruvoti,YES,0.2601,0.0812
-Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Sampling gear,YES,0.2542,1.9983
+Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Sampling gear,YES,0.2542,2.6278
 Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Orange encrusting Bryozoa,YES,0.253,0.1759
 Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Orange encrusting Porifera,YES,0.2496,0.1311
 Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Yellow encrusting  Porifera,YES,0.2373,0.0091
@@ -575,7 +667,7 @@ Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Dysidea fragilis,NO,,4.6703
 Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Paramuricea clavata,YES,,0.1238
 Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Paramuricea clavata,YES,,0.0449
 Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Paramuricea clavata,YES,,0.6038
-Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Dysidea fragilis,NO,,2.9523
+Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Dysidea fragilis,NO,,3.1919
 Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Paramuricea clavata,YES,,0.0711
 Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Dysidea fragilis,NO,,0.5036
 Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Leptopsammia pruvoti,YES,,0.0704
@@ -585,7 +677,7 @@ Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Leptopsammia pruvoti,YES,,0.0214
 Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Leptopsammia pruvoti,YES,,0.0224
 Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Leptopsammia pruvoti,YES,,0.2431
 Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Serpulidae,YES,,0.0191
-Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Orange encrusting Porifera,YES,,0.5176
+Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Orange encrusting Porifera,YES,,2.2295
 Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Black encrusting Porifera,YES,,0.2768
 Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Yellow encrusting  Porifera,YES,,0.0366
 Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Didemnidae,YES,,0.1009
@@ -600,7 +692,27 @@ Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Leptopsammia pruvoti,YES,,0.0454
 Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Encrusting calcified Rhodophyta,YES,,0.099
 Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Unknown,NO,,0.0297
 Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Orange encrusting Porifera,YES,,0.0478
-Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Non-identifiable / Mixture Complex,YES,,72.9901
+Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Serpulidae,YES,,0.0413
+Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Serpulidae,YES,,0.0086
+Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Serpulidae,YES,,0.0078
+Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Reteporella spp.,YES,,0.0956
+Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Grey/White encrusting  Porifera,YES,,0.3709
+Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Leptopsammia pruvoti,YES,,0.0286
+Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Dark,YES,,0.4749
+Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Human 2,YES,,0.3477
+Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Serpulidae,YES,,0.0522
+Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Halimeda tuna,YES,,0.0372
+Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Branching Bryozoa,YES,,0.117
+Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Black encrusting Porifera,YES,,0.2797
+Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Orange encrusting Bryozoa,YES,,0.1371
+Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Green encrusting Bryozoa,YES,,0.0765
+Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Orange encrusting Porifera,YES,,0.1364
+Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Green encrusting Bryozoa,YES,,0.2035
+Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Leptopsammia pruvoti,YES,,0.0552
+Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Unknown,NO,,0.0385
+Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Unknown,NO,,0.0222
+Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Caberea boryi / Scrupocellaria spp.,NO,,0.1994
+Toscana,Cala dei santi,1,2025-08-04,IMG_3887,Non-identifiable / Mixture Complex,YES,,67.6508
 Toscana,Cala dei santi,1,2025-08-04,IMG_3888,Yellow encrusting  Porifera,YES,0.837,0.0577
 Toscana,Cala dei santi,1,2025-08-04,IMG_3888,Leptopsammia pruvoti,YES,0.783,0.1834
 Toscana,Cala dei santi,1,2025-08-04,IMG_3888,Leptopsammia pruvoti,YES,0.7189,0.1655
@@ -629,7 +741,7 @@ Toscana,Cala dei santi,1,2025-08-04,IMG_3888,Sampling gear,YES,0.1626,0.1282
 Toscana,Cala dei santi,1,2025-08-04,IMG_3888,Leptopsammia pruvoti,YES,0.1581,0.2083
 Toscana,Cala dei santi,1,2025-08-04,IMG_3888,Crambe crambe/Spirastrella cunctratrix,NO,0.1534,1.6238
 Toscana,Cala dei santi,1,2025-08-04,IMG_3888,Yellow encrusting  Porifera,YES,0.1513,0.0554
-Toscana,Cala dei santi,1,2025-08-04,IMG_3888,Paramuricea clavata,YES,,27.2409
+Toscana,Cala dei santi,1,2025-08-04,IMG_3888,Paramuricea clavata,YES,,28.3426
 Toscana,Cala dei santi,1,2025-08-04,IMG_3888,Paramuricea clavata,YES,,0.6925
 Toscana,Cala dei santi,1,2025-08-04,IMG_3888,Paramuricea clavata,YES,,0.6474
 Toscana,Cala dei santi,1,2025-08-04,IMG_3888,Paramuricea clavata,YES,,0.804
@@ -646,10 +758,18 @@ Toscana,Cala dei santi,1,2025-08-04,IMG_3888,Orange encrusting Bryozoa,YES,,0.12
 Toscana,Cala dei santi,1,2025-08-04,IMG_3888,Clathrina coriacea,YES,,0.0535
 Toscana,Cala dei santi,1,2025-08-04,IMG_3888,Paramuricea clavata,YES,,0.2861
 Toscana,Cala dei santi,1,2025-08-04,IMG_3888,Leptopsammia pruvoti,YES,,0.1158
-Toscana,Cala dei santi,1,2025-08-04,IMG_3888,Leptopsammia pruvoti,YES,,0.1154
+Toscana,Cala dei santi,1,2025-08-04,IMG_3888,Leptopsammia pruvoti,YES,,0.1461
 Toscana,Cala dei santi,1,2025-08-04,IMG_3888,Paramuricea clavata,YES,,2.9593
 Toscana,Cala dei santi,1,2025-08-04,IMG_3888,Flabellia petiolata,YES,,0.0598
 Toscana,Cala dei santi,1,2025-08-04,IMG_3888,Flabellia petiolata,YES,,0.1731
 Toscana,Cala dei santi,1,2025-08-04,IMG_3888,Leptopsammia pruvoti,YES,,0.0794
 Toscana,Cala dei santi,1,2025-08-04,IMG_3888,Leptopsammia pruvoti,YES,,0.0484
-Toscana,Cala dei santi,1,2025-08-04,IMG_3888,Non-identifiable / Mixture Complex,YES,,57.2718
+Toscana,Cala dei santi,1,2025-08-04,IMG_3888,Dead gorgonian,NO,,11.2591
+Toscana,Cala dei santi,1,2025-08-04,IMG_3888,Dark,YES,,2.6357
+Toscana,Cala dei santi,1,2025-08-04,IMG_3888,Leptopsammia pruvoti,YES,,0.0542
+Toscana,Cala dei santi,1,2025-08-04,IMG_3888,Leptopsammia pruvoti,YES,,0.0617
+Toscana,Cala dei santi,1,2025-08-04,IMG_3888,Leptopsammia pruvoti,YES,,0.0324
+Toscana,Cala dei santi,1,2025-08-04,IMG_3888,Leptopsammia pruvoti,YES,,0.061
+Toscana,Cala dei santi,1,2025-08-04,IMG_3888,Sediment,YES,,3.8998
+Toscana,Cala dei santi,1,2025-08-04,IMG_3888,Dark,YES,,1.3644
+Toscana,Cala dei santi,1,2025-08-04,IMG_3888,Non-identifiable / Mixture Complex,YES,,36.7718

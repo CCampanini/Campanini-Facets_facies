@@ -1,10 +1,10 @@
 ﻿Zone,Station,Transect,Date,Photo_ID,Class,In_Library,Confidence,Coverage (%)
 Liguria,Punta del faro,3,2026-04-20,DSC05822,Orange encrusting Bryozoa,YES,0.951,0.6329
 Liguria,Punta del faro,3,2026-04-20,DSC05822,Parazoanthus axinellae,YES,0.9351,0.7982
-Liguria,Punta del faro,3,2026-04-20,DSC05822,Parazoanthus axinellae,YES,0.9327,2.5458
+Liguria,Punta del faro,3,2026-04-20,DSC05822,Parazoanthus axinellae,YES,0.9327,2.6485
 Liguria,Punta del faro,3,2026-04-20,DSC05822,Leptopsammia pruvoti,YES,0.7762,0.0529
 Liguria,Punta del faro,3,2026-04-20,DSC05822,Orange encrusting Bryozoa,YES,0.6132,0.1502
-Liguria,Punta del faro,3,2026-04-20,DSC05822,Orange encrusting Porifera,YES,0.4596,0.1222
+Liguria,Punta del faro,3,2026-04-20,DSC05822,Orange encrusting Porifera,YES,0.4596,0.3982
 Liguria,Punta del faro,3,2026-04-20,DSC05822,Leptopsammia pruvoti,YES,0.4365,0.0464
 Liguria,Punta del faro,3,2026-04-20,DSC05822,Yellow encrusting  Porifera,YES,0.3844,0.0469
 Liguria,Punta del faro,3,2026-04-20,DSC05822,Unknown,NO,0.3407,0.2054
@@ -59,7 +59,21 @@ Liguria,Punta del faro,3,2026-04-20,DSC05822,Dark,YES,,1.5773
 Liguria,Punta del faro,3,2026-04-20,DSC05822,Crisia spp.,YES,,1.5562
 Liguria,Punta del faro,3,2026-04-20,DSC05822,Filograna implexa/Salamacina dysteri,YES,,6.5283
 Liguria,Punta del faro,3,2026-04-20,DSC05822,Unknown,NO,,0.2341
-Liguria,Punta del faro,3,2026-04-20,DSC05822,Non-identifiable / Mixture Complex,YES,,64.1436
+Liguria,Punta del faro,3,2026-04-20,DSC05822,Sediment,YES,,3.3232
+Liguria,Punta del faro,3,2026-04-20,DSC05822,Hydrozoa turf,YES,,1.3264
+Liguria,Punta del faro,3,2026-04-20,DSC05822,Sediment,YES,,1.3431
+Liguria,Punta del faro,3,2026-04-20,DSC05822,Parazoanthus axinellae,YES,,0.0572
+Liguria,Punta del faro,3,2026-04-20,DSC05822,Sediment,YES,,1.6302
+Liguria,Punta del faro,3,2026-04-20,DSC05822,Sediment,YES,,2.4314
+Liguria,Punta del faro,3,2026-04-20,DSC05822,Sediment,YES,,0.3518
+Liguria,Punta del faro,3,2026-04-20,DSC05822,Dark,YES,,0.6383
+Liguria,Punta del faro,3,2026-04-20,DSC05822,Erect flattened Rhodophyta,YES,,0.018
+Liguria,Punta del faro,3,2026-04-20,DSC05822,Erect flattened Rhodophyta,YES,,0.0143
+Liguria,Punta del faro,3,2026-04-20,DSC05822,Sediment,YES,,0.3116
+Liguria,Punta del faro,3,2026-04-20,DSC05822,Sediment,YES,,0.6542
+Liguria,Punta del faro,3,2026-04-20,DSC05822,Erect flattened Rhodophyta,YES,,0.1911
+Liguria,Punta del faro,3,2026-04-20,DSC05822,Dark,YES,,0.6924
+Liguria,Punta del faro,3,2026-04-20,DSC05822,Non-identifiable / Mixture Complex,YES,,50.832
 Liguria,Punta del faro,3,2026-04-20,DSC05823,Agelas oroides,YES,0.9389,2.5793
 Liguria,Punta del faro,3,2026-04-20,DSC05823,Orange encrusting Porifera,YES,0.9093,0.1374
 Liguria,Punta del faro,3,2026-04-20,DSC05823,Lithophyllum stictiforme,YES,0.8829,0.5894
@@ -101,8 +115,8 @@ Liguria,Punta del faro,3,2026-04-20,DSC05823,Caryophyllia inornata,YES,,0.0884
 Liguria,Punta del faro,3,2026-04-20,DSC05823,Parazoanthus axinellae,YES,,0.074
 Liguria,Punta del faro,3,2026-04-20,DSC05823,Parazoanthus axinellae,YES,,0.0238
 Liguria,Punta del faro,3,2026-04-20,DSC05823,Erect flattened Ochrophyta,YES,,0.26
-Liguria,Punta del faro,3,2026-04-20,DSC05823,Caryophyllia inornata,YES,,0.0454
-Liguria,Punta del faro,3,2026-04-20,DSC05823,Caryophyllia inornata,YES,,0.0349
+Liguria,Punta del faro,3,2026-04-20,DSC05823,Hoplangia durotrix,YES,,0.0454
+Liguria,Punta del faro,3,2026-04-20,DSC05823,Hoplangia durotrix,YES,,0.0349
 Liguria,Punta del faro,3,2026-04-20,DSC05823,Parazoanthus axinellae,YES,,0.0539
 Liguria,Punta del faro,3,2026-04-20,DSC05823,Leptopsammia pruvoti,YES,,0.0803
 Liguria,Punta del faro,3,2026-04-20,DSC05823,Leptopsammia pruvoti,YES,,0.1086
@@ -114,12 +128,53 @@ Liguria,Punta del faro,3,2026-04-20,DSC05823,Dark,YES,,0.3191
 Liguria,Punta del faro,3,2026-04-20,DSC05823,Parazoanthus axinellae,YES,,0.4408
 Liguria,Punta del faro,3,2026-04-20,DSC05823,Yellow encrusting  Porifera,YES,,0.0679
 Liguria,Punta del faro,3,2026-04-20,DSC05823,Leptopsammia pruvoti,YES,,0.0714
-Liguria,Punta del faro,3,2026-04-20,DSC05823,Caryophyllia inornata,YES,,0.1635
+Liguria,Punta del faro,3,2026-04-20,DSC05823,Hoplangia durotrix,YES,,0.1635
 Liguria,Punta del faro,3,2026-04-20,DSC05823,Leptopsammia pruvoti,YES,,0.0851
 Liguria,Punta del faro,3,2026-04-20,DSC05823,Orange encrusting Porifera,YES,,0.1356
 Liguria,Punta del faro,3,2026-04-20,DSC05823,Branching Bryozoa,YES,,0.0677
 Liguria,Punta del faro,3,2026-04-20,DSC05823,Orange encrusting Porifera,YES,,0.2534
-Liguria,Punta del faro,3,2026-04-20,DSC05823,Non-identifiable / Mixture Complex,YES,,86.7664
+Liguria,Punta del faro,3,2026-04-20,DSC05823,Sediment,YES,,1.4602
+Liguria,Punta del faro,3,2026-04-20,DSC05823,Sediment,YES,,1.2681
+Liguria,Punta del faro,3,2026-04-20,DSC05823,Sediment,YES,,2.2338
+Liguria,Punta del faro,3,2026-04-20,DSC05823,Sediment,YES,,0.5569
+Liguria,Punta del faro,3,2026-04-20,DSC05823,Sediment,YES,,0.7599
+Liguria,Punta del faro,3,2026-04-20,DSC05823,Sediment,YES,,0.0695
+Liguria,Punta del faro,3,2026-04-20,DSC05823,Sediment,YES,,0.7248
+Liguria,Punta del faro,3,2026-04-20,DSC05823,Sediment,YES,,0.3508
+Liguria,Punta del faro,3,2026-04-20,DSC05823,Sediment,YES,,0.3104
+Liguria,Punta del faro,3,2026-04-20,DSC05823,Sediment,YES,,0.4759
+Liguria,Punta del faro,3,2026-04-20,DSC05823,Sediment,YES,,0.4963
+Liguria,Punta del faro,3,2026-04-20,DSC05823,Sediment,YES,,0.3018
+Liguria,Punta del faro,3,2026-04-20,DSC05823,Sediment,YES,,0.3219
+Liguria,Punta del faro,3,2026-04-20,DSC05823,Crella pulvinar,YES,,0.0707
+Liguria,Punta del faro,3,2026-04-20,DSC05823,Sediment,YES,,0.9635
+Liguria,Punta del faro,3,2026-04-20,DSC05823,Erect flattened Ochrophyta,YES,,0.0963
+Liguria,Punta del faro,3,2026-04-20,DSC05823,Sediment,YES,,0.4487
+Liguria,Punta del faro,3,2026-04-20,DSC05823,Erect flattened Rhodophyta,YES,,0.0888
+Liguria,Punta del faro,3,2026-04-20,DSC05823,Erect flattened Rhodophyta,YES,,0.104
+Liguria,Punta del faro,3,2026-04-20,DSC05823,Erect flattened Rhodophyta,YES,,0.0355
+Liguria,Punta del faro,3,2026-04-20,DSC05823,Erect flattened Rhodophyta,YES,,0.3034
+Liguria,Punta del faro,3,2026-04-20,DSC05823,Erect flattened Rhodophyta,YES,,0.0588
+Liguria,Punta del faro,3,2026-04-20,DSC05823,Erect flattened Rhodophyta,YES,,0.0313
+Liguria,Punta del faro,3,2026-04-20,DSC05823,Erect flattened Rhodophyta,YES,,0.0725
+Liguria,Punta del faro,3,2026-04-20,DSC05823,Erect flattened Rhodophyta,YES,,0.1057
+Liguria,Punta del faro,3,2026-04-20,DSC05823,Erect flattened Rhodophyta,YES,,0.0863
+Liguria,Punta del faro,3,2026-04-20,DSC05823,Erect flattened Rhodophyta,YES,,0.0557
+Liguria,Punta del faro,3,2026-04-20,DSC05823,Erect flattened Rhodophyta,YES,,0.1259
+Liguria,Punta del faro,3,2026-04-20,DSC05823,Erect flattened Rhodophyta,YES,,0.0171
+Liguria,Punta del faro,3,2026-04-20,DSC05823,Erect flattened Rhodophyta,YES,,0.0831
+Liguria,Punta del faro,3,2026-04-20,DSC05823,Erect flattened Rhodophyta,YES,,0.0521
+Liguria,Punta del faro,3,2026-04-20,DSC05823,Erect flattened Rhodophyta,YES,,0.0234
+Liguria,Punta del faro,3,2026-04-20,DSC05823,Erect flattened Rhodophyta,YES,,0.0401
+Liguria,Punta del faro,3,2026-04-20,DSC05823,Erect flattened Rhodophyta,YES,,0.0149
+Liguria,Punta del faro,3,2026-04-20,DSC05823,Erect flattened Rhodophyta,YES,,0.0331
+Liguria,Punta del faro,3,2026-04-20,DSC05823,Sediment,YES,,0.1391
+Liguria,Punta del faro,3,2026-04-20,DSC05823,Sediment,YES,,0.4127
+Liguria,Punta del faro,3,2026-04-20,DSC05823,Sediment,YES,,0.2534
+Liguria,Punta del faro,3,2026-04-20,DSC05823,Parazoanthus axinellae,YES,,0.0394
+Liguria,Punta del faro,3,2026-04-20,DSC05823,Erect flattened Ochrophyta,YES,,0.0609
+Liguria,Punta del faro,3,2026-04-20,DSC05823,Erect flattened Rhodophyta,YES,,0.0255
+Liguria,Punta del faro,3,2026-04-20,DSC05823,Non-identifiable / Mixture Complex,YES,,73.5965
 Liguria,Punta del faro,3,2026-04-20,DSC05824,Parazoanthus axinellae,YES,0.9414,0.2307
 Liguria,Punta del faro,3,2026-04-20,DSC05824,Orange encrusting Porifera,YES,0.8166,0.1266
 Liguria,Punta del faro,3,2026-04-20,DSC05824,Parazoanthus axinellae,YES,0.7691,0.2669
@@ -131,7 +186,7 @@ Liguria,Punta del faro,3,2026-04-20,DSC05824,Leptopsammia pruvoti,YES,0.5168,0.0
 Liguria,Punta del faro,3,2026-04-20,DSC05824,Parazoanthus axinellae,YES,0.4744,0.2708
 Liguria,Punta del faro,3,2026-04-20,DSC05824,Sampling gear,YES,0.4162,0.0613
 Liguria,Punta del faro,3,2026-04-20,DSC05824,Sampling gear,YES,0.4154,0.009
-Liguria,Punta del faro,3,2026-04-20,DSC05824,Mesophyllum alternans,YES,0.4079,2.0006
+Liguria,Punta del faro,3,2026-04-20,DSC05824,Mesophyllum alternans,YES,0.4079,1.9274
 Liguria,Punta del faro,3,2026-04-20,DSC05824,Mesophyllum alternans,YES,0.3007,0.959
 Liguria,Punta del faro,3,2026-04-20,DSC05824,Leptopsammia pruvoti,YES,0.3006,0.0843
 Liguria,Punta del faro,3,2026-04-20,DSC05824,Encrusting calcified Rhodophyta,YES,0.2959,0.3135
@@ -170,9 +225,51 @@ Liguria,Punta del faro,3,2026-04-20,DSC05824,Crevice,YES,,0.074
 Liguria,Punta del faro,3,2026-04-20,DSC05824,Orange encrusting Bryozoa,YES,,0.1416
 Liguria,Punta del faro,3,2026-04-20,DSC05824,Aplidium spp.,YES,,0.08
 Liguria,Punta del faro,3,2026-04-20,DSC05824,Yellow encrusting  Porifera,YES,,0.0412
-Liguria,Punta del faro,3,2026-04-20,DSC05824,Red encrusting Porifera,NO,,0.2258
+Liguria,Punta del faro,3,2026-04-20,DSC05824,Alcyonium coralloides,YES,,0.2258
 Liguria,Punta del faro,3,2026-04-20,DSC05824,Brown turf algae,YES,,0.5179
-Liguria,Punta del faro,3,2026-04-20,DSC05824,Non-identifiable / Mixture Complex,YES,,79.9733
+Liguria,Punta del faro,3,2026-04-20,DSC05824,Sediment,YES,,0.8883
+Liguria,Punta del faro,3,2026-04-20,DSC05824,Sediment,YES,,2.5668
+Liguria,Punta del faro,3,2026-04-20,DSC05824,Leptopsammia pruvoti,YES,,0.0376
+Liguria,Punta del faro,3,2026-04-20,DSC05824,Sediment,YES,,1.6212
+Liguria,Punta del faro,3,2026-04-20,DSC05824,Sediment,YES,,1.0361
+Liguria,Punta del faro,3,2026-04-20,DSC05824,Sediment,YES,,1.3312
+Liguria,Punta del faro,3,2026-04-20,DSC05824,Sediment,YES,,0.3817
+Liguria,Punta del faro,3,2026-04-20,DSC05824,Sediment,YES,,1.6069
+Liguria,Punta del faro,3,2026-04-20,DSC05824,Sediment,YES,,0.5379
+Liguria,Punta del faro,3,2026-04-20,DSC05824,Sediment,YES,,0.1936
+Liguria,Punta del faro,3,2026-04-20,DSC05824,Sediment,YES,,0.2907
+Liguria,Punta del faro,3,2026-04-20,DSC05824,Sediment,YES,,0.2075
+Liguria,Punta del faro,3,2026-04-20,DSC05824,Sediment,YES,,0.1619
+Liguria,Punta del faro,3,2026-04-20,DSC05824,Sediment,YES,,0.3558
+Liguria,Punta del faro,3,2026-04-20,DSC05824,Sediment,YES,,0.3511
+Liguria,Punta del faro,3,2026-04-20,DSC05824,Sediment,YES,,0.3809
+Liguria,Punta del faro,3,2026-04-20,DSC05824,Dark,YES,,0.6941
+Liguria,Punta del faro,3,2026-04-20,DSC05824,Sediment,YES,,1.3956
+Liguria,Punta del faro,3,2026-04-20,DSC05824,Sediment,YES,,0.8804
+Liguria,Punta del faro,3,2026-04-20,DSC05824,Erect flattened Rhodophyta,YES,,0.0696
+Liguria,Punta del faro,3,2026-04-20,DSC05824,Erect flattened Rhodophyta,YES,,0.0217
+Liguria,Punta del faro,3,2026-04-20,DSC05824,Erect flattened Rhodophyta,YES,,0.0346
+Liguria,Punta del faro,3,2026-04-20,DSC05824,Erect flattened Rhodophyta,YES,,0.0248
+Liguria,Punta del faro,3,2026-04-20,DSC05824,Erect flattened Rhodophyta,YES,,0.0171
+Liguria,Punta del faro,3,2026-04-20,DSC05824,Erect flattened Rhodophyta,YES,,0.1537
+Liguria,Punta del faro,3,2026-04-20,DSC05824,Erect flattened Rhodophyta,YES,,0.0395
+Liguria,Punta del faro,3,2026-04-20,DSC05824,Erect flattened Rhodophyta,YES,,0.0659
+Liguria,Punta del faro,3,2026-04-20,DSC05824,Erect flattened Rhodophyta,YES,,0.077
+Liguria,Punta del faro,3,2026-04-20,DSC05824,Erect flattened Rhodophyta,YES,,0.0351
+Liguria,Punta del faro,3,2026-04-20,DSC05824,Sediment,YES,,0.2728
+Liguria,Punta del faro,3,2026-04-20,DSC05824,Erect flattened Rhodophyta,YES,,0.0923
+Liguria,Punta del faro,3,2026-04-20,DSC05824,Erect flattened Rhodophyta,YES,,0.0129
+Liguria,Punta del faro,3,2026-04-20,DSC05824,Erect flattened Rhodophyta,YES,,0.1132
+Liguria,Punta del faro,3,2026-04-20,DSC05824,Erect flattened Rhodophyta,YES,,0.0373
+Liguria,Punta del faro,3,2026-04-20,DSC05824,Erect flattened Rhodophyta,YES,,0.2649
+Liguria,Punta del faro,3,2026-04-20,DSC05824,Erect flattened Rhodophyta,YES,,0.0547
+Liguria,Punta del faro,3,2026-04-20,DSC05824,Erect flattened Rhodophyta,YES,,0.0947
+Liguria,Punta del faro,3,2026-04-20,DSC05824,Erect flattened Rhodophyta,YES,,0.0991
+Liguria,Punta del faro,3,2026-04-20,DSC05824,Erect flattened Rhodophyta,YES,,0.0775
+Liguria,Punta del faro,3,2026-04-20,DSC05824,Crella pulvinar,YES,,0.1399
+Liguria,Punta del faro,3,2026-04-20,DSC05824,Dark,YES,,0.383
+Liguria,Punta del faro,3,2026-04-20,DSC05824,Dark,YES,,0.4392
+Liguria,Punta del faro,3,2026-04-20,DSC05824,Non-identifiable / Mixture Complex,YES,,62.5152
 Liguria,Punta del faro,3,2026-04-20,DSC05825,Aplidium spp.,YES,0.7792,0.0572
 Liguria,Punta del faro,3,2026-04-20,DSC05825,Pentapora spp. / Schizotheca serratimargo,YES,0.7339,0.2231
 Liguria,Punta del faro,3,2026-04-20,DSC05825,Aplysina cavernicola,YES,0.7246,0.2177
@@ -206,10 +303,10 @@ Liguria,Punta del faro,3,2026-04-20,DSC05825,Sampling gear,YES,0.2596,0.0271
 Liguria,Punta del faro,3,2026-04-20,DSC05825,Serpulidae,YES,0.256,0.0295
 Liguria,Punta del faro,3,2026-04-20,DSC05825,Parazoanthus axinellae,YES,0.2481,0.0354
 Liguria,Punta del faro,3,2026-04-20,DSC05825,Orange encrusting Bryozoa,YES,0.248,0.0749
-Liguria,Punta del faro,3,2026-04-20,DSC05825,Peyssonnelia spp.,YES,0.2404,0.0199
+Liguria,Punta del faro,3,2026-04-20,DSC05825,Erect flattened Rhodophyta,YES,0.2404,0.0199
 Liguria,Punta del faro,3,2026-04-20,DSC05825,Peyssonnelia spp.,YES,0.2346,0.0838
 Liguria,Punta del faro,3,2026-04-20,DSC05825,Green encrusting Bryozoa,YES,0.2258,0.0252
-Liguria,Punta del faro,3,2026-04-20,DSC05825,Encrusting Bryozoa,YES,0.2153,0.1397
+Liguria,Punta del faro,3,2026-04-20,DSC05825,Encrusting Bryozoa,YES,0.2153,0.1554
 Liguria,Punta del faro,3,2026-04-20,DSC05825,Green encrusting Bryozoa,YES,0.2148,0.0464
 Liguria,Punta del faro,3,2026-04-20,DSC05825,Peyssonnelia spp.,YES,0.2127,0.0596
 Liguria,Punta del faro,3,2026-04-20,DSC05825,Lithophyllum stictiforme,YES,0.1976,0.3389
@@ -257,7 +354,60 @@ Liguria,Punta del faro,3,2026-04-20,DSC05825,Unknown,NO,,0.1972
 Liguria,Punta del faro,3,2026-04-20,DSC05825,Parazoanthus axinellae,YES,,0.0193
 Liguria,Punta del faro,3,2026-04-20,DSC05825,Unknown,NO,,0.1273
 Liguria,Punta del faro,3,2026-04-20,DSC05825,Sediment,YES,,1.3959
-Liguria,Punta del faro,3,2026-04-20,DSC05825,Non-identifiable / Mixture Complex,YES,,75.8017
+Liguria,Punta del faro,3,2026-04-20,DSC05825,Sediment,YES,,0.6067
+Liguria,Punta del faro,3,2026-04-20,DSC05825,Sediment,YES,,0.3241
+Liguria,Punta del faro,3,2026-04-20,DSC05825,Sediment,YES,,0.664
+Liguria,Punta del faro,3,2026-04-20,DSC05825,Sediment,YES,,0.284
+Liguria,Punta del faro,3,2026-04-20,DSC05825,Sediment,YES,,0.2927
+Liguria,Punta del faro,3,2026-04-20,DSC05825,Sediment,YES,,0.9116
+Liguria,Punta del faro,3,2026-04-20,DSC05825,Dark,YES,,0.4379
+Liguria,Punta del faro,3,2026-04-20,DSC05825,Dark,YES,,0.0985
+Liguria,Punta del faro,3,2026-04-20,DSC05825,Dark,YES,,0.1287
+Liguria,Punta del faro,3,2026-04-20,DSC05825,Erect flattened Rhodophyta,YES,,0.874
+Liguria,Punta del faro,3,2026-04-20,DSC05825,Erect flattened Rhodophyta,YES,,0.1826
+Liguria,Punta del faro,3,2026-04-20,DSC05825,Erect flattened Rhodophyta,YES,,0.0412
+Liguria,Punta del faro,3,2026-04-20,DSC05825,Erect flattened Rhodophyta,YES,,0.0434
+Liguria,Punta del faro,3,2026-04-20,DSC05825,Sediment,YES,,0.1203
+Liguria,Punta del faro,3,2026-04-20,DSC05825,Cornularia cornucopiae,YES,,0.0096
+Liguria,Punta del faro,3,2026-04-20,DSC05825,Erect flattened Rhodophyta,YES,,0.0482
+Liguria,Punta del faro,3,2026-04-20,DSC05825,Erect flattened Rhodophyta,YES,,0.059
+Liguria,Punta del faro,3,2026-04-20,DSC05825,Erect flattened Rhodophyta,YES,,0.1466
+Liguria,Punta del faro,3,2026-04-20,DSC05825,Erect flattened Rhodophyta,YES,,0.0449
+Liguria,Punta del faro,3,2026-04-20,DSC05825,Erect flattened Rhodophyta,YES,,0.1193
+Liguria,Punta del faro,3,2026-04-20,DSC05825,Erect flattened Rhodophyta,YES,,0.0125
+Liguria,Punta del faro,3,2026-04-20,DSC05825,Erect flattened Rhodophyta,YES,,0.0191
+Liguria,Punta del faro,3,2026-04-20,DSC05825,Erect flattened Rhodophyta,YES,,0.0138
+Liguria,Punta del faro,3,2026-04-20,DSC05825,Erect flattened Rhodophyta,YES,,0.0136
+Liguria,Punta del faro,3,2026-04-20,DSC05825,Sediment,YES,,0.1916
+Liguria,Punta del faro,3,2026-04-20,DSC05825,Orange encrusting Bryozoa,YES,,0.4845
+Liguria,Punta del faro,3,2026-04-20,DSC05825,Erect flattened Rhodophyta,YES,,0.0193
+Liguria,Punta del faro,3,2026-04-20,DSC05825,Erect flattened Rhodophyta,YES,,0.0078
+Liguria,Punta del faro,3,2026-04-20,DSC05825,Erect flattened Rhodophyta,YES,,0.0177
+Liguria,Punta del faro,3,2026-04-20,DSC05825,Erect flattened Rhodophyta,YES,,0.0591
+Liguria,Punta del faro,3,2026-04-20,DSC05825,Erect flattened Rhodophyta,YES,,0.0167
+Liguria,Punta del faro,3,2026-04-20,DSC05825,Erect flattened Rhodophyta,YES,,0.0158
+Liguria,Punta del faro,3,2026-04-20,DSC05825,Erect flattened Rhodophyta,YES,,0.0175
+Liguria,Punta del faro,3,2026-04-20,DSC05825,Erect flattened Rhodophyta,YES,,0.0343
+Liguria,Punta del faro,3,2026-04-20,DSC05825,Encrusting calcified Rhodophyta,YES,,0.247
+Liguria,Punta del faro,3,2026-04-20,DSC05825,Erect flattened Rhodophyta,YES,,0.2405
+Liguria,Punta del faro,3,2026-04-20,DSC05825,Erect flattened Rhodophyta,YES,,0.1395
+Liguria,Punta del faro,3,2026-04-20,DSC05825,Erect flattened Rhodophyta,YES,,0.0149
+Liguria,Punta del faro,3,2026-04-20,DSC05825,Erect flattened Rhodophyta,YES,,0.0076
+Liguria,Punta del faro,3,2026-04-20,DSC05825,Erect flattened Rhodophyta,YES,,0.3004
+Liguria,Punta del faro,3,2026-04-20,DSC05825,Erect flattened Rhodophyta,YES,,0.0131
+Liguria,Punta del faro,3,2026-04-20,DSC05825,Erect flattened Rhodophyta,YES,,0.0343
+Liguria,Punta del faro,3,2026-04-20,DSC05825,Sediment,YES,,0.088
+Liguria,Punta del faro,3,2026-04-20,DSC05825,Sediment,YES,,0.1943
+Liguria,Punta del faro,3,2026-04-20,DSC05825,Erect flattened Rhodophyta,YES,,0.0211
+Liguria,Punta del faro,3,2026-04-20,DSC05825,Sediment,YES,,0.1471
+Liguria,Punta del faro,3,2026-04-20,DSC05825,Orange encrusting Porifera,YES,,0.3076
+Liguria,Punta del faro,3,2026-04-20,DSC05825,Erect flattened Rhodophyta,YES,,0.0118
+Liguria,Punta del faro,3,2026-04-20,DSC05825,Erect flattened Rhodophyta,YES,,0.0693
+Liguria,Punta del faro,3,2026-04-20,DSC05825,Erect flattened Rhodophyta,YES,,0.0813
+Liguria,Punta del faro,3,2026-04-20,DSC05825,Erect flattened Rhodophyta,YES,,0.0479
+Liguria,Punta del faro,3,2026-04-20,DSC05825,Sediment,YES,,0.5182
+Liguria,Punta del faro,3,2026-04-20,DSC05825,Sediment,YES,,0.6165
+Liguria,Punta del faro,3,2026-04-20,DSC05825,Non-identifiable / Mixture Complex,YES,,66.3339
 Liguria,Punta del faro,3,2026-04-20,DSC05826,Orange encrusting Bryozoa,YES,0.9629,0.2002
 Liguria,Punta del faro,3,2026-04-20,DSC05826,Lithophyllum stictiforme,YES,0.9447,0.4027
 Liguria,Punta del faro,3,2026-04-20,DSC05826,Lithophyllum stictiforme,YES,0.9208,0.4834
@@ -289,7 +439,7 @@ Liguria,Punta del faro,3,2026-04-20,DSC05826,Adeonella calveti/Smittina cervicor
 Liguria,Punta del faro,3,2026-04-20,DSC05826,Lithophyllum stictiforme,YES,0.389,0.1816
 Liguria,Punta del faro,3,2026-04-20,DSC05826,Peyssonnelia spp.,YES,0.3769,0.0181
 Liguria,Punta del faro,3,2026-04-20,DSC05826,Sediment,YES,0.3709,0.3357
-Liguria,Punta del faro,3,2026-04-20,DSC05826,Peyssonnelia spp.,YES,0.339,1.0817
+Liguria,Punta del faro,3,2026-04-20,DSC05826,Peyssonnelia spp.,YES,0.339,0.5587
 Liguria,Punta del faro,3,2026-04-20,DSC05826,Caryophyllia inornata,YES,0.2989,0.0207
 Liguria,Punta del faro,3,2026-04-20,DSC05826,Adeonella calveti/Smittina cervicornis,YES,0.2919,0.1435
 Liguria,Punta del faro,3,2026-04-20,DSC05826,Peyssonnelia spp.,YES,0.2911,0.0444
@@ -324,12 +474,67 @@ Liguria,Punta del faro,3,2026-04-20,DSC05826,Crevice,YES,,0.5288
 Liguria,Punta del faro,3,2026-04-20,DSC05826,Encrusting calcified Rhodophyta,YES,,0.0186
 Liguria,Punta del faro,3,2026-04-20,DSC05826,Branching Bryozoa,YES,,0.2334
 Liguria,Punta del faro,3,2026-04-20,DSC05826,Crella pulvinar,YES,,0.1332
-Liguria,Punta del faro,3,2026-04-20,DSC05826,Sediment,YES,,3.7036
+Liguria,Punta del faro,3,2026-04-20,DSC05826,Sediment,YES,,3.6777
 Liguria,Punta del faro,3,2026-04-20,DSC05826,Sediment,YES,,1.926
 Liguria,Punta del faro,3,2026-04-20,DSC05826,Sediment,YES,,1.9484
 Liguria,Punta del faro,3,2026-04-20,DSC05826,Orange encrusting Porifera,YES,,0.0369
 Liguria,Punta del faro,3,2026-04-20,DSC05826,Sediment,YES,,1.0801
-Liguria,Punta del faro,3,2026-04-20,DSC05826,Non-identifiable / Mixture Complex,YES,,73.1082
+Liguria,Punta del faro,3,2026-04-20,DSC05826,Sediment,YES,,0.4904
+Liguria,Punta del faro,3,2026-04-20,DSC05826,Sediment,YES,,0.1199
+Liguria,Punta del faro,3,2026-04-20,DSC05826,Sediment,YES,,0.3915
+Liguria,Punta del faro,3,2026-04-20,DSC05826,Erect flattened Ochrophyta,YES,,0.2049
+Liguria,Punta del faro,3,2026-04-20,DSC05826,Erect flattened Ochrophyta,YES,,0.4699
+Liguria,Punta del faro,3,2026-04-20,DSC05826,Erect flattened Ochrophyta,YES,,0.1499
+Liguria,Punta del faro,3,2026-04-20,DSC05826,Erect flattened Ochrophyta,YES,,0.0226
+Liguria,Punta del faro,3,2026-04-20,DSC05826,Erect flattened Ochrophyta,YES,,0.0212
+Liguria,Punta del faro,3,2026-04-20,DSC05826,Erect flattened Ochrophyta,YES,,0.0538
+Liguria,Punta del faro,3,2026-04-20,DSC05826,Erect flattened Ochrophyta,YES,,0.0247
+Liguria,Punta del faro,3,2026-04-20,DSC05826,Erect flattened Ochrophyta,YES,,0.0093
+Liguria,Punta del faro,3,2026-04-20,DSC05826,Erect flattened Ochrophyta,YES,,0.0464
+Liguria,Punta del faro,3,2026-04-20,DSC05826,Sediment,YES,,0.412
+Liguria,Punta del faro,3,2026-04-20,DSC05826,Sediment,YES,,0.3535
+Liguria,Punta del faro,3,2026-04-20,DSC05826,Erect flattened Ochrophyta,YES,,0.0666
+Liguria,Punta del faro,3,2026-04-20,DSC05826,Erect flattened Ochrophyta,YES,,0.0145
+Liguria,Punta del faro,3,2026-04-20,DSC05826,Erect flattened Rhodophyta,YES,,0.0783
+Liguria,Punta del faro,3,2026-04-20,DSC05826,Erect flattened Rhodophyta,YES,,0.0693
+Liguria,Punta del faro,3,2026-04-20,DSC05826,Erect flattened Rhodophyta,YES,,0.0137
+Liguria,Punta del faro,3,2026-04-20,DSC05826,Erect flattened Rhodophyta,YES,,0.0056
+Liguria,Punta del faro,3,2026-04-20,DSC05826,Erect flattened Rhodophyta,YES,,0.1616
+Liguria,Punta del faro,3,2026-04-20,DSC05826,Erect flattened Rhodophyta,YES,,0.0229
+Liguria,Punta del faro,3,2026-04-20,DSC05826,Erect flattened Rhodophyta,YES,,0.0473
+Liguria,Punta del faro,3,2026-04-20,DSC05826,Erect flattened Rhodophyta,YES,,0.0487
+Liguria,Punta del faro,3,2026-04-20,DSC05826,Sediment,YES,,0.3989
+Liguria,Punta del faro,3,2026-04-20,DSC05826,Erect flattened Rhodophyta,YES,,0.0531
+Liguria,Punta del faro,3,2026-04-20,DSC05826,Erect flattened Rhodophyta,YES,,0.0712
+Liguria,Punta del faro,3,2026-04-20,DSC05826,Erect flattened Rhodophyta,YES,,0.013
+Liguria,Punta del faro,3,2026-04-20,DSC05826,Erect flattened Rhodophyta,YES,,0.0136
+Liguria,Punta del faro,3,2026-04-20,DSC05826,Erect flattened Rhodophyta,YES,,0.0598
+Liguria,Punta del faro,3,2026-04-20,DSC05826,Erect flattened Rhodophyta,YES,,0.0336
+Liguria,Punta del faro,3,2026-04-20,DSC05826,Sediment,YES,,0.0965
+Liguria,Punta del faro,3,2026-04-20,DSC05826,Sediment,YES,,0.6184
+Liguria,Punta del faro,3,2026-04-20,DSC05826,Hydrozoa turf,YES,,0.774
+Liguria,Punta del faro,3,2026-04-20,DSC05826,Erect flattened Rhodophyta,YES,,0.1603
+Liguria,Punta del faro,3,2026-04-20,DSC05826,Erect flattened Rhodophyta,YES,,0.0373
+Liguria,Punta del faro,3,2026-04-20,DSC05826,Erect flattened Rhodophyta,YES,,0.096
+Liguria,Punta del faro,3,2026-04-20,DSC05826,Sediment,YES,,0.1572
+Liguria,Punta del faro,3,2026-04-20,DSC05826,Sediment,YES,,0.1892
+Liguria,Punta del faro,3,2026-04-20,DSC05826,Erect flattened Rhodophyta,YES,,0.1005
+Liguria,Punta del faro,3,2026-04-20,DSC05826,Erect flattened Rhodophyta,YES,,0.1213
+Liguria,Punta del faro,3,2026-04-20,DSC05826,Erect flattened Rhodophyta,YES,,0.0165
+Liguria,Punta del faro,3,2026-04-20,DSC05826,Erect flattened Rhodophyta,YES,,0.0269
+Liguria,Punta del faro,3,2026-04-20,DSC05826,Erect flattened Rhodophyta,YES,,0.0177
+Liguria,Punta del faro,3,2026-04-20,DSC05826,Erect flattened Rhodophyta,YES,,0.0442
+Liguria,Punta del faro,3,2026-04-20,DSC05826,Erect flattened Rhodophyta,YES,,0.1173
+Liguria,Punta del faro,3,2026-04-20,DSC05826,Erect flattened Rhodophyta,YES,,0.0192
+Liguria,Punta del faro,3,2026-04-20,DSC05826,Sediment,YES,,0.0911
+Liguria,Punta del faro,3,2026-04-20,DSC05826,Erect flattened Rhodophyta,YES,,0.2762
+Liguria,Punta del faro,3,2026-04-20,DSC05826,Erect flattened Rhodophyta,YES,,0.19
+Liguria,Punta del faro,3,2026-04-20,DSC05826,Erect flattened Rhodophyta,YES,,0.0675
+Liguria,Punta del faro,3,2026-04-20,DSC05826,Erect flattened Rhodophyta,YES,,0.0637
+Liguria,Punta del faro,3,2026-04-20,DSC05826,Erect flattened Rhodophyta,YES,,0.0433
+Liguria,Punta del faro,3,2026-04-20,DSC05826,Erect flattened Rhodophyta,YES,,0.0073
+Liguria,Punta del faro,3,2026-04-20,DSC05826,Erect flattened Rhodophyta,YES,,0.0149
+Liguria,Punta del faro,3,2026-04-20,DSC05826,Non-identifiable / Mixture Complex,YES,,66.3966
 Liguria,Punta del faro,3,2026-04-20,DSC05827,Yellow encrusting  Porifera,YES,0.9018,0.2373
 Liguria,Punta del faro,3,2026-04-20,DSC05827,Aplidium spp.,YES,0.8576,0.0874
 Liguria,Punta del faro,3,2026-04-20,DSC05827,Sampling gear,YES,0.7549,0.129
@@ -370,7 +575,7 @@ Liguria,Punta del faro,3,2026-04-20,DSC05827,Parazoanthus axinellae,YES,0.1905,0
 Liguria,Punta del faro,3,2026-04-20,DSC05827,Sampling gear,YES,0.1905,0.0017
 Liguria,Punta del faro,3,2026-04-20,DSC05827,Parazoanthus axinellae,YES,0.19,2.804
 Liguria,Punta del faro,3,2026-04-20,DSC05827,Orange encrusting Bryozoa,YES,0.1793,0.0554
-Liguria,Punta del faro,3,2026-04-20,DSC05827,Schizoretepora serratirmargo,NO,0.1727,0.4456
+Liguria,Punta del faro,3,2026-04-20,DSC05827,Schizoretepora serratimargo,NO,0.1727,0.4456
 Liguria,Punta del faro,3,2026-04-20,DSC05827,Sampling gear,YES,0.1689,0.0326
 Liguria,Punta del faro,3,2026-04-20,DSC05827,Caryophyllia inornata,YES,0.1686,0.0138
 Liguria,Punta del faro,3,2026-04-20,DSC05827,Turbicellepora avicularis,YES,0.1635,0.1431
@@ -407,12 +612,56 @@ Liguria,Punta del faro,3,2026-04-20,DSC05827,Leptopsammia pruvoti,YES,,0.0208
 Liguria,Punta del faro,3,2026-04-20,DSC05827,Encrusting calcified Rhodophyta,YES,,0.0261
 Liguria,Punta del faro,3,2026-04-20,DSC05827,Flabellia petiolata,YES,,0.1654
 Liguria,Punta del faro,3,2026-04-20,DSC05827,Leptopsammia pruvoti,YES,,0.0473
-Liguria,Punta del faro,3,2026-04-20,DSC05827,Non-identifiable / Mixture Complex,YES,,74.8115
+Liguria,Punta del faro,3,2026-04-20,DSC05827,Sediment,YES,,0.2822
+Liguria,Punta del faro,3,2026-04-20,DSC05827,Erect flattened Rhodophyta,YES,,0.016
+Liguria,Punta del faro,3,2026-04-20,DSC05827,Erect flattened Rhodophyta,YES,,0.0828
+Liguria,Punta del faro,3,2026-04-20,DSC05827,Erect flattened Rhodophyta,YES,,0.0336
+Liguria,Punta del faro,3,2026-04-20,DSC05827,Erect flattened Rhodophyta,YES,,0.0186
+Liguria,Punta del faro,3,2026-04-20,DSC05827,Erect flattened Rhodophyta,YES,,0.0207
+Liguria,Punta del faro,3,2026-04-20,DSC05827,Sediment,YES,,0.0921
+Liguria,Punta del faro,3,2026-04-20,DSC05827,Erect flattened Rhodophyta,YES,,0.0784
+Liguria,Punta del faro,3,2026-04-20,DSC05827,Erect flattened Rhodophyta,YES,,0.0613
+Liguria,Punta del faro,3,2026-04-20,DSC05827,Erect flattened Rhodophyta,YES,,0.0345
+Liguria,Punta del faro,3,2026-04-20,DSC05827,Erect flattened Rhodophyta,YES,,0.0225
+Liguria,Punta del faro,3,2026-04-20,DSC05827,Erect flattened Rhodophyta,YES,,0.0797
+Liguria,Punta del faro,3,2026-04-20,DSC05827,Erect flattened Rhodophyta,YES,,0.0623
+Liguria,Punta del faro,3,2026-04-20,DSC05827,Erect flattened Rhodophyta,YES,,0.0741
+Liguria,Punta del faro,3,2026-04-20,DSC05827,Erect flattened Rhodophyta,YES,,0.1006
+Liguria,Punta del faro,3,2026-04-20,DSC05827,Erect flattened Rhodophyta,YES,,0.3883
+Liguria,Punta del faro,3,2026-04-20,DSC05827,Erect flattened Rhodophyta,YES,,0.0511
+Liguria,Punta del faro,3,2026-04-20,DSC05827,Erect flattened Rhodophyta,YES,,0.0861
+Liguria,Punta del faro,3,2026-04-20,DSC05827,Sediment,YES,,0.2042
+Liguria,Punta del faro,3,2026-04-20,DSC05827,Erect flattened Rhodophyta,YES,,0.1541
+Liguria,Punta del faro,3,2026-04-20,DSC05827,Sediment,YES,,0.1765
+Liguria,Punta del faro,3,2026-04-20,DSC05827,Erect flattened Rhodophyta,YES,,0.1324
+Liguria,Punta del faro,3,2026-04-20,DSC05827,Sediment,YES,,0.2797
+Liguria,Punta del faro,3,2026-04-20,DSC05827,Sediment,YES,,0.1122
+Liguria,Punta del faro,3,2026-04-20,DSC05827,Unknown,NO,,0.0416
+Liguria,Punta del faro,3,2026-04-20,DSC05827,Erect flattened Rhodophyta,YES,,0.048
+Liguria,Punta del faro,3,2026-04-20,DSC05827,Erect flattened Rhodophyta,YES,,0.0277
+Liguria,Punta del faro,3,2026-04-20,DSC05827,Erect flattened Rhodophyta,YES,,0.0432
+Liguria,Punta del faro,3,2026-04-20,DSC05827,Dark,YES,,0.4564
+Liguria,Punta del faro,3,2026-04-20,DSC05827,Erect flattened Rhodophyta,YES,,0.115
+Liguria,Punta del faro,3,2026-04-20,DSC05827,Erect flattened Rhodophyta,YES,,0.1998
+Liguria,Punta del faro,3,2026-04-20,DSC05827,Dark,YES,,0.2332
+Liguria,Punta del faro,3,2026-04-20,DSC05827,Erect flattened Rhodophyta,YES,,0.0805
+Liguria,Punta del faro,3,2026-04-20,DSC05827,Erect flattened Ochrophyta,YES,,0.1061
+Liguria,Punta del faro,3,2026-04-20,DSC05827,Erect flattened Ochrophyta,YES,,0.0893
+Liguria,Punta del faro,3,2026-04-20,DSC05827,Encrusting calcified Rhodophyta,YES,,0.0777
+Liguria,Punta del faro,3,2026-04-20,DSC05827,Nolella stipata,NO,,0.0537
+Liguria,Punta del faro,3,2026-04-20,DSC05827,Erect flattened Ochrophyta,YES,,0.0859
+Liguria,Punta del faro,3,2026-04-20,DSC05827,Dark,YES,,0.0983
+Liguria,Punta del faro,3,2026-04-20,DSC05827,Dark,YES,,0.1551
+Liguria,Punta del faro,3,2026-04-20,DSC05827,Hydrozoa turf,YES,,0.1453
+Liguria,Punta del faro,3,2026-04-20,DSC05827,Encrusting calcified Rhodophyta,YES,,0.1874
+Liguria,Punta del faro,3,2026-04-20,DSC05827,Hydrozoa turf,YES,,1.328
+Liguria,Punta del faro,3,2026-04-20,DSC05827,Algal turf,YES,,0.9928
+Liguria,Punta del faro,3,2026-04-20,DSC05827,Non-identifiable / Mixture Complex,YES,,67.6078
 Liguria,Punta del faro,3,2026-04-20,DSC05828,Lithophyllum stictiforme,YES,0.9555,0.387
 Liguria,Punta del faro,3,2026-04-20,DSC05828,Petrosia ficiformis,YES,0.9133,0.8135
 Liguria,Punta del faro,3,2026-04-20,DSC05828,Lithophyllum stictiforme,YES,0.8988,1.2363
 Liguria,Punta del faro,3,2026-04-20,DSC05828,Peyssonnelia spp.,YES,0.8797,0.0412
-Liguria,Punta del faro,3,2026-04-20,DSC05828,Aplidium spp.,YES,0.8395,0.0326
+Liguria,Punta del faro,3,2026-04-20,DSC05828,Erect flattened Rhodophyta,YES,0.8395,0.0326
 Liguria,Punta del faro,3,2026-04-20,DSC05828,Hexadella racovitzai/Hexadella topsenti,YES,0.826,2.6686
 Liguria,Punta del faro,3,2026-04-20,DSC05828,Peyssonnelia spp.,YES,0.8135,0.0907
 Liguria,Punta del faro,3,2026-04-20,DSC05828,Peyssonnelia spp.,YES,0.8037,0.093
@@ -426,7 +675,7 @@ Liguria,Punta del faro,3,2026-04-20,DSC05828,Orange encrusting Bryozoa,YES,0.655
 Liguria,Punta del faro,3,2026-04-20,DSC05828,Orange encrusting Bryozoa,YES,0.6444,0.0532
 Liguria,Punta del faro,3,2026-04-20,DSC05828,Caryophyllia inornata,YES,0.6352,0.0203
 Liguria,Punta del faro,3,2026-04-20,DSC05828,Mesophyllum alternans,YES,0.6253,0.0274
-Liguria,Punta del faro,3,2026-04-20,DSC05828,Peyssonnelia spp.,YES,0.6214,0.0273
+Liguria,Punta del faro,3,2026-04-20,DSC05828,Erect flattened Rhodophyta,YES,0.6214,0.0273
 Liguria,Punta del faro,3,2026-04-20,DSC05828,Orange encrusting Bryozoa,YES,0.5869,0.0489
 Liguria,Punta del faro,3,2026-04-20,DSC05828,Leptopsammia pruvoti,YES,0.5608,0.0433
 Liguria,Punta del faro,3,2026-04-20,DSC05828,Leptopsammia pruvoti,YES,0.5468,0.0519
@@ -494,7 +743,47 @@ Liguria,Punta del faro,3,2026-04-20,DSC05828,Sediment,YES,,1.6111
 Liguria,Punta del faro,3,2026-04-20,DSC05828,Orange encrusting Bryozoa,YES,,0.0812
 Liguria,Punta del faro,3,2026-04-20,DSC05828,Orange encrusting Bryozoa,YES,,0.2456
 Liguria,Punta del faro,3,2026-04-20,DSC05828,Erect flattened Ochrophyta,YES,,0.3945
-Liguria,Punta del faro,3,2026-04-20,DSC05828,Non-identifiable / Mixture Complex,YES,,80.251
+Liguria,Punta del faro,3,2026-04-20,DSC05828,Dark,YES,,0.3252
+Liguria,Punta del faro,3,2026-04-20,DSC05828,Dark,YES,,0.0543
+Liguria,Punta del faro,3,2026-04-20,DSC05828,Dark,YES,,0.0752
+Liguria,Punta del faro,3,2026-04-20,DSC05828,Sediment,YES,,0.788
+Liguria,Punta del faro,3,2026-04-20,DSC05828,Sediment,YES,,0.7665
+Liguria,Punta del faro,3,2026-04-20,DSC05828,Sediment,YES,,0.281
+Liguria,Punta del faro,3,2026-04-20,DSC05828,Sediment,YES,,0.3404
+Liguria,Punta del faro,3,2026-04-20,DSC05828,Sediment,YES,,1.1546
+Liguria,Punta del faro,3,2026-04-20,DSC05828,Sediment,YES,,0.5565
+Liguria,Punta del faro,3,2026-04-20,DSC05828,Sediment,YES,,0.6493
+Liguria,Punta del faro,3,2026-04-20,DSC05828,Dark,YES,,0.3886
+Liguria,Punta del faro,3,2026-04-20,DSC05828,Sediment,YES,,0.3084
+Liguria,Punta del faro,3,2026-04-20,DSC05828,Erect flattened Rhodophyta,YES,,0.0548
+Liguria,Punta del faro,3,2026-04-20,DSC05828,Erect flattened Rhodophyta,YES,,0.0421
+Liguria,Punta del faro,3,2026-04-20,DSC05828,Erect flattened Rhodophyta,YES,,0.0622
+Liguria,Punta del faro,3,2026-04-20,DSC05828,Erect flattened Rhodophyta,YES,,0.0111
+Liguria,Punta del faro,3,2026-04-20,DSC05828,Erect flattened Rhodophyta,YES,,0.0302
+Liguria,Punta del faro,3,2026-04-20,DSC05828,Erect flattened Rhodophyta,YES,,0.1366
+Liguria,Punta del faro,3,2026-04-20,DSC05828,Erect flattened Rhodophyta,YES,,0.0234
+Liguria,Punta del faro,3,2026-04-20,DSC05828,Erect flattened Rhodophyta,YES,,0.0113
+Liguria,Punta del faro,3,2026-04-20,DSC05828,Erect flattened Rhodophyta,YES,,0.0241
+Liguria,Punta del faro,3,2026-04-20,DSC05828,Erect flattened Rhodophyta,YES,,0.0155
+Liguria,Punta del faro,3,2026-04-20,DSC05828,Erect flattened Rhodophyta,YES,,0.0301
+Liguria,Punta del faro,3,2026-04-20,DSC05828,Erect flattened Rhodophyta,YES,,0.0731
+Liguria,Punta del faro,3,2026-04-20,DSC05828,Erect flattened Rhodophyta,YES,,0.0334
+Liguria,Punta del faro,3,2026-04-20,DSC05828,Erect flattened Rhodophyta,YES,,0.052
+Liguria,Punta del faro,3,2026-04-20,DSC05828,Erect flattened Rhodophyta,YES,,0.038
+Liguria,Punta del faro,3,2026-04-20,DSC05828,Sediment,YES,,0.1197
+Liguria,Punta del faro,3,2026-04-20,DSC05828,Erect flattened Rhodophyta,YES,,0.0614
+Liguria,Punta del faro,3,2026-04-20,DSC05828,Erect flattened Rhodophyta,YES,,0.0665
+Liguria,Punta del faro,3,2026-04-20,DSC05828,Sediment,YES,,0.2906
+Liguria,Punta del faro,3,2026-04-20,DSC05828,Erect flattened Rhodophyta,YES,,0.0128
+Liguria,Punta del faro,3,2026-04-20,DSC05828,Erect flattened Rhodophyta,YES,,0.0072
+Liguria,Punta del faro,3,2026-04-20,DSC05828,Erect flattened Rhodophyta,YES,,0.0091
+Liguria,Punta del faro,3,2026-04-20,DSC05828,Erect flattened Ochrophyta,YES,,0.1527
+Liguria,Punta del faro,3,2026-04-20,DSC05828,Erect flattened Ochrophyta,YES,,0.1512
+Liguria,Punta del faro,3,2026-04-20,DSC05828,Erect flattened Ochrophyta,YES,,0.0426
+Liguria,Punta del faro,3,2026-04-20,DSC05828,Erect flattened Ochrophyta,YES,,0.0587
+Liguria,Punta del faro,3,2026-04-20,DSC05828,Erect flattened Ochrophyta,YES,,0.0683
+Liguria,Punta del faro,3,2026-04-20,DSC05828,Erect flattened Ochrophyta,YES,,0.02
+Liguria,Punta del faro,3,2026-04-20,DSC05828,Non-identifiable / Mixture Complex,YES,,72.871
 Liguria,Punta del faro,3,2026-04-20,DSC05829,Peyssonnelia spp.,YES,0.8924,0.0501
 Liguria,Punta del faro,3,2026-04-20,DSC05829,Orange encrusting Porifera,YES,0.867,0.063
 Liguria,Punta del faro,3,2026-04-20,DSC05829,Aplidium spp.,YES,0.861,0.0433
@@ -571,13 +860,53 @@ Liguria,Punta del faro,3,2026-04-20,DSC05829,Hexadella racovitzai/Hexadella tops
 Liguria,Punta del faro,3,2026-04-20,DSC05829,Red encrusting Porifera,NO,,0.4356
 Liguria,Punta del faro,3,2026-04-20,DSC05829,Red encrusting Porifera,NO,,0.1152
 Liguria,Punta del faro,3,2026-04-20,DSC05829,Sediment,YES,,0.1971
-Liguria,Punta del faro,3,2026-04-20,DSC05829,Non-identifiable / Mixture Complex,YES,,86.4841
+Liguria,Punta del faro,3,2026-04-20,DSC05829,Sediment,YES,,0.259
+Liguria,Punta del faro,3,2026-04-20,DSC05829,Sediment,YES,,0.2514
+Liguria,Punta del faro,3,2026-04-20,DSC05829,Sediment,YES,,0.2496
+Liguria,Punta del faro,3,2026-04-20,DSC05829,Sediment,YES,,0.0922
+Liguria,Punta del faro,3,2026-04-20,DSC05829,Sediment,YES,,0.2064
+Liguria,Punta del faro,3,2026-04-20,DSC05829,Erect flattened Ochrophyta,YES,,0.06
+Liguria,Punta del faro,3,2026-04-20,DSC05829,Erect flattened Ochrophyta,YES,,0.0546
+Liguria,Punta del faro,3,2026-04-20,DSC05829,Erect flattened Rhodophyta,YES,,0.0855
+Liguria,Punta del faro,3,2026-04-20,DSC05829,Cellaria spp.,YES,,0.0478
+Liguria,Punta del faro,3,2026-04-20,DSC05829,Erect flattened Ochrophyta,YES,,0.1017
+Liguria,Punta del faro,3,2026-04-20,DSC05829,Erect flattened Ochrophyta,YES,,0.0476
+Liguria,Punta del faro,3,2026-04-20,DSC05829,Sediment,YES,,0.3611
+Liguria,Punta del faro,3,2026-04-20,DSC05829,Encrusting calcified Rhodophyta,YES,,0.0748
+Liguria,Punta del faro,3,2026-04-20,DSC05829,Encrusting calcified Rhodophyta,YES,,0.0877
+Liguria,Punta del faro,3,2026-04-20,DSC05829,Erect flattened Ochrophyta,YES,,0.2267
+Liguria,Punta del faro,3,2026-04-20,DSC05829,Dark,YES,,0.3941
+Liguria,Punta del faro,3,2026-04-20,DSC05829,Sediment,YES,,0.2347
+Liguria,Punta del faro,3,2026-04-20,DSC05829,Dark,YES,,0.0921
+Liguria,Punta del faro,3,2026-04-20,DSC05829,Sediment,YES,,0.7453
+Liguria,Punta del faro,3,2026-04-20,DSC05829,Dark,YES,,0.2107
+Liguria,Punta del faro,3,2026-04-20,DSC05829,Erect flattened Ochrophyta,YES,,0.0802
+Liguria,Punta del faro,3,2026-04-20,DSC05829,Sediment,YES,,0.1824
+Liguria,Punta del faro,3,2026-04-20,DSC05829,Sediment,YES,,0.4096
+Liguria,Punta del faro,3,2026-04-20,DSC05829,Erect flattened Ochrophyta,YES,,0.1776
+Liguria,Punta del faro,3,2026-04-20,DSC05829,Erect flattened Rhodophyta,YES,,0.1519
+Liguria,Punta del faro,3,2026-04-20,DSC05829,Erect flattened Rhodophyta,YES,,0.0604
+Liguria,Punta del faro,3,2026-04-20,DSC05829,Erect flattened Rhodophyta,YES,,0.0436
+Liguria,Punta del faro,3,2026-04-20,DSC05829,Dark,YES,,0.0871
+Liguria,Punta del faro,3,2026-04-20,DSC05829,Dark,YES,,0.6376
+Liguria,Punta del faro,3,2026-04-20,DSC05829,Encrusting Bryozoa,YES,,0.0325
+Liguria,Punta del faro,3,2026-04-20,DSC05829,Encrusting Bryozoa,YES,,0.0365
+Liguria,Punta del faro,3,2026-04-20,DSC05829,Dark,YES,,0.2145
+Liguria,Punta del faro,3,2026-04-20,DSC05829,Dark,YES,,0.2592
+Liguria,Punta del faro,3,2026-04-20,DSC05829,Sediment,YES,,0.2942
+Liguria,Punta del faro,3,2026-04-20,DSC05829,Erect flattened Rhodophyta,YES,,0.0752
+Liguria,Punta del faro,3,2026-04-20,DSC05829,Branching Bryozoa,YES,,0.0336
+Liguria,Punta del faro,3,2026-04-20,DSC05829,Erect flattened Rhodophyta,YES,,0.5469
+Liguria,Punta del faro,3,2026-04-20,DSC05829,Erect flattened Ochrophyta,YES,,0.0359
+Liguria,Punta del faro,3,2026-04-20,DSC05829,Erect flattened Ochrophyta,YES,,0.07
+Liguria,Punta del faro,3,2026-04-20,DSC05829,Dark,YES,,0.1631
+Liguria,Punta del faro,3,2026-04-20,DSC05829,Non-identifiable / Mixture Complex,YES,,79.0156
 Liguria,Punta del faro,3,2026-04-20,DSC05830,Lithophyllum stictiforme,YES,0.9303,0.3918
 Liguria,Punta del faro,3,2026-04-20,DSC05830,Red encrusting Porifera,NO,0.8988,0.1233
 Liguria,Punta del faro,3,2026-04-20,DSC05830,Lithophyllum stictiforme,YES,0.8373,0.8354
 Liguria,Punta del faro,3,2026-04-20,DSC05830,Encrusting calcified Rhodophyta,YES,0.7579,0.3648
 Liguria,Punta del faro,3,2026-04-20,DSC05830,Parazoanthus axinellae,YES,0.7294,1.6911
-Liguria,Punta del faro,3,2026-04-20,DSC05830,Encrusting calcified Rhodophyta,YES,0.7265,0.2749
+Liguria,Punta del faro,3,2026-04-20,DSC05830,Encrusting calcified Rhodophyta,YES,0.7265,0.3825
 Liguria,Punta del faro,3,2026-04-20,DSC05830,Peyssonnelia spp.,YES,0.6715,0.0976
 Liguria,Punta del faro,3,2026-04-20,DSC05830,Crella pulvinar,YES,0.6451,0.0806
 Liguria,Punta del faro,3,2026-04-20,DSC05830,Yellow encrusting  Porifera,YES,0.6254,0.1859
@@ -653,85 +982,42 @@ Liguria,Punta del faro,3,2026-04-20,DSC05830,Hydrozoa turf,YES,,0.6933
 Liguria,Punta del faro,3,2026-04-20,DSC05830,Caberea boryi / Scrupocellaria spp.,NO,,0.0618
 Liguria,Punta del faro,3,2026-04-20,DSC05830,Branching Bryozoa,YES,,0.0555
 Liguria,Punta del faro,3,2026-04-20,DSC05830,Orange encrusting Bryozoa,YES,,0.1136
-Liguria,Punta del faro,3,2026-04-20,DSC05830,Non-identifiable / Mixture Complex,YES,,74.2182
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Peyssonnelia spp.,YES,0.9215,0.3825
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Paramuricea clavata,YES,0.915,1.452
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Peyssonnelia spp.,YES,0.9137,0.1919
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Orange encrusting Bryozoa,YES,0.8733,0.2703
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Encrusting calcified Rhodophyta,YES,0.8579,0.5903
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Lithophyllum stictiforme,YES,0.8233,0.0707
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Encrusting calcified Rhodophyta,YES,0.6851,0.1385
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Orange encrusting Porifera,YES,0.6086,0.0714
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Encrusting calcified Rhodophyta,YES,0.5729,0.8639
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Encrusting calcified Rhodophyta,YES,0.5254,0.1504
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Turbicellepora avicularis,YES,0.478,1.1741
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Sampling gear,YES,0.3947,0.083
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Sampling gear,YES,0.3938,0.0074
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Paramuricea clavata,YES,0.3529,1.4267
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Encrusting calcified Rhodophyta,YES,0.3504,0.1082
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Caryophyllia inornata,YES,0.3058,0.0351
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Yellow encrusting  Porifera,YES,0.2879,0.0428
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Orange encrusting Porifera,YES,0.2879,0.0541
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Leptopsammia pruvoti,YES,0.2815,0.0319
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Serpulidae,YES,0.2812,0.0217
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Sampling gear,YES,0.2761,0.1011
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Paramuricea clavata,YES,0.2556,0.426
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Cystodytes dellechiajei,YES,0.2392,0.1182
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Yellow encrusting  Porifera,YES,0.2238,0.0552
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Leptopsammia pruvoti,YES,0.2226,0.0184
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Sampling gear,YES,0.2093,0.0043
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Yellow encrusting  Porifera,YES,0.2019,0.0241
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Grey/White encrusting  Porifera,YES,0.1837,0.1184
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Encrusting calcified Rhodophyta,YES,0.1817,0.0753
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Cystodytes dellechiajei,YES,0.1772,0.0661
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Orange encrusting Bryozoa,YES,0.1616,0.0843
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Orange encrusting Porifera,YES,0.1527,0.0425
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Sampling gear,YES,0.1525,0.1073
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Agelas oroides,YES,,0.6373
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Paramuricea clavata,YES,,0.309
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Leptopsammia pruvoti,YES,,0.05
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Paramuricea clavata,YES,,0.2654
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Paramuricea clavata,YES,,0.0325
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Paramuricea clavata,YES,,0.095
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Parazoanthus axinellae,YES,,0.1435
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Parazoanthus axinellae,YES,,0.2374
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Parazoanthus axinellae,YES,,0.0227
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Parazoanthus axinellae,YES,,0.1061
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Parazoanthus axinellae,YES,,0.0172
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Parazoanthus axinellae,YES,,0.0211
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Axinella polypoides,YES,,0.2126
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Axinella polypoides,YES,,0.1635
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Axinella polypoides,YES,,0.6198
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Axinella polypoides,YES,,0.0383
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Parazoanthus axinellae,YES,,0.0408
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Sediment,YES,,4.5738
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Dark,YES,,1.8301
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Aplysina aerophoba,NO,,0.1937
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Encrusting calcified Rhodophyta,YES,,0.0589
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Cellaria spp.,YES,,0.1032
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Myriapora truncata,YES,,0.1658
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Myriapora truncata,YES,,0.0552
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Myriapora truncata,YES,,0.2402
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Myriapora truncata,YES,,0.0984
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Paramuricea clavata,YES,,0.0312
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Dark,YES,,1.4312
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Sediment,YES,,1.2973
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Sediment,YES,,0.3046
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Sediment,YES,,5.5634
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Sediment,YES,,1.4489
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Grey/White encrusting  Porifera,YES,,0.3097
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Green encrusting Bryozoa,YES,,0.1588
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Orange encrusting Bryozoa,YES,,0.5885
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Green encrusting Bryozoa,YES,,0.3327
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Paramuricea clavata,YES,,0.0384
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Unknown,NO,,0.0218
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Peyssonnelia spp.,YES,,0.0836
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Encrusting calcified Rhodophyta,YES,,0.1116
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Encrusting calcified Rhodophyta,YES,,0.0178
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Encrusting calcified Rhodophyta,YES,,0.0133
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Sediment,YES,,2.7414
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Yellow encrusting  Porifera,YES,,0.1887
-Liguria,Punta del faro,3,2026-04-20,DSC05832,Non-identifiable / Mixture Complex,YES,,66.6097
+Liguria,Punta del faro,3,2026-04-20,DSC05830,Sarcotragus pipetta,YES,,0.3741
+Liguria,Punta del faro,3,2026-04-20,DSC05830,Sediment,YES,,0.5265
+Liguria,Punta del faro,3,2026-04-20,DSC05830,Sediment,YES,,0.5504
+Liguria,Punta del faro,3,2026-04-20,DSC05830,Sediment,YES,,0.0943
+Liguria,Punta del faro,3,2026-04-20,DSC05830,Sediment,YES,,0.2172
+Liguria,Punta del faro,3,2026-04-20,DSC05830,Sediment,YES,,0.8341
+Liguria,Punta del faro,3,2026-04-20,DSC05830,Sediment,YES,,0.1619
+Liguria,Punta del faro,3,2026-04-20,DSC05830,Sediment,YES,,0.3398
+Liguria,Punta del faro,3,2026-04-20,DSC05830,Sediment,YES,,0.2043
+Liguria,Punta del faro,3,2026-04-20,DSC05830,Erect flattened Rhodophyta,YES,,0.3195
+Liguria,Punta del faro,3,2026-04-20,DSC05830,Erect flattened Rhodophyta,YES,,0.0608
+Liguria,Punta del faro,3,2026-04-20,DSC05830,Erect flattened Rhodophyta,YES,,0.0992
+Liguria,Punta del faro,3,2026-04-20,DSC05830,Erect flattened Rhodophyta,YES,,0.026
+Liguria,Punta del faro,3,2026-04-20,DSC05830,Erect flattened Rhodophyta,YES,,0.0096
+Liguria,Punta del faro,3,2026-04-20,DSC05830,Erect flattened Rhodophyta,YES,,0.0276
+Liguria,Punta del faro,3,2026-04-20,DSC05830,Erect flattened Rhodophyta,YES,,0.0511
+Liguria,Punta del faro,3,2026-04-20,DSC05830,Erect flattened Rhodophyta,YES,,0.202
+Liguria,Punta del faro,3,2026-04-20,DSC05830,Erect flattened Rhodophyta,YES,,0.2134
+Liguria,Punta del faro,3,2026-04-20,DSC05830,Erect flattened Rhodophyta,YES,,0.0705
+Liguria,Punta del faro,3,2026-04-20,DSC05830,Erect flattened Rhodophyta,YES,,0.0753
+Liguria,Punta del faro,3,2026-04-20,DSC05830,Erect flattened Rhodophyta,YES,,0.0391
+Liguria,Punta del faro,3,2026-04-20,DSC05830,Erect flattened Rhodophyta,YES,,0.1334
+Liguria,Punta del faro,3,2026-04-20,DSC05830,Sediment,YES,,0.2137
+Liguria,Punta del faro,3,2026-04-20,DSC05830,Sediment,YES,,0.1512
+Liguria,Punta del faro,3,2026-04-20,DSC05830,Erect flattened Rhodophyta,YES,,0.0583
+Liguria,Punta del faro,3,2026-04-20,DSC05830,Dark,YES,,0.2641
+Liguria,Punta del faro,3,2026-04-20,DSC05830,Erect flattened Rhodophyta,YES,,0.0642
+Liguria,Punta del faro,3,2026-04-20,DSC05830,Sediment,YES,,0.3993
+Liguria,Punta del faro,3,2026-04-20,DSC05830,Sediment,YES,,0.136
+Liguria,Punta del faro,3,2026-04-20,DSC05830,Sediment,YES,,0.6099
+Liguria,Punta del faro,3,2026-04-20,DSC05830,Erect flattened Rhodophyta,YES,,0.0618
+Liguria,Punta del faro,3,2026-04-20,DSC05830,Erect flattened Rhodophyta,YES,,0.0423
+Liguria,Punta del faro,3,2026-04-20,DSC05830,Erect flattened Rhodophyta,YES,,0.0301
+Liguria,Punta del faro,3,2026-04-20,DSC05830,Erect flattened Rhodophyta,YES,,0.0359
+Liguria,Punta del faro,3,2026-04-20,DSC05830,Sediment,YES,,0.4669
+Liguria,Punta del faro,3,2026-04-20,DSC05830,Non-identifiable / Mixture Complex,YES,,66.9609
 Liguria,Punta del faro,3,2026-04-20,DSC05833,Haliclona fulva,YES,0.9407,3.1629
 Liguria,Punta del faro,3,2026-04-20,DSC05833,Lithophyllum stictiforme,YES,0.9219,0.3176
 Liguria,Punta del faro,3,2026-04-20,DSC05833,Encrusting calcified Rhodophyta,YES,0.8517,0.2913
@@ -758,7 +1044,7 @@ Liguria,Punta del faro,3,2026-04-20,DSC05833,Leptopsammia pruvoti,YES,0.4991,0.0
 Liguria,Punta del faro,3,2026-04-20,DSC05833,Encrusting calcified Rhodophyta,YES,0.4981,0.2375
 Liguria,Punta del faro,3,2026-04-20,DSC05833,Parazoanthus axinellae,YES,0.4978,0.4954
 Liguria,Punta del faro,3,2026-04-20,DSC05833,Orange encrusting Bryozoa,YES,0.4882,0.0674
-Liguria,Punta del faro,3,2026-04-20,DSC05833,Peyssonnelia spp.,YES,0.4621,1.6574
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Peyssonnelia spp.,YES,0.4621,1.7003
 Liguria,Punta del faro,3,2026-04-20,DSC05833,Orange encrusting Bryozoa,YES,0.4613,0.0394
 Liguria,Punta del faro,3,2026-04-20,DSC05833,Orange encrusting Bryozoa,YES,0.4593,0.0825
 Liguria,Punta del faro,3,2026-04-20,DSC05833,Caryophyllia inornata,YES,0.4579,0.0298
@@ -825,4 +1111,66 @@ Liguria,Punta del faro,3,2026-04-20,DSC05833,Grey/White encrusting  Porifera,YES
 Liguria,Punta del faro,3,2026-04-20,DSC05833,Didemnidae,YES,,0.0129
 Liguria,Punta del faro,3,2026-04-20,DSC05833,Dark,YES,,0.9325
 Liguria,Punta del faro,3,2026-04-20,DSC05833,Leptopsammia pruvoti,YES,,0.0227
-Liguria,Punta del faro,3,2026-04-20,DSC05833,Non-identifiable / Mixture Complex,YES,,75.5691
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Sediment,YES,,0.2139
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Sediment,YES,,0.1725
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Sediment,YES,,0.2077
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Sediment,YES,,0.4061
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Sediment,YES,,1.2946
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Sediment,YES,,0.1766
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Dark,YES,,1.6243
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Yellow encrusting  Porifera,YES,,0.3968
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Sediment,YES,,0.4275
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Encrusting calcified Rhodophyta,YES,,0.0411
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Sediment,YES,,0.1955
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Sediment,YES,,0.367
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Sediment,YES,,0.1957
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Encrusting calcified Rhodophyta,YES,,0.044
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Sediment,YES,,0.1219
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Sediment,YES,,0.476
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Sediment,YES,,0.1643
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Sediment,YES,,0.1374
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Sediment,YES,,0.1852
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Sediment,YES,,0.2763
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Erect flattened Rhodophyta,YES,,0.1681
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Erect flattened Rhodophyta,YES,,0.0512
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Erect flattened Rhodophyta,YES,,0.052
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Erect flattened Rhodophyta,YES,,0.0325
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Erect flattened Rhodophyta,YES,,0.067
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Erect flattened Rhodophyta,YES,,0.0058
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Erect flattened Rhodophyta,YES,,0.0504
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Erect flattened Rhodophyta,YES,,0.05
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Erect flattened Rhodophyta,YES,,0.0285
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Erect flattened Rhodophyta,YES,,0.0462
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Erect flattened Rhodophyta,YES,,0.0613
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Peyssonnelia spp.,YES,,0.05
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Peyssonnelia spp.,YES,,0.3087
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Peyssonnelia spp.,YES,,0.0873
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Peyssonnelia spp.,YES,,0.1096
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Peyssonnelia spp.,YES,,0.077
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Green encrusting Bryozoa,YES,,0.0757
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Encrusting calcified Rhodophyta,YES,,0.0807
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Sediment,YES,,0.1455
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Dark,YES,,0.7311
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Hydrozoa turf,YES,,0.3584
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Erect flattened Rhodophyta,YES,,0.046
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Sediment,YES,,0.1512
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Erect flattened Rhodophyta,YES,,0.076
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Yellow massive-encrusting Porifera,NO,,0.1045
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Sediment,YES,,0.2354
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Dark,YES,,0.1751
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Leptopsammia pruvoti,YES,,0.035
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Leptopsammia pruvoti,YES,,0.0284
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Erect flattened Rhodophyta,YES,,0.0434
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Erect flattened Rhodophyta,YES,,0.0413
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Erect flattened Rhodophyta,YES,,0.0981
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Caberea boryi / Scrupocellaria spp.,NO,,0.0352
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Orange encrusting Porifera,YES,,0.395
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Orange encrusting Porifera,YES,,0.163
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Sediment,YES,,0.1599
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Erect flattened Rhodophyta,YES,,0.1131
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Orange encrusting Porifera,YES,,0.2729
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Paramuricea clavata,YES,,0.0541
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Sediment,YES,,0.5228
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Sediment,YES,,0.1434
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Dark,YES,,0.5112
+Liguria,Punta del faro,3,2026-04-20,DSC05833,Non-identifiable / Mixture Complex,YES,,62.3784

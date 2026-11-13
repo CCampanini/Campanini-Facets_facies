@@ -22,7 +22,7 @@ Liguria,Gallinara,2,2026-04-21,DSC05883,Parazoanthus axinellae,YES,0.2572,0.0893
 Liguria,Gallinara,2,2026-04-21,DSC05883,Parazoanthus axinellae,YES,0.2278,0.0409
 Liguria,Gallinara,2,2026-04-21,DSC05883,Caryophyllia inornata,YES,0.2158,0.0355
 Liguria,Gallinara,2,2026-04-21,DSC05883,Parazoanthus axinellae,YES,0.1989,0.0977
-Liguria,Gallinara,2,2026-04-21,DSC05883,Yellow encrusting  Porifera,YES,0.1913,0.0241
+Liguria,Gallinara,2,2026-04-21,DSC05883,Parazoanthus axinellae,YES,0.1913,0.0241
 Liguria,Gallinara,2,2026-04-21,DSC05883,Padina pavonica,YES,0.1676,0.023
 Liguria,Gallinara,2,2026-04-21,DSC05883,Parazoanthus axinellae,YES,,0.1191
 Liguria,Gallinara,2,2026-04-21,DSC05883,Parazoanthus axinellae,YES,,0.0689
@@ -35,7 +35,16 @@ Liguria,Gallinara,2,2026-04-21,DSC05883,Parazoanthus axinellae,YES,,0.0906
 Liguria,Gallinara,2,2026-04-21,DSC05883,Parazoanthus axinellae,YES,,0.2662
 Liguria,Gallinara,2,2026-04-21,DSC05883,Parazoanthus axinellae,YES,,0.1538
 Liguria,Gallinara,2,2026-04-21,DSC05883,Encrusting calcified Rhodophyta,YES,,0.2011
-Liguria,Gallinara,2,2026-04-21,DSC05883,Non-identifiable / Mixture Complex,YES,,96.2484
+Liguria,Gallinara,2,2026-04-21,DSC05883,Sediment,YES,,0.7074
+Liguria,Gallinara,2,2026-04-21,DSC05883,Sediment,YES,,0.3795
+Liguria,Gallinara,2,2026-04-21,DSC05883,Parazoanthus axinellae,YES,,0.023
+Liguria,Gallinara,2,2026-04-21,DSC05883,Sediment,YES,,0.4038
+Liguria,Gallinara,2,2026-04-21,DSC05883,Parazoanthus axinellae,YES,,0.0298
+Liguria,Gallinara,2,2026-04-21,DSC05883,Sediment,YES,,0.34
+Liguria,Gallinara,2,2026-04-21,DSC05883,Sediment,YES,,0.1619
+Liguria,Gallinara,2,2026-04-21,DSC05883,Sediment,YES,,0.1773
+Liguria,Gallinara,2,2026-04-21,DSC05883,Parazoanthus axinellae,YES,,0.0264
+Liguria,Gallinara,2,2026-04-21,DSC05883,Non-identifiable / Mixture Complex,YES,,93.9994
 Liguria,Gallinara,2,2026-04-21,DSC05886,Orange encrusting Bryozoa,YES,0.9198,0.1836
 Liguria,Gallinara,2,2026-04-21,DSC05886,Agelas oroides,YES,0.89,0.7442
 Liguria,Gallinara,2,2026-04-21,DSC05886,Yellow encrusting  Porifera,YES,0.8392,0.023
@@ -75,8 +84,9 @@ Liguria,Gallinara,2,2026-04-21,DSC05886,Sediment,YES,,1.1006
 Liguria,Gallinara,2,2026-04-21,DSC05886,Parazoanthus axinellae,YES,,0.0893
 Liguria,Gallinara,2,2026-04-21,DSC05886,Unknown,NO,,0.0496
 Liguria,Gallinara,2,2026-04-21,DSC05886,Unknown,NO,,0.1428
-Liguria,Gallinara,2,2026-04-21,DSC05886,Non-identifiable / Mixture Complex,YES,,88.796
-Liguria,Gallinara,2,2026-04-21,DSC05887,Orange encrusting Bryozoa,YES,0.9504,0.1987
+Liguria,Gallinara,2,2026-04-21,DSC05886,Sediment,YES,,1.4807
+Liguria,Gallinara,2,2026-04-21,DSC05886,Non-identifiable / Mixture Complex,YES,,87.3159
+Liguria,Gallinara,2,2026-04-21,DSC05887,Orange encrusting Bryozoa,YES,0.9504,0.2966
 Liguria,Gallinara,2,2026-04-21,DSC05887,Encrusting Bryozoa,YES,0.9177,0.4169
 Liguria,Gallinara,2,2026-04-21,DSC05887,Parazoanthus axinellae,YES,0.917,0.1652
 Liguria,Gallinara,2,2026-04-21,DSC05887,Peyssonnelia spp.,YES,0.8645,0.1877
@@ -91,7 +101,7 @@ Liguria,Gallinara,2,2026-04-21,DSC05887,Haliclona fulva,YES,0.6779,0.5611
 Liguria,Gallinara,2,2026-04-21,DSC05887,Parazoanthus axinellae,YES,0.6695,0.135
 Liguria,Gallinara,2,2026-04-21,DSC05887,Parazoanthus axinellae,YES,0.6635,0.0654
 Liguria,Gallinara,2,2026-04-21,DSC05887,Encrusting calcified Rhodophyta,YES,0.6391,0.1504
-Liguria,Gallinara,2,2026-04-21,DSC05887,Oscarella spp.,YES,0.6388,1.5493
+Liguria,Gallinara,2,2026-04-21,DSC05887,Oscarella spp.,YES,0.6388,1.5321
 Liguria,Gallinara,2,2026-04-21,DSC05887,Parazoanthus axinellae,YES,0.6208,0.0673
 Liguria,Gallinara,2,2026-04-21,DSC05887,Haliclona fulva,YES,0.6156,0.4212
 Liguria,Gallinara,2,2026-04-21,DSC05887,Orange encrusting Bryozoa,YES,0.6119,0.2446
@@ -165,7 +175,30 @@ Liguria,Gallinara,2,2026-04-21,DSC05887,Unknown,NO,,0.0177
 Liguria,Gallinara,2,2026-04-21,DSC05887,Branching Bryozoa,YES,,0.2166
 Liguria,Gallinara,2,2026-04-21,DSC05887,Parazoanthus axinellae,YES,,0.0806
 Liguria,Gallinara,2,2026-04-21,DSC05887,Parazoanthus axinellae,YES,,0.0474
-Liguria,Gallinara,2,2026-04-21,DSC05887,Non-identifiable / Mixture Complex,YES,,84.0428
+Liguria,Gallinara,2,2026-04-21,DSC05887,Yellow encrusting  Porifera,YES,,0.6656
+Liguria,Gallinara,2,2026-04-21,DSC05887,Yellow encrusting  Porifera,YES,,0.0246
+Liguria,Gallinara,2,2026-04-21,DSC05887,Encrusting calcified Rhodophyta,YES,,0.0769
+Liguria,Gallinara,2,2026-04-21,DSC05887,Peyssonnelia spp.,YES,,0.1904
+Liguria,Gallinara,2,2026-04-21,DSC05887,Peyssonnelia spp.,YES,,0.16
+Liguria,Gallinara,2,2026-04-21,DSC05887,Encrusting calcified Rhodophyta,YES,,0.2127
+Liguria,Gallinara,2,2026-04-21,DSC05887,Sediment,YES,,0.5668
+Liguria,Gallinara,2,2026-04-21,DSC05887,Sediment,YES,,0.2
+Liguria,Gallinara,2,2026-04-21,DSC05887,Parazoanthus axinellae,YES,,0.1466
+Liguria,Gallinara,2,2026-04-21,DSC05887,Encrusting calcified Rhodophyta,YES,,2.1114
+Liguria,Gallinara,2,2026-04-21,DSC05887,Encrusting calcified Rhodophyta,YES,,0.1891
+Liguria,Gallinara,2,2026-04-21,DSC05887,Sediment,YES,,0.1706
+Liguria,Gallinara,2,2026-04-21,DSC05887,Sediment,YES,,0.2591
+Liguria,Gallinara,2,2026-04-21,DSC05887,Sediment,YES,,0.582
+Liguria,Gallinara,2,2026-04-21,DSC05887,Sediment,YES,,0.4718
+Liguria,Gallinara,2,2026-04-21,DSC05887,Orange encrusting Porifera,YES,,0.1411
+Liguria,Gallinara,2,2026-04-21,DSC05887,Grey/White encrusting  Porifera,YES,,0.21
+Liguria,Gallinara,2,2026-04-21,DSC05887,Sediment,YES,,0.2207
+Liguria,Gallinara,2,2026-04-21,DSC05887,Orange encrusting Bryozoa,YES,,0.2945
+Liguria,Gallinara,2,2026-04-21,DSC05887,Unknown,NO,,0.0198
+Liguria,Gallinara,2,2026-04-21,DSC05887,Sediment,YES,,0.4332
+Liguria,Gallinara,2,2026-04-21,DSC05887,Sediment,YES,,0.3943
+Liguria,Gallinara,2,2026-04-21,DSC05887,Encrusting calcified Rhodophyta,YES,,0.1687
+Liguria,Gallinara,2,2026-04-21,DSC05887,Non-identifiable / Mixture Complex,YES,,76.0574
 Liguria,Gallinara,2,2026-04-21,DSC05888,Unknown,NO,0.9535,0.3295
 Liguria,Gallinara,2,2026-04-21,DSC05888,Peyssonnelia spp.,YES,0.9379,0.1675
 Liguria,Gallinara,2,2026-04-21,DSC05888,Parazoanthus axinellae,YES,0.918,0.0462
@@ -254,7 +287,20 @@ Liguria,Gallinara,2,2026-04-21,DSC05888,Orange encrusting Porifera,YES,,0.3289
 Liguria,Gallinara,2,2026-04-21,DSC05888,Parazoanthus axinellae,YES,,0.0404
 Liguria,Gallinara,2,2026-04-21,DSC05888,Parazoanthus axinellae,YES,,0.0591
 Liguria,Gallinara,2,2026-04-21,DSC05888,Dark,YES,,0.4963
-Liguria,Gallinara,2,2026-04-21,DSC05888,Non-identifiable / Mixture Complex,YES,,82.3908
+Liguria,Gallinara,2,2026-04-21,DSC05888,Sediment,YES,,1.3399
+Liguria,Gallinara,2,2026-04-21,DSC05888,Sediment,YES,,0.9987
+Liguria,Gallinara,2,2026-04-21,DSC05888,Sediment,YES,,0.1567
+Liguria,Gallinara,2,2026-04-21,DSC05888,Sediment,YES,,0.3135
+Liguria,Gallinara,2,2026-04-21,DSC05888,Parazoanthus axinellae,YES,,0.0207
+Liguria,Gallinara,2,2026-04-21,DSC05888,Sediment,YES,,0.3278
+Liguria,Gallinara,2,2026-04-21,DSC05888,Sediment,YES,,0.121
+Liguria,Gallinara,2,2026-04-21,DSC05888,Sediment,YES,,0.1603
+Liguria,Gallinara,2,2026-04-21,DSC05888,Sediment,YES,,0.2026
+Liguria,Gallinara,2,2026-04-21,DSC05888,Sediment,YES,,0.6933
+Liguria,Gallinara,2,2026-04-21,DSC05888,Parazoanthus axinellae,YES,,0.055
+Liguria,Gallinara,2,2026-04-21,DSC05888,Parazoanthus axinellae,YES,,0.069
+Liguria,Gallinara,2,2026-04-21,DSC05888,Parazoanthus axinellae,YES,,0.0121
+Liguria,Gallinara,2,2026-04-21,DSC05888,Non-identifiable / Mixture Complex,YES,,77.9268
 Liguria,Gallinara,2,2026-04-21,DSC05889,Axinella damicornis,YES,0.9811,0.8489
 Liguria,Gallinara,2,2026-04-21,DSC05889,Petrosia ficiformis,YES,0.7605,7.9656
 Liguria,Gallinara,2,2026-04-21,DSC05889,Parazoanthus axinellae,YES,0.7587,0.4397
@@ -337,7 +383,13 @@ Liguria,Gallinara,2,2026-04-21,DSC05889,Black encrusting Porifera,YES,,0.0497
 Liguria,Gallinara,2,2026-04-21,DSC05889,Sediment,YES,,1.6952
 Liguria,Gallinara,2,2026-04-21,DSC05889,Sediment,YES,,1.1257
 Liguria,Gallinara,2,2026-04-21,DSC05889,Parazoanthus axinellae,YES,,0.1031
-Liguria,Gallinara,2,2026-04-21,DSC05889,Non-identifiable / Mixture Complex,YES,,52.4178
+Liguria,Gallinara,2,2026-04-21,DSC05889,Sediment,YES,,2.3202
+Liguria,Gallinara,2,2026-04-21,DSC05889,Dark,YES,,0.6161
+Liguria,Gallinara,2,2026-04-21,DSC05889,Sediment,YES,,0.5514
+Liguria,Gallinara,2,2026-04-21,DSC05889,Parazoanthus axinellae,YES,,0.0184
+Liguria,Gallinara,2,2026-04-21,DSC05889,Sediment,YES,,0.23
+Liguria,Gallinara,2,2026-04-21,DSC05889,Black encrusting Porifera,YES,,0.0717
+Liguria,Gallinara,2,2026-04-21,DSC05889,Non-identifiable / Mixture Complex,YES,,48.6414
 Liguria,Gallinara,2,2026-04-21,DSC05890,Parazoanthus axinellae,YES,0.9007,0.0813
 Liguria,Gallinara,2,2026-04-21,DSC05890,Cliona spp.,YES,0.877,0.0184
 Liguria,Gallinara,2,2026-04-21,DSC05890,Orange encrusting Bryozoa,YES,0.8245,0.4411
@@ -475,7 +527,15 @@ Liguria,Gallinara,2,2026-04-21,DSC05890,Unknown,NO,,0.0164
 Liguria,Gallinara,2,2026-04-21,DSC05890,Parazoanthus axinellae,YES,,0.1564
 Liguria,Gallinara,2,2026-04-21,DSC05890,Parazoanthus axinellae,YES,,0.0129
 Liguria,Gallinara,2,2026-04-21,DSC05890,Parazoanthus axinellae,YES,,0.1453
-Liguria,Gallinara,2,2026-04-21,DSC05890,Non-identifiable / Mixture Complex,YES,,63.0367
+Liguria,Gallinara,2,2026-04-21,DSC05890,Sediment,YES,,0.1813
+Liguria,Gallinara,2,2026-04-21,DSC05890,Sediment,YES,,0.8731
+Liguria,Gallinara,2,2026-04-21,DSC05890,Sediment,YES,,0.6941
+Liguria,Gallinara,2,2026-04-21,DSC05890,Sediment,YES,,0.1818
+Liguria,Gallinara,2,2026-04-21,DSC05890,Sediment,YES,,0.2004
+Liguria,Gallinara,2,2026-04-21,DSC05890,Sediment,YES,,0.1205
+Liguria,Gallinara,2,2026-04-21,DSC05890,Crevice,YES,,0.1175
+Liguria,Gallinara,2,2026-04-21,DSC05890,Encrusting calcified Rhodophyta,YES,,0.2128
+Liguria,Gallinara,2,2026-04-21,DSC05890,Non-identifiable / Mixture Complex,YES,,60.457
 Liguria,Gallinara,2,2026-04-21,DSC05891,Parazoanthus axinellae,YES,0.9653,0.194
 Liguria,Gallinara,2,2026-04-21,DSC05891,Parazoanthus axinellae,YES,0.9266,0.2556
 Liguria,Gallinara,2,2026-04-21,DSC05891,Orange encrusting Porifera,YES,0.9066,0.0779
@@ -566,7 +626,9 @@ Liguria,Gallinara,2,2026-04-21,DSC05891,Yellow encrusting  Porifera,YES,,0.446
 Liguria,Gallinara,2,2026-04-21,DSC05891,Encrusting calcified Rhodophyta,YES,,0.3718
 Liguria,Gallinara,2,2026-04-21,DSC05891,Green encrusting Bryozoa,YES,,0.3407
 Liguria,Gallinara,2,2026-04-21,DSC05891,Parazoanthus axinellae,YES,,0.0314
-Liguria,Gallinara,2,2026-04-21,DSC05891,Non-identifiable / Mixture Complex,YES,,75.9868
+Liguria,Gallinara,2,2026-04-21,DSC05891,Cliona viridis,YES,,0.2349
+Liguria,Gallinara,2,2026-04-21,DSC05891,Cliona viridis,YES,,0.2576
+Liguria,Gallinara,2,2026-04-21,DSC05891,Non-identifiable / Mixture Complex,YES,,75.4945
 Liguria,Gallinara,2,2026-04-21,DSC05892,Orange encrusting Bryozoa,YES,0.8974,0.0655
 Liguria,Gallinara,2,2026-04-21,DSC05892,Cliona spp.,YES,0.8967,0.0251
 Liguria,Gallinara,2,2026-04-21,DSC05892,Parazoanthus axinellae,YES,0.8907,0.0445
@@ -717,7 +779,10 @@ Liguria,Gallinara,2,2026-04-21,DSC05892,Parazoanthus axinellae,YES,,0.012
 Liguria,Gallinara,2,2026-04-21,DSC05892,Parazoanthus axinellae,YES,,0.0615
 Liguria,Gallinara,2,2026-04-21,DSC05892,Dark,YES,,0.5286
 Liguria,Gallinara,2,2026-04-21,DSC05892,Sediment,YES,,0.9961
-Liguria,Gallinara,2,2026-04-21,DSC05892,Non-identifiable / Mixture Complex,YES,,67.447
+Liguria,Gallinara,2,2026-04-21,DSC05892,Sediment,YES,,1.1699
+Liguria,Gallinara,2,2026-04-21,DSC05892,Crevice,YES,,1.644
+Liguria,Gallinara,2,2026-04-21,DSC05892,Sediment,YES,,0.4345
+Liguria,Gallinara,2,2026-04-21,DSC05892,Non-identifiable / Mixture Complex,YES,,64.2069
 Liguria,Gallinara,2,2026-04-21,DSC05896,Cliona viridis,YES,0.8845,0.174
 Liguria,Gallinara,2,2026-04-21,DSC05896,Peyssonnelia spp.,YES,0.8834,0.0191
 Liguria,Gallinara,2,2026-04-21,DSC05896,Peyssonnelia spp.,YES,0.8141,0.0263
@@ -780,9 +845,17 @@ Liguria,Gallinara,2,2026-04-21,DSC05896,Faeces,NO,,0.0625
 Liguria,Gallinara,2,2026-04-21,DSC05896,Encrusting calcified Rhodophyta,YES,,0.1335
 Liguria,Gallinara,2,2026-04-21,DSC05896,Caberea boryi / Scrupocellaria spp.,NO,,0.059
 Liguria,Gallinara,2,2026-04-21,DSC05896,Valonia spp.,YES,,0.0685
-Liguria,Gallinara,2,2026-04-21,DSC05896,Dark,YES,,0.8234
+Liguria,Gallinara,2,2026-04-21,DSC05896,Crevice,YES,,0.8234
 Liguria,Gallinara,2,2026-04-21,DSC05896,Encrusting calcified Rhodophyta,YES,,0.3634
-Liguria,Gallinara,2,2026-04-21,DSC05896,Non-identifiable / Mixture Complex,YES,,90.6396
+Liguria,Gallinara,2,2026-04-21,DSC05896,Sediment,YES,,0.9842
+Liguria,Gallinara,2,2026-04-21,DSC05896,Sediment,YES,,0.7609
+Liguria,Gallinara,2,2026-04-21,DSC05896,Sediment,YES,,0.5374
+Liguria,Gallinara,2,2026-04-21,DSC05896,Sediment,YES,,0.2302
+Liguria,Gallinara,2,2026-04-21,DSC05896,Sediment,YES,,0.4364
+Liguria,Gallinara,2,2026-04-21,DSC05896,Sediment,YES,,1.0406
+Liguria,Gallinara,2,2026-04-21,DSC05896,Sediment,YES,,1.2612
+Liguria,Gallinara,2,2026-04-21,DSC05896,Crevice,YES,,0.2373
+Liguria,Gallinara,2,2026-04-21,DSC05896,Non-identifiable / Mixture Complex,YES,,85.1515
 Liguria,Gallinara,2,2026-04-21,DSC05897,Encrusting calcified Rhodophyta,YES,0.8822,0.2383
 Liguria,Gallinara,2,2026-04-21,DSC05897,Haliclona mucosa,YES,0.7201,9.8928
 Liguria,Gallinara,2,2026-04-21,DSC05897,Orange encrusting Porifera,YES,0.7187,0.0313
@@ -804,4 +877,11 @@ Liguria,Gallinara,2,2026-04-21,DSC05897,Aplidium spp.,YES,0.1676,0.058
 Liguria,Gallinara,2,2026-04-21,DSC05897,Aplidium spp.,YES,0.1579,0.0247
 Liguria,Gallinara,2,2026-04-21,DSC05897,Orange encrusting Porifera,YES,0.156,0.0646
 Liguria,Gallinara,2,2026-04-21,DSC05897,Cliona viridis,YES,,0.5153
-Liguria,Gallinara,2,2026-04-21,DSC05897,Non-identifiable / Mixture Complex,YES,,86.8248
+Liguria,Gallinara,2,2026-04-21,DSC05897,Sediment,YES,,0.9039
+Liguria,Gallinara,2,2026-04-21,DSC05897,Sediment,YES,,0.6942
+Liguria,Gallinara,2,2026-04-21,DSC05897,Sediment,YES,,0.5326
+Liguria,Gallinara,2,2026-04-21,DSC05897,Sediment,YES,,0.2064
+Liguria,Gallinara,2,2026-04-21,DSC05897,Sediment,YES,,0.3442
+Liguria,Gallinara,2,2026-04-21,DSC05897,Sediment,YES,,1.4487
+Liguria,Gallinara,2,2026-04-21,DSC05897,Sediment,YES,,0.2775
+Liguria,Gallinara,2,2026-04-21,DSC05897,Non-identifiable / Mixture Complex,YES,,82.4171
