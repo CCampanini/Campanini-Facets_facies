@@ -47,18 +47,18 @@ except ImportError:                                    # shapely < 1.8
 # =============================================================================
 CONFIG = {
     "paths": {
-        "json_dir":    r"C:\Users\claud\Documents\COMUNE\STUDIO_LAVORO\Data_analysis\Projects\PhD_functional_coralligenous\Data\0-Photoquadrats-Raw_annotations_JSON\EG3",
-        "output_xlsx": r"C:\Users\claud\Documents\COMUNE\STUDIO_LAVORO\Data_analysis\Projects\PhD_functional_coralligenous\Data\1-Photoquadrats-Data-Annotations_w_summary\ElGat3_cov_data.xlsx",
+        "json_dir":    r"C:\Users\claud\Documents\COMUNE\STUDIO_LAVORO\Data_analysis\Projects\PhD_functional_coralligenous\Data\0-Photoquadrats-Raw_annotations_JSON\GA1",
+        "output_xlsx": r"C:\Users\claud\Documents\COMUNE\STUDIO_LAVORO\Data_analysis\Projects\PhD_functional_coralligenous\Data\1-Photoquadrats-Data-Annotations_w_summary\Gallinara1_cov_data.xlsx",
         # Set to None to disable label validation
         "library_xlsx": r"C:\Users\claud\Documents\COMUNE\STUDIO_LAVORO\Data_analysis\Projects\PhD_functional_coralligenous\Data\Library_CORAL_AI.xlsx",
     },
 
     # Fixed metadata: one transect / station per folder
     "metadata": {
-        "Zone":     "Catalunya",
-        "Station":  "El Gat",
-        "Transect": "3",
-        "Date":     "2025-06-18",
+        "Zone":     "Liguria",
+        "Station":  "Gallinara",
+        "Transect": "1",
+        "Date":     "2026-04-21",
     },
 
     "library": {
