@@ -1,0 +1,607 @@
+---
+title: "Structuring species demographics"
+author: "Claudia Campanini"
+date: '`r Sys.Date()`'
+output:
+  word_document:
+    toc: true
+  html_document:
+    toc: true
+    number_sections: true
+  pdf_document:
+    toc: true
+editor_options:
+  markdown:
+    wrap: 72
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = TRUE, tidy = "styler"
+)
+```
+
+# Library
+
+LOAD LIBRARIES
+
+```{r, show = F}
+library(here)
+library(dplyr)
+library(readxl)   # to import excel data sets
+library(magrittr)
+library(stringr) #many data wrangling functions
+library(readxl)
+```
+
+Libraries for plotting
+
+```{r}
+library(ggh4x) # for faceting
+library(ggbeeswarm)
+library(ggpubr)
+library(ggplot2)
+library(rcartocolor) # for site palette
+library(patchwork)
+```
+
+# Data preparation
+
+```{r, show = F, warning= F}
+ss_raw <-read_excel(here("Data","Structuring_species_demographic.xlsx"))
+str(ss_raw)
+```
+
+```{r}
+plot_data <- ss_raw %>%
+  group_by(Area, Abbr, Transect, Species, `Class Size`) %>%
+  summarise(
+    N = n(),
+    .groups = "drop"
+  ) %>%
+  group_by(Area, Abbr, Species, `Class Size`) %>%
+  summarise(
+    Mean_N = mean(N),
+    SE = sd(N) / sqrt(n()),
+    .groups = "drop"
+  )
+```
+
+**Palettes and labels**
+
+```{r}
+carto_pal_12_prism <- carto_pal(12, "Prism")
+
+site_cols <- carto_pal_12_prism[c(2, 3, 1, 9, 6, 7)] # palette
+
+species_cols <- c("Paramuricea clavata" = "maroon",
+                  "Eunicella cavolini" = "orange",
+                  "Eunicella singularis" = "lightyellow3",
+                  "Leptogorgia sarmentosa"= "salmon2",
+                  "Corallium rubrum" = "#FF4040",
+                  "Axinella polypoides" = "yellow2")
+```
+
+
+## Loop over sites
+
+**Palettes and labels**
+
+```{r}
+carto_pal_12_prism <- carto_pal(12, "Prism")
+
+site_cols <- carto_pal_12_prism[c(2, 3, 1, 9, 6, 7)] # palette
+
+species_cols <- c("Paramuricea clavata" = "maroon",
+                  "Eunicella cavolini" = "orange",
+                  "Eunicella singularis" = "lightyellow3",
+                  "Leptogorgia sarmentosa"= "salmon2",
+                  "Corallium rubrum" = "#FF4040",
+                  "Axinella polypoides" = "yellow2")
+```
+
+**Density per transect**
+
+```{r}
+SS_dens_transect_last <- ss_raw %>%
+      filter(
+    Species %in% c(
+      "Paramuricea clavata",
+      "Eunicella cavolini",
+      "Eunicella singularis",
+      "Leptogorgia sarmentosa",
+      "Corallium rubrum",
+      "Axinella polypoides")
+    ) %>%
+  count(
+    Area,
+    Abbr,
+    Transect,
+    Species,
+    name = "Abundance"
+  ) %>%
+  mutate(
+    Density = round(Abundance / 15, 2)
+  )
+
+main_ss <- c(
+  "Paramuricea clavata",
+  "Eunicella cavolini",
+  "Eunicella singularis",
+  "Leptogorgia sarmentosa",
+  "Corallium rubrum",
+  "Axinella polypoides"
+)
+
+SS_dens_transect_last$Species <- factor(
+  SS_dens_transect_last$Species,
+  levels = main_ss
+)
+```
+
+
+**Structuring species**
+
+```{r}
+ss_main <- ss_raw %>%
+  filter(Species %in% c(
+      "Paramuricea clavata",
+      "Eunicella cavolini",
+      "Eunicella singularis",
+      "Leptogorgia sarmentosa",
+      "Corallium rubrum",
+      "Axinella polypoides")
+      ) %>%
+  filter(Height < 110)
+
+ss_main %<>%
+  mutate(Site = case_when(Abbr == "CS" ~ "Cala dei santi",
+                          Abbr == "PL" ~ "Pota de Llop",
+                          Abbr == "PS" ~ "Punta secca",
+                          Abbr == "EG" ~ "El Gat",
+                          Abbr == "PF" ~ "Punta del faro",
+                          Abbr == "GA" ~ "Gallinara")) %>%
+  relocate(Site)
+
+str(ss_main)
+
+ss_main$Site <- 
+  ordered(ss_main$Site,
+          levels = c("El Gat", "Pota de Llop",
+                     "Punta secca", "Cala dei santi",
+                     "Punta del faro", "Gallinara")
+          )
+```
+
+**Structuring species per site**
+
+```{r}
+ss_per_site <- ss_main %>%
+  group_by(Area, Abbr) %>%
+  summarise(
+    n = n(),
+    ymax = max(Height, na.rm = TRUE),
+    .groups = "drop"
+  )
+```
+
+
+**Average erect layer size per site**
+
+```{r}
+ss_average <- ss_main %>%
+  group_by(Area, Abbr) %>%
+  mutate(Species = "Average") %>%
+  ungroup()
+
+ss_avg_height_site <- bind_rows(
+  ss_main,
+  ss_average
+)
+
+rm(ss_average)
+
+species_order <- c(
+  "Paramuricea clavata",
+  "Eunicella cavolini",
+  "Eunicella singularis",
+  "Leptogorgia sarmentosa",
+  "Corallium rubrum",
+  "Axinella polypoides",
+  "Mean"
+)
+
+ss_avg_height_site$Species <- factor(
+  ss_avg_height_site$Species,
+  levels = species_order
+)
+
+ss_avg_height_site %<>%
+  mutate(Site = case_when(Abbr == "CS" ~ "Cala dei santi",
+                          Abbr == "PL" ~ "Pota de Llop",
+                          Abbr == "PS" ~ "Punta secca",
+                          Abbr == "EG" ~ "El Gat",
+                          Abbr == "PF" ~ "Punta del faro",
+                          Abbr == "GA" ~ "Gallinara")) %>%
+  relocate(Site)
+
+str(ss_avg_height_site)
+
+ss_avg_height_site$Site <- 
+  ordered(ss_avg_height_site$Site,
+          levels = c("El Gat", "Pota de Llop",
+                     "Punta secca", "Cala dei santi",
+                     "Punta del faro", "Gallinara")
+          )
+```
+
+Add sample size labels (i.e. N of individual/colony)
+
+```{r}
+n_labels <- ss_main %>%
+  group_by(Area, Abbr, Species) %>%
+  summarise(
+    n = n(),
+    ymax = max(Height, na.rm = TRUE),
+    .groups = "drop"
+  )
+```
+
+
+Function to generate each of the following plots for each site:
+- boxplot of density by species + mixed assemblage
+- boxplot of height by species + mixed assemblage
+
+```{r}
+make_SS_plot <- function(site_abbr) {
+
+  # Species occurring at the site
+  species_site <- species_cols[
+    names(species_cols) %in%
+      unique(
+        SS_dens_transect_last$Species[
+          SS_dens_transect_last$Abbr == site_abbr
+        ]
+      )
+  ]
+
+  # Add mixed assemblage colour
+  species_site <- c(
+    species_site,
+    "Mixed assemblage" = "grey33"
+  )
+  
+  species_labels <- c(
+  setNames(
+    paste0(
+      "<i>",
+      names(species_site)[
+        names(species_site) != "Mixed assemblage"
+      ],
+      "</i>"
+    ),
+    names(species_site)[
+      names(species_site) != "Mixed assemblage"
+    ]
+  ),
+  "Mixed assemblage" = "Mixed assemblage")
+
+  # ==========================================
+  # DENSITY DATA
+  # ==========================================
+
+  density_species <- SS_dens_transect_last %>%
+    filter(Abbr == site_abbr)
+
+  density_mixed <- density_species %>%
+    group_by(Abbr, Transect) %>%
+    summarise(
+      Species = "Mixed assemblage",
+      Density = sum(Density),
+      .groups = "drop"
+    )
+
+  density_plot_data <- bind_rows(
+    density_species,
+    density_mixed
+  )
+  
+  species_order <- c(
+  sort(unique(as.character(density_species$Species))),
+  "Mixed assemblage"
+  )
+  
+  density_plot_data <- density_plot_data %>%
+  mutate(
+    Species = factor(
+      Species,
+      levels = species_order
+    )
+  )
+  
+  density_n <- density_plot_data %>%
+  group_by(Species) %>%
+  summarise(
+    n = n(),
+    .groups = "drop"
+  ) %>%
+  mutate(
+    Species = factor(
+      Species,
+      levels = species_order
+    )
+  )
+
+  density_ymax <- max(
+    density_plot_data$Density,
+    na.rm = TRUE
+  )
+
+  # ==========================================
+  # HEIGHT DATA
+  # ==========================================
+
+  height_species <- ss_avg_height_site %>%
+    filter(
+      Abbr == site_abbr,
+      Species != "Mean"
+    ) %>%
+    select(
+      Abbr,
+      Species,
+      Height
+    )
+
+  height_mixed <- ss_main %>%
+    filter(Abbr == site_abbr) %>%
+    transmute(
+      Abbr,
+      Species = "Mixed assemblage",
+      Height
+    )
+  
+  height_plot_data <- bind_rows(
+  height_species,
+  height_mixed
+  ) %>%
+  mutate(
+    Species = factor(
+      Species,
+      levels = species_order
+    )
+  )
+  
+  height_n <- rbind(
+  n_labels %>%
+    filter(Abbr == site_abbr) %>%
+    select(Species, n),
+
+  ss_per_site %>%
+    filter(Abbr == site_abbr) %>%
+    transmute(
+      Species = "Mixed assemblage",
+      n = n
+    )
+) %>%
+  mutate(
+    Species = factor(
+      Species,
+      levels = species_order
+    )
+  )
+
+  height_ymax <- max(
+    height_plot_data$Height,
+    na.rm = TRUE
+  )
+
+  label_y <- height_ymax * 1.05
+  height_lim <- height_ymax * 1.15
+
+  # ==========================================
+  # PANEL A - DENSITY
+  # ==========================================
+
+  density_plot <- ggplot(
+    density_plot_data,
+    aes(
+      x = Species,
+      y = Density,
+      fill = Species,
+      colour = Species
+    )
+  ) +
+
+    geom_beeswarm(
+      cex = 0.9,
+      size = 2,
+      alpha = 0.6,
+      show.legend = FALSE
+    ) +
+
+    geom_boxplot(
+      width = 0.25,
+      alpha = 0.7,
+      outlier.shape = NA,
+      colour = "black"
+    ) +
+    
+    scale_fill_manual(
+      values = species_site,
+      labels = species_labels,
+      drop = FALSE) +
+
+    scale_colour_manual(
+      values = species_site,
+      drop = FALSE,
+      guide = "none"
+    ) +
+
+    coord_cartesian(
+      ylim = c(
+        0,
+        density_ymax * 1.15
+      ),
+      clip = "off"
+    ) +
+
+    ylab(expression(
+      "Density (" * m^{-2} * ")"
+    )) +
+
+    xlab(NULL) +
+
+    theme_bw() +
+
+    theme(
+      axis.text.x = element_blank(),
+      axis.ticks.x = element_blank()
+    )
+
+  # ==========================================
+  # PANEL B - HEIGHT
+  # ==========================================
+
+  height_plot <- ggplot(
+    height_plot_data,
+    aes(
+      x = Species,
+      y = Height,
+      fill = Species,
+      colour = Species
+    )
+  ) +
+
+    geom_beeswarm(
+      cex = 0.8,
+      size = 1.2,
+      alpha = 0.5,
+      show.legend = FALSE
+    ) +
+
+    geom_boxplot(
+      width = 0.25,
+      alpha = 0.7,
+      outlier.shape = NA,
+      colour = "black"
+    ) +
+
+    geom_text(
+      data = height_n,
+      aes(
+        x = Species,
+        y = label_y,
+        label = paste0("(", n,")")
+      ),
+      inherit.aes = FALSE,
+      size = 3
+    ) +
+
+    scale_fill_manual(
+      values = species_site,
+      labels = species_labels,
+      drop = FALSE) +
+
+    scale_colour_manual(
+      values = species_site,
+      drop = FALSE,
+      guide = "none"
+    ) +
+
+    coord_cartesian(
+      ylim = c(
+        0,
+        height_lim
+      ),
+      clip = "off"
+    ) +
+
+    ylab("Height (cm)") +
+
+    xlab(NULL) +
+
+    theme_bw() +
+
+    theme(
+      axis.text.x = element_blank(),
+      axis.ticks.x = element_blank()
+    )
+
+  # ==========================================
+  # FINAL FIGURE
+  # ==========================================
+
+  (
+    density_plot |
+    height_plot
+  ) +
+    plot_annotation(
+      title = site_abbr,
+      tag_levels = "A"
+    ) +
+    plot_layout(
+      guides = "collect",
+      widths = c(1, 1)
+    ) &
+    theme(
+      legend.position = "bottom",
+      legend.justification = "center",
+      legend.title = element_blank(),
+      legend.text = ggtext::element_markdown()
+      )
+}
+```
+
+
+```{r}
+site_abbrs <- c(
+  "CS",
+  "EG",
+  "GA",
+  "PL",
+  "PF",
+  "PS"
+)
+
+SS_site_plots <- lapply(
+  site_abbrs,
+  make_SS_plot
+)
+
+names(SS_site_plots) <- site_abbrs
+
+SS_site_plots
+```
+
+Export each figure in the site folder 
+
+```{r}
+iwalk(SS_site_plots, function(plot, site_name){
+
+  ggsave(
+    filename = here(
+      "Output-Figures",
+      site_name,
+      paste0(site_name, "_ss_density_height.png")
+    ),
+    plot = plot,
+    width = 8,
+    height = 6,
+    dpi = 300
+  )
+
+})
+```
+
+# Session info
+
+```{r}
+sessionInfo()
+```
+
+# References
+
+```{r}
+library(report)
+report(sessionInfo())
+```
