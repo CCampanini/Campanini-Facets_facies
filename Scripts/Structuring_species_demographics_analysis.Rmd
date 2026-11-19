@@ -28,11 +28,21 @@ LOAD LIBRARIES
 ```{r, show = F}
 library(here)
 library(dplyr)
-library(ggplot2)
 library(readxl)   # to import excel data sets
 library(magrittr)
 library(stringr) #many data wrangling functions
 library(readxl)
+```
+
+Libraries for plotting
+
+```{r}
+library(ggh4x) # for faceting
+library(ggbeeswarm)
+library(ggpubr)
+library(ggplot2)
+library(rcartocolor) # for site palette
+library(patchwork)
 ```
 
 # Data preparation
@@ -59,6 +69,189 @@ plot_data <- ss_raw %>%
 
 # Density
 
+## Density per site
+
+- Per species
+
+```{r}
+SS_dens_species_site <- ss_raw %>%
+      filter(
+    Species %in% c(
+      "Paramuricea clavata",
+      "Eunicella cavolini",
+      "Eunicella singularis",
+      "Leptogorgia sarmentosa",
+      "Corallium rubrum",
+      "Axinella polypoides")
+    ) %>%
+  count(
+    Abbr,
+    Species,
+    name = "Abundance"
+  ) %>%
+  mutate(
+    Density = round(Abundance / 15, 2)
+  )
+
+SS_dens_species_site
+
+str(SS_dens_species_site)
+```
+
+
+
+- Mixed assemblage
+
+```{r}
+SS_dens_site <- ss_raw %>%
+      filter(
+    Species %in% c(
+      "Paramuricea clavata",
+      "Eunicella cavolini",
+      "Eunicella singularis",
+      "Leptogorgia sarmentosa",
+      "Corallium rubrum",
+      "Axinella polypoides")
+    ) %>%
+  count(
+    Abbr,
+    name = "Abundance"
+  ) %>%
+  mutate(
+    Density = round(Abundance / 15, 0)
+  )
+
+SS_dens_site
+
+SS_dens_site %<>%
+  mutate(Site = case_when(Abbr == "CS" ~ "Cala dei santi",
+                          Abbr == "PL" ~ "Pota de Llop",
+                          Abbr == "PS" ~ "Punta secca",
+                          Abbr == "EG" ~ "El Gat",
+                          Abbr == "PF" ~ "Punta del faro",
+                          Abbr == "GA" ~ "Gallinara")) %>%
+  relocate(Site)
+
+str(SS_dens_site)
+
+SS_dens_site$Site <- 
+  ordered(SS_dens_site$Site,
+          levels = c("El Gat", "Pota de Llop",
+                     "Punta secca", "Cala dei santi",
+                     "Punta del faro", "Gallinara")
+          )
+```
+
+```{r}
+carto_pal_12_prism <- carto_pal(12, "Prism")
+
+site_cols <- carto_pal_12_prism[c(2, 3, 1, 9, 6, 7)] # palette
+
+ss_density_site_barplot <- ggplot(SS_dens_site, 
+              aes(x = Site, y = Density, fill = Site)) +
+  geom_col(width = 0.7) +
+  geom_text(aes(label = Density), 
+            hjust = 0.5, vjust = -0.5, size = 5.5,
+            ) +
+  scale_fill_manual(values = carto_pal_12_prism[c(2, 3, 1, 9, 6, 7)]) +
+  labs(x = NULL, y = bquote('Density '(m^2))) +
+  ylim(0, max(SS_dens_site$Density) * 1.4) +
+  theme_bw() +
+  theme(legend.position = "none",
+        axis.text.x = element_blank(),
+        axis.ticks.x = element_blank())
+
+ss_density_site_barplot
+```
+
+## Density by species per site
+
+```{r}
+site_lookup <- c(
+  "CS" = "Cala dei santi",
+  "EG" = "El Gat",
+  "GA" = "Gallinara",
+  "PL" = "Pota de Llop",
+  "PF" = "Punta del faro",
+  "PS" = "Punta secca"
+)
+species_cols <- c("Paramuricea clavata" = "maroon",
+                  "Eunicella cavolini" = "orange",
+                  "Eunicella singularis" = "lightyellow3",
+                  "Leptogorgia sarmentosa"= "salmon2",
+                  "Corallium rubrum" = "#FF4040",
+                  "Axinella polypoides" = "yellow2")
+
+
+SS_dens_species_site <- SS_dens_species_site %>%
+  mutate(
+    Site = factor(
+      site_lookup[Abbr],
+      levels = c(
+        "El Gat",
+        "Pota de Llop",
+        "Punta secca",
+        "Cala dei santi",
+        "Punta del faro",
+        "Gallinara"
+      )
+    )
+  )
+```
+
+```{r}
+library(ggplot2)
+library(ggh4x)
+library(forcats)
+
+ss_density_species_site <- ggplot(
+  SS_dens_species_site,
+  aes(
+    x = fct_reorder(Species, Density, .fun = sum, .desc = TRUE),
+    y = Density,
+    fill = Species
+  )
+) +
+  geom_col(width = 0.7) +
+
+  facet_wrap2(
+    ~ Site,
+    nrow = 1,
+    strip = strip_themed(
+      background_x = elem_list_rect(fill = site_cols),
+      text_x = elem_list_text(
+        colour = rep("white", length(site_cols)),
+        face = rep("bold", length(site_cols)),
+        size = rep(16, length(site_cols))
+      )
+    )
+  ) +
+
+  scale_fill_manual(
+    values = species_cols
+  ) +
+
+  labs(
+    x = NULL,
+    y = expression("Density (ind. " * m^-2 * ")"),
+    fill = "Species"
+  ) +
+
+  theme_bw() +
+
+  theme(
+    legend.position = "bottom",
+    axis.text.x = element_blank(),
+    strip.text = element_text(face = "bold"),
+    legend.text = element_text(face = "italic")
+  )
+
+ss_density_species_site
+```
+
+
+## Density per transect
+
 ```{r}
 SS_dens_transect_last <- ss_raw %>%
       filter(
@@ -81,23 +274,7 @@ SS_dens_transect_last <- ss_raw %>%
     Density = round(Abundance / 15, 2)
   )
 ```
-
-
 ```{r}
-species_cols <- c("Paramuricea clavata" = "maroon",
-                  "Eunicella cavolini" = "orange",
-                  "Eunicella singularis" = "lightyellow3",
-                  "Leptogorgia sarmentosa"= "salmon2",
-                  "Corallium rubrum" = "#FF4040",
-                  "Axinella polypoides" = "yellow2")
-```
-
-
-
-```{r}
-library(ggplot2)
-library(ggh4x)
-
 ggplot(
   SS_dens_transect_last,
   aes(
@@ -125,6 +302,7 @@ ggplot(
     legend.text = element_text(face = "italic")
   )
 ```
+
 ```{r}
 SS_dens_transect <- ss_raw %>%
     filter(
@@ -177,8 +355,6 @@ dens_transect <- ss_raw %>%
   )
 ```
 
-
-
 ```{r}
 ggplot(
   SS_dens_transect_last,
@@ -206,7 +382,6 @@ ggplot(
     )
   )
 ```
-
 
 ```{r}
 main_ss <- c(
@@ -250,7 +425,7 @@ p_lig <- make_plot("Liguria")
 p_tos <- make_plot("Toscana")
 p_cat <- make_plot("Catalunya")
 
-ggpubr::ggarrange(
+ggarrange(
   p_lig,
   p_tos,
   p_cat,
@@ -279,7 +454,6 @@ plot_data_mainSS <- plot_data %>%
     )
   )
 ```
-
 
 ```{r}
 ggplot(plot_data,
@@ -365,7 +539,8 @@ intermediate <- ss_raw %>%
       "Irciniidae",
       "Branching bryozoa",
       "Sarcotragus foetidus",
-      "Axinella sp.")
+      "Axinella sp.",
+      "Halocynthia papillosa")
       )
 
 intermediate_labels <- c(
@@ -376,19 +551,12 @@ intermediate_labels <- c(
   "Irciniidae",
   "Branching bryozoa",
   expression(italic("Sarcotragus foetidus")),
-  expression(italic("Axinella sp."))
-)
-
-RColorBrewer::brewer.pal(8, "Set2")
-
-intermediate_colors <- c(palette()
-# [1] "black"     "#DF536B"   "#61D04F"   "#2297E6"   "#28E2E5"   "#CD0BBC"   "#F5C710"   "gray62"
+  expression(italic("Axinella sp.")),
+  expression(italic("Halocynthia papillosa"))
 )
 ```
 
-
 ```{r}
-library(ggbeeswarm)
 ggplot(
   intermediate,
   aes(
@@ -415,13 +583,13 @@ ggplot(
     space = "free_x"
   ) +
   scale_fill_manual(
-  values = RColorBrewer::brewer.pal(8, "Set2")
+  values = c("#66C2A5","#FC8D62","#8DA0CB","#E78AC3","#A6D854","#FFD92F","#E5C494","#B3B3B3","gray7")
 ,
   labels = intermediate_labels,
   drop = FALSE
 ) +
 scale_color_manual(
-  values = RColorBrewer::brewer.pal(8, "Set2")
+  values = c("#66C2A5","#FC8D62","#8DA0CB","#E78AC3","#A6D854","#FFD92F","#E5C494","#B3B3B3","gray7")
 ,
   labels = intermediate_labels,
   drop = FALSE
@@ -446,7 +614,6 @@ intermediate_n_site_labs <- intermediate %>%
     .groups = "drop"
   )
 ```
-
 
 ```{r}
 ggplot(
@@ -500,7 +667,6 @@ ggplot(
 )
 ```
 
-
 # Erect layer size average
 
 ## Erect layer size by species per site
@@ -516,7 +682,10 @@ ss_main <- ss_raw %>%
       "Leptogorgia sarmentosa",
       "Corallium rubrum",
       "Axinella polypoides")
-      )
+      ) %>%
+  filter(Height < 110)
+
+str(ss_main)
 
 ggplot(ss_main, aes(x = Species,
                       y = Height,
@@ -638,7 +807,7 @@ ggplot(
 
 ```
 
-### Only bee swarm 
+### Only bee swarm
 
 ```{r}
 ggplot(
@@ -658,7 +827,6 @@ ggplot(
   geom_boxplot(
     width = 0.2,
     outlier.shape = NA,
-    alpha = 0.3,
     color = "black"
   )+
   ggh4x::facet_nested(
@@ -692,7 +860,6 @@ n_labels <- ss_main %>%
   )
 ```
 
-
 ```{r}
 ggplot(
   ss_main,
@@ -711,7 +878,6 @@ ggplot(
   geom_boxplot(
     width = 0.2,
     outlier.shape = NA,
-    alpha = 0.3,
     color = "black"
   )+
   ggh4x::facet_nested(
@@ -744,9 +910,93 @@ ggplot(
 )
 ```
 
+```{r}
+ss_main %<>%
+  mutate(Site = case_when(Abbr == "CS" ~ "Cala dei santi",
+                          Abbr == "PL" ~ "Pota de Llop",
+                          Abbr == "PS" ~ "Punta secca",
+                          Abbr == "EG" ~ "El Gat",
+                          Abbr == "PF" ~ "Punta del faro",
+                          Abbr == "GA" ~ "Gallinara")) %>%
+  relocate(Site)
+
+str(ss_main)
+
+ss_main$Site <- 
+  ordered(ss_main$Site,
+          levels = c("El Gat", "Pota de Llop",
+                     "Punta secca", "Cala dei santi",
+                     "Punta del faro", "Gallinara")
+          )
+
+ss_size_site <- ggplot(
+  ss_main,
+  aes(
+    x = Species,
+    y = Height,
+    fill = Species,
+    color = Species
+  )
+) +
+  geom_beeswarm(
+    cex = 0.8,
+    alpha = 0.5,
+    size = 1.2
+  ) +
+  geom_boxplot(
+    width = 0.2,
+    outlier.shape = NA,
+    color = "black"
+  )+
+  facet_wrap2(
+    ~ Site,
+    nrow = 1,
+              strip = strip_themed(
+      background_x = elem_list_rect(fill = site_cols),
+      text_x = elem_list_text(
+        colour = rep("white", length(site_cols)),
+        face = rep("bold", length(site_cols),),
+        size = rep(16, length(site_cols),)
+        )
+      )
+  ) +
+  scale_fill_manual(values = species_cols,
+                      drop = FALSE)+
+  scale_color_manual(values = species_cols,
+                      drop = FALSE)+
+  theme_bw()+  
+  theme(
+    axis.title.x = element_blank(),
+    axis.text.x = element_blank(),
+    axis.ticks.x = element_blank(),
+    legend.position = "bottom",
+    legend.text = element_text(face = "italic")
+  )+
+  ylab("Height (cm)")
+
+ss_size_site
+```
+
+```{r}
+ss_site <- ss_size_site + ss_density_site_barplot + plot_layout(nrow = 2, byrow = FALSE, heights = c(1, 0.7))
+```
+
+```{r, eval = F}
+ggsave(ss_site,
+       filename = "ss_site.png",
+       path = here("Output-Figures"),
+       dpi = 300, width = 16, height = 5)
+```
+
+```{r}
+ggsave(ss_size_site,
+       filename = "ss_size_site.png",
+       path = here("Output-Figures"),
+       dpi = 300, width = 16, height = 5)
+```
 
 
-## Average erect layer size  per site
+## Average erect layer size per site
 
 ```{r}
 ss_average <- ss_main %>%
@@ -774,7 +1024,6 @@ ss_avg_height_site$Species <- factor(
   levels = species_order
 )
 ```
-
 
 ```{r}
 species_cols_mean <- c(
@@ -804,7 +1053,6 @@ ggplot(
   geom_boxplot(
     width = 0.2,
     outlier.shape = NA,
-    alpha = 0.3,
     color = "black"
   )+
   ggh4x::facet_nested(
@@ -864,7 +1112,6 @@ ggplot(
   geom_boxplot(
     width = 0.2,
     outlier.shape = NA,
-    alpha = 0.3,
     color = "black"
   )+
   ggh4x::facet_nested(
@@ -896,8 +1143,6 @@ ggplot(
   colour = "black"
 )
 ```
-
-
 
 ```{r}
 ss_per_site <- ss_main %>%
@@ -937,11 +1182,83 @@ ggplot(ss_main,
 )
 ```
 
-
-# Health status
-
 ```{r}
+species_cols_mean <- c(
+  "Paramuricea clavata"   = "maroon",
+  "Eunicella cavolini"    = "orange",
+  "Eunicella singularis"  = "lightyellow3",
+  "Leptogorgia sarmentosa" = "salmon2",
+  "Corallium rubrum"      = "#FF4040",
+  "Axinella polypoides"   = "yellow",
+  "Mean"               = "black"
+)
 
+carto_pal_12_prism <- carto_pal(12, "Prism")
+
+site_cols <- carto_pal_12_prism[c(2, 3, 1, 9, 6, 7)] # palette
+
+ss_avg_height_site %<>%
+  mutate(Site = case_when(Abbr == "CS" ~ "Cala dei santi",
+                          Abbr == "PL" ~ "Pota de Llop",
+                          Abbr == "PS" ~ "Punta secca",
+                          Abbr == "EG" ~ "El Gat",
+                          Abbr == "PF" ~ "Punta del faro",
+                          Abbr == "GA" ~ "Gallinara")) %>%
+  relocate(Site)
+
+str(ss_avg_height_site)
+
+ss_avg_height_site$Site <- 
+  ordered(ss_avg_height_site$Site,
+          levels = c("El Gat", "Pota de Llop",
+                     "Punta secca", "Cala dei santi",
+                     "Punta del faro", "Gallinara")
+          )
+
+
+ggplot(
+  ss_avg_height_site,
+  aes(
+    x = Species,
+    y = Height,
+    fill = Species,
+    color = Species
+  )
+) +
+  geom_beeswarm(
+    cex = 0.8,
+    alpha = 0.5,
+    size = 1.2
+  ) +
+  geom_boxplot(
+    width = 0.2,
+    outlier.shape = NA,
+    color = "black"
+  )+
+  facet_wrap2(
+    ~ Site,
+    nrow = 1,
+              strip = strip_themed(
+      background_x = elem_list_rect(fill = site_cols),
+      text_x = elem_list_text(
+        colour = rep("white", length(site_cols)),
+        face = rep("bold", length(site_cols),),
+        size = rep(16, length(site_cols),)
+        )
+      )
+  ) +
+  scale_fill_manual(values = species_cols_mean,
+                      drop = FALSE)+
+  scale_color_manual(values = species_cols_mean,
+                      drop = FALSE)+
+  theme_bw()+  
+  theme(
+    axis.title.x = element_blank(),
+    axis.text.x = element_blank(),
+    axis.ticks.x = element_blank(),
+    legend.position = "none",
+    legend.text = element_text(face = "italic")
+  )
 ```
 
 
