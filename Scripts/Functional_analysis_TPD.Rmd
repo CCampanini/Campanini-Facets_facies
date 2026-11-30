@@ -21,7 +21,7 @@ knitr::opts_chunk$set(
 )
 ```
 
-# SETUP 
+# SETUP
 
 LOAD LIBRARIES FOR
 
@@ -33,7 +33,6 @@ library(tidyr)
 library(tibble)
 ```
 
-
 ```{r, show = F}
 library(here)
 library(ggplot2) # plotting
@@ -41,7 +40,308 @@ library(readxl)   # to import excel data sets
 library(readxl) # read Excel
 ```
 
+
+```{r}
+library(TPD)
+```
+
 # DATA PREPARATION
+
+Import community data (coverage by quadrat)
+
+```{r}
+cover_quad_scaled <-read.csv(here("Data","cover_quad_scaled.csv"))
+str(cover_quad_scaled)
+```
+
+Import trait matrix
+
+```{r import labels_group with taxonomic information}
+traits <-read_excel(here("Data","traits_compiled.xlsx"))
+str(traits)
+```
+
+
+Check for NAs in traits
+
+```{r}
+print("Count of missing values by column wise")
+sapply(traits, function(x) sum(is.na(x)))
+```
+
+Check for NAs in community
+
+```{r}
+print("Count of missing values by column wise")
+sapply(cover_quad_scaled, function(x) sum(is.na(x)))
+```
+
+Clean and assign variable type to each trait in the trait matrix
+
+```{r}
+traits %<>% 
+  # Assign trait category to each trait in the trait matrix
+  mutate(
+    across(c(Morphology,
+             Feeding, 
+             Photosyntetic.pigment,
+             Physical.defences), 
+           factor),
+    across(c(Maximum.longevity,
+             Solitary.colonial, 
+             Height,
+             Width,
+             Epibiosis,
+             Energetic.resource,
+             Age.at.reproduction,
+             Growth.rates),
+           ordered)
+  ) 
+
+traits %<>% as.data.frame(traits) %>%
+  rename(Class = Label)
+
+
+str(traits)
+```
+# 16/10
+
+
+```{r}
+str(traits)
+traits <- traits[,1:13]
+```
+
+
+```{r}
+cover_traits <- cover_quad_scaled %>%
+  left_join(
+    traits,
+    by = "Class"
+  )
+```
+
+```{r}
+str(cover_traits)
+cover_traits %<>%
+  mutate(Transect = paste(Site,Transect)) %>%
+  mutate(across(where(is.ordered), as.numeric))
+```
+
+```{r}
+morpho_colonial <- cover_traits[,c("Morphology","Solitary.colonial")]
+photoquad <- cover_traits$Photo_ID
+TPDs_result <- TPDs(species = photoquad, traits = morpho_colonial)
+```
+
+
+```{r}
+cov_trait_quadrat_wide <- cover_traits %>%
+  select(-Zone, -Site, - Class) %>%
+      pivot_wider(names_from = Photo_ID,
+              values_from = Cover,
+              values_fn = sum,
+              values_fill = 0) 
+
+cov_quadrat_wide <- cov_trait_quadrat_wide[,-c(2:13)]
+colSums(cov_quadrat_wide[,-1])
+```
+```{r}
+trait_quadrat <- cover_traits %>%
+  group_by(Transect, Photo_ID, Class)
+```
+
+
+
+```{r}
+cov_trait_quadrat_wide <- cover_traits %>%
+  select(-Zone, -Site, - Class) %>%
+      pivot_wider(names_from = Photo_ID,
+              values_from = Cover,
+              values_fn = sum,
+              values_fill = 0) 
+  
+cov_quadrat_wide <- cov_trait_quadrat_wide[,-c(2:13)]
+
+trait_quadrat_wide <- cov_trait_quadrat_wide[,c(2:13)]
+
+rowSums(cov_quadrat_wide[,-1])
+
+cov_quadrat_wide[, -1] <- sweep(
+  cov_quadrat_wide[, -1],
+  2,
+  colSums(cov_quadrat_wide[, -1], na.rm = TRUE),
+  "/"
+) * 100
+
+colSums(cov_quadrat_wide[, -1], na.rm = TRUE)
+```
+```{r}
+t2 <- as.data.frame(trait_quadrat_wide[,c(1:2)])
+
+cov_quadrat_wide <- as.data.frame(cov_quadrat_wide) %>%
+  column_to_rownames(var="Transect")
+
+TPDs_result <- TPDs(species = cov_quadrat_wide, 
+                    traits = t2)
+```
+
+
+# FUNCTIONAL SPACE
+
+## Functional entities (FEs)
+
+Identify Functional Entities (FEs)
+
+```{r}
+Sp_FEs <- cover_quad_scaled %>% 
+  ungroup() %>% 
+  reframe(Class = as.character(unique(Class))) %>% 
+  left_join(traits[,1:13], by = "Class") %>% 
+  tidyr::unite("FE",2:13,sep ="", remove = F) %>% 
+  arrange(FE)
+
+print(paste("Number of functional entities FEs:",length(unique(Sp_FEs$FE))))
+```
+
+Create a matrix for functional entities
+
+```{r}
+FEs <- Sp_FEs %>%
+  select(-Class) %>% 
+  distinct(FE, .keep_all = T) %>%
+  arrange(FE) %>% 
+  tibble::column_to_rownames(var="FE")
+```
+
+
+Calculate coverage by FEs per transect
+
+```{r}
+Fes_cov_trans <- cover_quad_scaled %>% 
+  select(Site, Transect, Class, Cover) %>%
+  left_join(Sp_FEs[,1:2]) %>%  
+  group_by(Site, Transect, FE) %>% 
+  summarise(
+    Cover = mean(Cover, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  group_by(Site, Transect) %>%
+  mutate(
+    Cover = Cover / sum(Cover) * 100
+  ) %>%
+  ungroup()
+
+Fes_cov_trans %>%
+  group_by(Site, Transect) %>%
+  summarise(total = sum(Cover))
+```
+
+```{r}
+Fes_cov_trans_Wide <- Fes_cov_trans |>
+  arrange(FE) |> 
+  pivot_wider(names_from = FE,
+              values_from = Cover,
+              values_fn = sum,
+              values_fill = 0) |> 
+  ungroup() |>
+  mutate(Transect = paste(Site, Transect)) |>
+  column_to_rownames("Transect") |>
+  select(-Site)
+```
+
+```{r}
+Fes_cov_trans <- cover_quad_scaled %>% 
+  select(Site, Transect, Class, Cover) %>%
+  left_join(Sp_FEs[,1:2]) %>%  
+  group_by(Site, Transect, FE) %>% 
+  summarise(
+    Cover = mean(Cover, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  group_by(Site, Transect) %>%
+  mutate(
+    Cover = Cover / sum(Cover) * 100
+  ) %>%
+  ungroup()
+```
+
+```{r}
+FEs_SQ <- FEs %>% 
+  mutate(across(where(is.ordered), as.numeric)) %>% 
+  select_if(is.numeric)
+```
+
+
+
+```{r}
+library(funspace)
+funspaceDim(FEs_SQ)
+```
+
+```{r}
+pca.traits <- princomp(FEs_SQ, cor = T)
+```
+
+```{r}
+trait_space_global <- funspace(x = pca.traits,
+                               PCs = c(1, 2),
+                               n_divisions = 200)
+
+summary(trait_space_global)
+```
+
+```{r}
+plot(x = trait_space_global, #funspace object
+     type = "global", #plot the global TPD
+     quant.plot = TRUE, #add quantile lines
+     arrows = TRUE, #add arrows for PCA loadings
+     arrows.length = 0.9) # make arrows a bit shorter than the default.
+```
+
+```{r}
+y <- abs(pca.traits$scores[, 1] * pca.traits$scores[, 2]) + rnorm(nrow(FEs_SQ), 0, 1)
+plot(x = trait_space_global, #funspace object
+     type = "global", #plot the global TPD
+     colors = "white", # Lets remove the colored background
+     quant.plot = TRUE, #add quantile lines
+     arrows = TRUE, #add arrows for PCA loadings
+     arrows.length = 0.9,
+     pnt = TRUE,
+     pnt.cex = 2 * (1 + y - min(y)) / max (y))
+```
+```{r}
+pca.traits$scores
+```
+
+
+
+```{r}
+# Fitting GAM for all data pooled (It takes ~ 20 secs. to run!)
+fit.gam <- funspaceGAM(y = y, funspace = trait_space_global)
+summary(fit.gam)
+plot(x = fit.gam,
+     type = "global",
+     quant.plot = TRUE,
+     quant.col = "grey80") #a lighter tone for the quantiles
+```
+
+
+
+```{r}
+traits_iris <- iris[, c("Sepal.Length", "Sepal.Width")]
+sp_iris <- iris$Species
+example_TPDs <- TPDs(species = sp_iris, traits = traits_iris)
+```
+
+
+
+
+# DATA PREPARATION
+
+
+
+
 
 Import community matrix
 
@@ -59,6 +359,7 @@ str(traits)
 ```{r}
 setdiff(unique(traits$Label), unique(community$Label))
 ```
+
 ```{r}
 setdiff(unique(community$Label),unique(traits$Label))
 ```
@@ -68,7 +369,6 @@ str(traits)
 traits <- traits[,-c(14:21)] |>
   filter(Label %in% unique(community$Label))
 ```
-
 
 ```{r}
 community <- community[,-1] |>
@@ -82,12 +382,14 @@ community <- community[,-1] |>
 ```
 
 Check for missing labels
+
 ```{r}
 print("Missing labels in traits df")
 setdiff(unique(traits$Label),unique(community$Label))
 print("Missing labels in community df")
 setdiff(unique(community$Label),unique(traits$Label))
 ```
+
 Check for NAs in traits
 
 ```{r}
@@ -98,12 +400,13 @@ print("Count of missing values by column wise")
 sapply(traits, function(x) sum(is.na(x)))
 ```
 
-Check for NAs in community 
+Check for NAs in community
 
 ```{r}
 print("Count of missing values by column wise")
 sapply(community, function(x) sum(is.na(x)))
 ```
+
 Clean and assign trait category to each trait in the trait matrix
 
 ```{r}
@@ -137,7 +440,8 @@ str(traits)
 traits <- as.data.frame(traits)
 ```
 
-Creating dissimilarity matrix based on the 12 traits values without trait grouping 
+Creating dissimilarity matrix based on the 12 traits values without
+trait grouping
 
 ```{r}
 gaw <- gawdis(traits[,-1], 
@@ -153,11 +457,12 @@ cors.gaw[13] <- vegan::mantel(gaw, gowdis(traits[, 8:10]), # traits[, 8:10] are 
 names(cors.gaw)[13] <- "trophic"
 cors.gaw
 ```
-Creating dissimilarity matrix based on the 12 traits values without trait grouping
-using the `groups`argument of the function `gawdis`
 
-Rationale:
-Energetic resource, Feeding strategy, and Major photosynthetic pigment are related to trophic ecology
+Creating dissimilarity matrix based on the 12 traits values without
+trait grouping using the `groups`argument of the function `gawdis`
+
+Rationale: Energetic resource, Feeding strategy, and Major
+photosynthetic pigment are related to trophic ecology
 
 ```{r}
 gaw.groups <- gawdis(traits[,-1], 
@@ -166,8 +471,11 @@ gaw.groups <- gawdis(traits[,-1],
               groups = c(1, 2, 3, 4, 5, 6, 7, 7, 7, 8, 9, 10)
               )
 ```
-Warning in gawdis(FEs, groups.weight = T, w.type = "equal", groups = c(1,  :
-  Consider removing traits: Morphology Maximum.longevity Feeding Age.at.reproduction Growth.rates Physical.defences, because of unbalanced distribution.
+
+Warning in gawdis(FEs, groups.weight = T, w.type = "equal", groups =
+c(1, : Consider removing traits: Morphology Maximum.longevity Feeding
+Age.at.reproduction Growth.rates Physical.defences, because of
+unbalanced distribution.
 
 ```{r}
 cors.gaw.gr <- attr(gaw.groups, "correls")
@@ -176,7 +484,10 @@ cors.gaw.gr[13] <- vegan::mantel(gaw.groups, gowdis(traits[, 8:10]),
 names(cors.gaw.gr)[13] <- "trophic"
 cors.gaw.gr
 ```
-With grouping the overall contribution of the traits related to the trophic ecology is comparable to the contribution of any other single trait 
+
+With grouping the overall contribution of the traits related to the
+trophic ecology is comparable to the contribution of any other single
+trait
 
 ```{r}
 library(ape)
@@ -195,7 +506,6 @@ traits_pcoa <- as.data.frame(
 rownames(traits_pcoa) <- traits[,1]
 ```
 
-
 ```{r}
 community %<>%
   arrange(Label)
@@ -206,6 +516,7 @@ all(
   rownames(community) == rownames(traits_pcoa)
 )
 ```
+
 ```{r}
 library(TPD)
 
@@ -220,20 +531,15 @@ TPDs_obj <- TPDs(
 transect <- cbind(community, traits_pcoa)
 ```
 
-
-
 ## Transect as species level
 
 ```{r}
 colnames(community)
 ```
 
-
 # 12/10
 
-
 ## PCA
-
 
 Identify Functional Entities (FEs)
 
@@ -256,7 +562,8 @@ FEs <- Sp_FEs %>%
   tibble::column_to_rownames(var="FE")
 ```
 
-Creating dissimilarity matrix based on the 12 traits values without trait grouping 
+Creating dissimilarity matrix based on the 12 traits values without
+trait grouping
 
 ```{r}
 gaw <- gawdis(FEs, 
@@ -272,11 +579,11 @@ names(cors.gaw)[13] <- "trophic"
 cors.gaw
 ```
 
-Creating dissimilarity matrix based on the 12 traits values without trait grouping
-using the `groups`argument of the function `gawdis`
+Creating dissimilarity matrix based on the 12 traits values without
+trait grouping using the `groups`argument of the function `gawdis`
 
-Rationale:
-Energetic resource, Feeding strategy, and Major photosynthetic pigment are related to trophic ecology
+Rationale: Energetic resource, Feeding strategy, and Major
+photosynthetic pigment are related to trophic ecology
 
 ```{r}
 gaw.groups <- gawdis(FEs, 
@@ -285,8 +592,11 @@ gaw.groups <- gawdis(FEs,
               groups = c(1, 2, 3, 4, 5, 6, 7, 7, 7, 8, 9, 10)
               )
 ```
-Warning in gawdis(FEs, groups.weight = T, w.type = "equal", groups = c(1,  :
-  Consider removing traits: Morphology Maximum.longevity Feeding Age.at.reproduction Growth.rates Physical.defences, because of unbalanced distribution.
+
+Warning in gawdis(FEs, groups.weight = T, w.type = "equal", groups =
+c(1, : Consider removing traits: Morphology Maximum.longevity Feeding
+Age.at.reproduction Growth.rates Physical.defences, because of
+unbalanced distribution.
 
 ```{r}
 cors.gaw.gr <- attr(gaw.groups, "correls")
@@ -295,7 +605,10 @@ cors.gaw.gr[13] <- vegan::mantel(gaw.groups, gowdis(FEs[, 7:9]),
 names(cors.gaw.gr)[13] <- "trophic"
 cors.gaw.gr
 ```
-With grouping the overall contribution of the traits related to the trophic ecology is comparable to the contribution of any other single trait 
+
+With grouping the overall contribution of the traits related to the
+trophic ecology is comparable to the contribution of any other single
+trait
 
 Functional space quality
 
@@ -316,10 +629,10 @@ mFD::quality.fspaces.plot(fspaces_quality = quality,
 ```
 
 Select min
+
 ```{r}
 apply(quality$quality_fspaces, 2, which.min)
 ```
-
 
 ```{r}
 library(ape)
@@ -337,24 +650,17 @@ traits_pcoa <- as.data.frame(
 )
 ```
 
-
 ```{r}
 rownames(traits_pcoa) <- rownames(FEs)
 ```
 
-
-
-
-
 12/10 20:30
-
 
 ```{r}
 traits <- as.data.frame(traits)
 rownames(traits) <- traits$Label
 traits <- traits[, -1]
 ```
-
 
 ```{r}
 community %<>% 
@@ -364,15 +670,12 @@ rownames(community) <- community$Label
 community <- community[, -1]
 ```
 
-
 ```{r}
 library(TPD)
 
 TPDs <- TPDs(species = rownames(traits),
              traits = traits)
 ```
-
-
 
 Transpose community matrix for TPD
 
@@ -384,12 +687,12 @@ t_community <- t_community[-1,]
 colnames(t_community) <-  labels
 ```
 
-
 ```{r}
 t_community <- matrix(
   as.numeric(t_community), ncol = 140) 
 rowSums(t_community)
 ```
+
 ```{r}
 colSums(community[,-1])
 rownames(community) <- community$Label
@@ -401,14 +704,9 @@ community <- community[rownames(traits), ]
 rownames(traits) <- labels
 ```
 
-
-
-
 ```{r}
 TPDs_pops <- TPDs(species = sp_matrix, traits = traits_matrix, samples = traits$Plot)
 ```
-
-
 
 # FUNCTIONAL
 
@@ -454,7 +752,6 @@ community <- community[,-1]
 TPDs_result <- TPDs(species = community$Label, traits[,-1])
 ```
 
-
 ```{r}
 library(TPD)
 TPDc_result <- TPDc(TPDs = traits, sampUnit = community[,-c(1:2)] )
@@ -474,6 +771,7 @@ plotTPD(TPD = TPDs_pops, whichPlot = plantagoPops)
 ```
 
 Plot the differnt species
+
 ```{r}
 # Let's plot these TPDs together:
 
@@ -493,15 +791,12 @@ dissimSix <- dissim(TPDsSix)
 dissimSix$populations$dissimilarity
 ```
 
-
 ## TPD for community
 
 ```{r}
 TPDc_result <- TPDc(TPDs = TPDs_pops, sampUnit = commMatrix )
 
 ```
-
-
 
 # FUNCTIONAL IDENTITY
 
@@ -514,7 +809,6 @@ TPDc_result <- TPDc(TPDs = TPDs_pops, sampUnit = commMatrix )
 ```
 
 ## PERMDISP
-
 
 # CHANGES IN TRAITS AMONG SITES
 
@@ -532,4 +826,3 @@ sessionInfo()
 library(report)
 report(sessionInfo())
 ```
-

@@ -32,6 +32,7 @@ library(readxl)   # to import excel data sets
 library(magrittr)
 library(stringr) #many data wrangling functions
 library(readxl)
+library(tidyr)
 ```
 
 Libraries for plotting
@@ -43,6 +44,7 @@ library(ggpubr)
 library(ggplot2)
 library(rcartocolor) # for site palette
 library(patchwork)
+library(flextable)
 ```
 
 # Data preparation
@@ -1040,13 +1042,222 @@ iwalk(SS_transect_plots, function(plot, site_name){
 
 # Site comparison
 
+## Density per site
+
+- Per species
+
+```{r}
+all_species <- c(
+  "Paramuricea clavata",
+  "Eunicella cavolini",
+  "Eunicella singularis",
+  "Leptogorgia sarmentosa",
+  "Corallium rubrum",
+  "Axinella polypoides"
+)
+
+all_transects <- ss_raw %>%
+  distinct(
+    Abbr,
+    Transect
+  )
+
+SS_dens_species_transect <- ss_raw %>%
+  filter(
+    Species %in% all_species
+  ) %>%
+  count(
+    Abbr,
+    Transect,
+    Species,
+    name = "Abundance"
+  )
+```
+
+```{r}
+SS_dens_species_transect <- all_transects %>%
+  tidyr::crossing(
+    Species = all_species
+  ) %>%
+  left_join(
+    SS_dens_species_transect,
+    by = c(
+      "Abbr",
+      "Transect",
+      "Species"
+    )
+  ) %>%
+  mutate(
+    Abundance = tidyr::replace_na(
+      Abundance,
+      0
+    ),
+    Abundance_SD = sd(Abundance),
+    Density = Abundance / 15,
+    Density_SD = sd(Density)
+  )
+```
+
+
+```{r}
+SS_dens_species_transect_table <- SS_dens_species_transect %>%
+  mutate(
+    across(
+      Abundance:Density_SD,
+      ~ round(.x, 1)
+    )
+  ) %>%
+  flextable() %>%
+  autofit()
+SS_dens_species_transect_table
+```
+
+```{r}
+save_as_docx(
+  SS_dens_species_transect_table,
+  path = here(
+    "Output-Tables",
+    "SS_dens_species_transect_table.docx"
+  )
+)
+```
+
+```{r}
+SS_dens_species_site <- SS_dens_species_transect %>%
+  ungroup() %>%
+  group_by(
+    Abbr,
+    Species
+  ) %>%
+  summarise(
+    Abundance_mean_ = mean(Abundance, na.rm = TRUE),
+    Abundance_SD = sd(Abundance, na.rm = TRUE),
+    Density_mean = mean(Density, na.rm = TRUE),
+    Density_SD = sd(Density, na.rm = TRUE),
+    .groups = "drop"
+  )
+
+SS_dens_species_site %<>%
+  mutate(Site = case_when(Abbr == "CS" ~ "Cala dei santi",
+                          Abbr == "PL" ~ "Pota de Llop",
+                          Abbr == "PS" ~ "Punta secca",
+                          Abbr == "EG" ~ "El Gat",
+                          Abbr == "PF" ~ "Punta del faro",
+                          Abbr == "GA" ~ "Gallinara")) %>%
+  relocate(Site)
+
+str(SS_dens_species_site)
+
+SS_dens_species_site$Site <- 
+  ordered(SS_dens_species_site$Site,
+          levels = c("El Gat", "Pota de Llop",
+                     "Punta secca", "Cala dei santi",
+                     "Punta del faro", "Gallinara")
+          )
+```
+
+
+- Mixed assemblage per transect
+
+```{r}
+SS_dens_transect <- ss_raw %>%
+  filter(
+    Species %in% c(
+      "Paramuricea clavata",
+      "Eunicella cavolini",
+      "Eunicella singularis",
+      "Leptogorgia sarmentosa",
+      "Corallium rubrum",
+      "Axinella polypoides"
+    )
+  ) %>%
+  count(
+    Abbr,
+    Transect,
+    name = "Abundance"
+  ) %>%
+  group_by(Abbr) %>%
+  mutate(
+    Abundance_SD = sd(Abundance),
+    Density = Abundance / 15,
+    Density_SD = sd(Density)
+  )
+```
+
+- Mixed assemblage per site
+
+```{r}
+SS_dens_site <- SS_dens_transect %>%
+  group_by(
+    Abbr
+  ) %>%
+  summarise(
+    Abundance_mean = mean(Abundance),
+    Abundance_SD = sd(Abundance),
+    Density_mean = mean(Density),
+    Density_SD = sd(Density),
+    .groups = "drop"
+  )
+
+SS_dens_site
+
+SS_dens_site %<>%
+  mutate(Site = case_when(Abbr == "CS" ~ "Cala dei santi",
+                          Abbr == "PL" ~ "Pota de Llop",
+                          Abbr == "PS" ~ "Punta secca",
+                          Abbr == "EG" ~ "El Gat",
+                          Abbr == "PF" ~ "Punta del faro",
+                          Abbr == "GA" ~ "Gallinara")) %>%
+  relocate(Site)
+
+str(SS_dens_site)
+
+SS_dens_site$Site <- 
+  ordered(SS_dens_site$Site,
+          levels = c("El Gat", "Pota de Llop",
+                     "Punta secca", "Cala dei santi",
+                     "Punta del faro", "Gallinara")
+          )
+```
+
+
+```{r}
+SS_dens_site_table <- SS_dens_site %>%
+  mutate(
+    across(
+      Abundance_mean:Density_SD,
+      ~ round(.x, 1)
+    )
+  ) %>%
+  flextable() %>%
+  autofit()
+SS_dens_site_table
+```
+
+
+```{r}
+save_as_docx(
+  SS_dens_site_table,
+  path = here(
+    "Output-Tables",
+    "SS_dens_site_table.docx"
+  )
+)
+```
+
+
 ```{r}
 ss_density_species_site_barplot <- ggplot(SS_dens_species_site, 
-              aes(x = Species, y = Density, fill = Species)) +
+              aes(x = Species, y = Density_mean, fill = Species)) +
   geom_col(width = 0.7) +
-  geom_text(aes(label = round(Density, 0)), 
-            hjust = 0.5, vjust = -0.5, size = 5.5,
-            ) +
+    geom_errorbar(
+    aes(
+      ymin = Density_mean,
+      ymax = Density_mean + Density_SD
+    ),
+    width = 0.2,
+    position = position_dodge(width = 0.9)
+  ) +
     facet_wrap2(
     ~ Site,
     nrow = 1,
@@ -1061,13 +1272,36 @@ ss_density_species_site_barplot <- ggplot(SS_dens_species_site,
   ) +
   scale_fill_manual(values = species_cols) +
   labs(x = NULL, y = bquote('Density '(m^2))) +
-  ylim(0, max(SS_dens_species_site$Density) * 1.4) +
+  ylim(0, max(SS_dens_species_site$Density_mean) * 1.4) +
   theme_bw() +
   theme(legend.position = "none",
         axis.text.x = element_blank(),
         axis.ticks.x = element_blank())
 
 ss_density_species_site_barplot
+```
+
+```{r}
+SS_dens_species_site_table <- SS_dens_species_site %>%
+  mutate(
+    across(
+      Abundance_mean_:Density_SD,
+      ~ round(.x, 1)
+    )
+  ) %>%
+  flextable() %>%
+  autofit()
+SS_dens_species_site_table
+```
+
+```{r}
+save_as_docx(
+  SS_dens_species_site_table,
+  path = here(
+    "Output-Tables",
+    "SS_dens_species_site_table.docx"
+  )
+)
 ```
 
 Add sample size labels (i.e. N of SS)
@@ -1159,7 +1393,7 @@ ss_size_site
 ```
 
 ```{r}
-ss_site <- ss_density_species_site_barplot + ss_size_site + plot_layout(nrow = 2, byrow = FALSE)
+ss_site <- ss_density_species_site_barplot + ss_size_site + plot_layout(nrow = 2, byrow = FALSE) +plot_annotation(tag_levels = 'a')
 ss_site
 ```
 Export plot
@@ -1168,7 +1402,7 @@ Export plot
 ggsave(ss_site,
        filename = "ss_site.png",
        path = here("Output-Figures"),
-       dpi = 300, width = 10, height = 6)
+       dpi = 300, width = 11, height = 7)
 ```
 
 

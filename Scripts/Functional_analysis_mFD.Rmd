@@ -21,26 +21,64 @@ knitr::opts_chunk$set(
 )
 ```
 
-# SETUP 
+# SETUP
 
 LOAD LIBRARIES
 
+```{r libraries data wrangling, show = F}
+library(dplyr)
+library(magrittr) 
+library(stringr)
+library(tidyr)
+library(tibble)
+library(purrr)
+```
+
 ```{r, show = F}
 library(here)
-library(dplyr)
-library(ggplot2)
 library(readxl)   # to import excel data sets
-library(magrittr)
-library(stringr) #many data wrangling functions
-library(readxl)
+library(flextable)
+library(openxlsx)
+```
+
+Libraries for functional analysis
+
+```{r, show = F}
+library(gawdis)   # to compute gower distance with grouping with gawdis
+library(mFD)
+library(adiv) # to compute alpha diversity indices, especially redundancy
+```
+
+Libraries for plotting
+
+```{r, show = F}
+library(ggplot2) # plotting
+library(ggh4x) # for faceting
+library(ggpubr) # for as_ggplot
+library(ggrepel) # repel overlapping text labels
+library(patchwork) # to arrange multiple plots
+library(rcartocolor) # for site palette
+```
+
+Libraries for statistical analysis
+
+```{r, show = F}
+library(vegan)
+library(pairwiseAdonis)
+library(car) # for leveneTest
 ```
 
 # DATA PREPARATION
 
-Import community matrix
+Import community data (coverage by quadrat)
 
 ```{r}
-community <-read.csv(here("Data/community_matrix.csv"))
+cover_quad_scaled <-read.csv(here("Data","cover_quad_scaled.csv"))
+str(cover_quad_scaled)
+cover_quad_scaled$Site <- ordered(cover_quad_scaled$Site, 
+                                  levels = c("El Gat", "Pota de Llop",
+                                             "Punta secca", "Cala dei santi",
+                                             "Punta del faro", "Gallinara"))
 ```
 
 Import trait matrix
@@ -50,50 +88,31 @@ traits <-read_excel(here("Data","traits_compiled.xlsx"))
 str(traits)
 ```
 
-
-```{r}
-# Display the table:
-knitr::kable(head(traits[,-1]),
-             caption = "Species x traits data frame")
-```
-
-
-
-```{r}
-setdiff(unique(traits$Label), unique(community$Label))
-```
-
-```{r}
-setdiff(unique(community$Label),unique(traits$Label))
-```
-
-```{r}
-str(traits)
-traits <- traits[,-c(14:21)] |>
-  filter(Label %in% unique(community$Label))
-```
-
-
-```{r}
-community <- community[,-1] |>
-  filter(Label %in% unique(traits$Label)) |>
-  mutate(
-    across(
-      -Label,
-      ~ .x / sum(.x, na.rm = TRUE)
-    )
-  )
-
-colSums(community[,-1])
-```
-
 Check for missing labels
+
 ```{r}
-print("Missing labels in traits df")
-setdiff(unique(traits$Label),unique(community$Label))
 print("Missing labels in community df")
-setdiff(unique(community$Label),unique(traits$Label))
+setdiff(unique(traits$Label),unique(cover_quad_scaled$Class))
+print("Missing labels in traits df")
+setdiff(unique(cover_quad_scaled$Class),unique(traits$Label))
 ```
+```{r}
+cover_quad_scaled %<>%
+  mutate(Class = case_when(
+    Class == "Crambe crambe/Spirastrella cunctratrix" ~ 
+      "Crambe crambe/Spirastrella cunctatrix",
+    Class == "Grey/White massive Porifera" ~ 
+      "Grey/White massive-encrusting Porifera",
+    Class == "Erect Chlorophyta" ~ 
+      "Filamentous Chlorophyta",
+    Class == "Red turf" ~ "Red turf algae",
+                          T ~ Class)
+         )
+
+print("Missing labels in traits df")
+setdiff(unique(cover_quad_scaled$Class),unique(traits$Label))
+```
+
 Check for NAs in traits
 
 ```{r}
@@ -101,18 +120,16 @@ print("Count of missing values by column wise")
 sapply(traits, function(x) sum(is.na(x)))
 ```
 
-Check for NAs in community 
+Check for NAs in community
 
 ```{r}
 print("Count of missing values by column wise")
-sapply(community, function(x) sum(is.na(x)))
+sapply(cover_quad_scaled, function(x) sum(is.na(x)))
 ```
 
-Clean and assign trait category to each trait in the trait matrix
+Clean and assign variable type to each trait in the trait matrix
 
 ```{r}
-str(traits)
-
 traits %<>% 
   # Assign trait category to each trait in the trait matrix
   mutate(
@@ -130,45 +147,50 @@ traits %<>%
              Age.at.reproduction,
              Growth.rates),
            ordered)
-  )
+  ) 
+
+traits %<>% as.data.frame(traits) %>%
+  rename(Class = Label)
+
 
 str(traits)
-
-traits <- as.data.frame(traits)
-Label <- traits$Label
-rownames(traits) <- Label
 ```
 
 ```{r}
-community %<>% 
-  arrange(Label)
+carto_pal_12_prism <- carto_pal(12, "Prism")
 
-rownames(community) <- community$Label
+site_cols <- carto_pal_12_prism[c(2, 3, 1, 9, 6, 7)] # palette using
 ```
 
+# FUNCTIONAL SPACE
+
+## Functional entities (FEs)
 
 Identify Functional Entities (FEs)
 
 ```{r}
-Sp_FEs <- community %>% 
+Sp_FEs <- cover_quad_scaled %>% 
   ungroup() %>% 
-  reframe(Label = as.character(unique(Label))) %>% 
-  left_join(traits, by = "Label") %>% 
+  reframe(Class = as.character(unique(Class))) %>% 
+  left_join(traits[,1:13], by = "Class") %>% 
   tidyr::unite("FE",2:13,sep ="", remove = F) %>% 
   arrange(FE)
+
+print(paste("Number of functional entities FEs:",length(unique(Sp_FEs$FE))))
 ```
 
 Create a matrix for functional entities
 
 ```{r}
 FEs <- Sp_FEs %>%
-  select(-Label) %>% 
+  select(-Class) %>% 
   distinct(FE, .keep_all = T) %>%
   arrange(FE) %>% 
   tibble::column_to_rownames(var="FE")
 ```
 
-Creating dissimilarity matrix based on the 12 traits values without trait grouping 
+Creating dissimilarity matrix based on the 12 traits values without
+trait grouping
 
 ```{r}
 gaw <- gawdis(FEs, 
@@ -184,11 +206,11 @@ names(cors.gaw)[13] <- "trophic"
 cors.gaw
 ```
 
-Creating dissimilarity matrix based on the 12 traits values without trait grouping
-using the `groups`argument of the function `gawdis`
+Creating dissimilarity matrix based on the 12 traits values without
+trait grouping using the `groups`argument of the function `gawdis`
 
-Rationale:
-Energetic resource, Feeding strategy, and Major photosynthetic pigment are related to trophic ecology
+Rationale: Energetic resource, Feeding strategy, and Major
+photosynthetic pigment are related to trophic ecology
 
 ```{r}
 gaw.groups <- gawdis(FEs, 
@@ -197,8 +219,9 @@ gaw.groups <- gawdis(FEs,
               groups = c(1, 2, 3, 4, 5, 6, 7, 7, 7, 8, 9, 10)
               )
 ```
-Warning in gawdis(FEs, groups.weight = T, w.type = "equal", groups = c(1,  :
-  Consider removing traits: Morphology Maximum.longevity Feeding Age.at.reproduction Growth.rates Physical.defences, because of unbalanced distribution.
+
+Warning in gawdis(FEs, groups.weight = T, w.type = "equal", groups =
+c(1, : Consider removing traits: Morphology Feeding Physical.defences, because of unbalanced distribution.
 
 ```{r}
 cors.gaw.gr <- attr(gaw.groups, "correls")
@@ -207,9 +230,11 @@ cors.gaw.gr[13] <- vegan::mantel(gaw.groups, gowdis(FEs[, 7:9]),
 names(cors.gaw.gr)[13] <- "trophic"
 cors.gaw.gr
 ```
-With grouping the overall contribution of the traits related to the trophic ecology is comparable to the contribution of any other single trait 
 
-### Functional space quality
+With grouping the overall contribution of the traits related to the
+trophic ecology is comparable to the contribution of any other single trait
+
+## Functional space quality
 
 ```{r}
 # Check functional space dim
@@ -222,62 +247,45 @@ quality$quality_fspaces
 
 mFD::quality.fspaces.plot(fspaces_quality = quality, 
                      quality_metric = "mad",
-                     fspaces_plot  = c("pcoa_2d", "pcoa_3d",
+                     fspaces_plot  = c("tree_average","pcoa_2d", "pcoa_3d",
                                        "pcoa_4d", 'pcoa_5d'))
 ```
-
-```{r}
-mFD::quality.fspaces.plot(
-  fspaces_quality            = quality,
-  quality_metric             = "mad",
-  fspaces_plot               = c("tree_average", "pcoa_2d", "pcoa_3d", 
-                                 "pcoa_4d", "pcoa_5d", "pcoa_6d"),
-  name_file                  = NULL,
-  range_dist                 = NULL,
-  range_dev                  = NULL,
-  range_qdev                 = NULL,
-  gradient_deviation         = c(neg = "darkblue", nul = "grey80", pos = "darkred"),
-  gradient_deviation_quality = c(low = "yellow", high = "red"),
-  x_lab                      = "Trait-based distance")
-```
-
-
 
 ```{r}
 faxes_coord <- quality$"details_fspaces"$"sp_pc_coord"
 ```
 
+### Relationship between traits and PCoA axes
 
 ```{r}
 faxes_1_4 <- mFD::traits.faxes.cor(
-  sp_tr          = FEs[,c(1:6)], 
+  sp_tr          = FEs[,c(1:6)], # traits.faxes.cor can compute maximum 10 traits, there are 12 so visualization is split in 3 outputs
   sp_faxes_coord = faxes_coord[ , c("PC1", "PC2", "PC3", "PC4")], 
   plot           = TRUE)
-faxes_1_4
-```
-```{r}
+
+
 faxes_5_8 <- mFD::traits.faxes.cor(
   sp_tr          = FEs[,c(5:8)], 
-  sp_faxes_coord = faxes_coord[ , c("PC1", "PC2", "PC3", "PC4","PC5")], 
+  sp_faxes_coord = faxes_coord[ , c("PC1", "PC2", "PC3", "PC4")], 
   plot           = TRUE)
-faxes_5_8
-```
 
-```{r}
 faxes_9_12 <- mFD::traits.faxes.cor(
   sp_tr          = FEs[,c(9:12)], 
-  sp_faxes_coord = faxes_coord[ , c("PC1", "PC2", "PC3", "PC4","PC5")], 
+  sp_faxes_coord = faxes_coord[ , c("PC1", "PC2", "PC3", "PC4")], 
   plot           = TRUE)
+
+faxes_1_4 
+faxes_5_8
 faxes_9_12
 ```
 
 ```{r}
 # Print traits with significant effect:
-faxes_1_4$"tr_faxes_stat"[which(faxes_1_4$"tr_faxes_stat"$"p.value" < 0.05), ]
-faxes_5_8$"tr_faxes_stat"[which(faxes_5_8$"tr_faxes_stat"$"p.value" < 0.05), ]
+rbind(faxes_1_4$"tr_faxes_stat"[which(faxes_1_4$"tr_faxes_stat"$"p.value" < 0.05), ],
+faxes_5_8$"tr_faxes_stat"[which(faxes_5_8$"tr_faxes_stat"$"p.value" < 0.05), ],
 faxes_9_12$"tr_faxes_stat"[which(faxes_9_12$"tr_faxes_stat"$"p.value" < 0.05), ]
+)
 ```
-
 
 ```{r}
 sp_faxes_coord <- quality$"details_fspaces"$"sp_pc_coord"
@@ -310,29 +318,3132 @@ big_plot <- mFD::funct.space.plot(
 big_plot
 ```
 
+## PCoA (Classical multidimensional scaling `cmdscale`)
+
+Build the multidimensional functional space using PCoA on the Gower
+dissimilarity matrix with grouping Four axes were retained according to the quality.fspaces results
+
 ```{r}
-alpha_fd_indices_fruits <- mFD::alpha.fd.multidim(
-  sp_faxes_coord   = sp_faxes_coord[ , c("PC1", "PC2", "PC3", "PC4")],
-  asb_sp_w         = baskets_fruits_weights,
-  ind_vect         = c("fdis", "fmpd", "fnnd", "feve", "fric", "fdiv", "fori", 
-                       "fspe", "fide"),
+fit <- cmdscale(gaw.groups, 
+                eig= TRUE,
+                k = 4)
+str(fit)
+
+# Extract species coordinates in the four-dimensional functional space
+FEs_4D_coord <-(fit$points)
+colnames(FEs_4D_coord) <- c("PCoA1","PCoA2","PCoA3","PCoA4")
+head(FEs_4D_coord)
+```
+
+**VARIABILITY EXPLAINED BY PCoA1 and PCoA2**
+
+Calculate the proportion of explained variation associated with the
+first two PCoA axes for graphical representation
+
+```{r}
+glabels <- as.data.frame(
+  (cumsum(fit$eig[fit$eig >= 0]) /
+     sum(fit$eig[fit$eig > 0]))[1:2]
+)
+
+colnames(glabels) <- "Variability"
+
+# Convert cumulative variance into variance explained by
+# each axis separately
+glabels[2, ] <- glabels[2, ] - glabels[1, ]
+
+# Percentage of variation explained by PCoA1 and PCoA2
+glabels
+```
+
+**PERCENTAGE OF INFORMATION**
+
+Evaluate the quality of the Euclidean representation of the Gower
+distance matrix by computing the Percentage of Information (PI)retained in the functional space. Values closer to 100 indicate a better representation of the original distance relationships.
+
+```{r}
+PI <- sum(fit$eig[fit$eig >= 0]) /
+      sum(abs(fit$eig)) * 100
+
+PI
+```
+
+# FUNCTIONAL DIVERSITY
+
+## Functional alpha diversity per quadrat
+
+Calculate coverage by FEs per quadrat 
+
+```{r}
+Fes_cov_quad <- cover_quad_scaled %>% 
+  select(Site, Transect, Photo_ID, Class, Cover) %>%
+  left_join(Sp_FEs[,1:2]) %>%  
+  group_by(Site, Transect, Photo_ID, FE) %>% 
+  summarise(
+    Cover = mean(Cover, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  group_by(Site, Transect, Photo_ID,) %>%
+  mutate(
+    Cover = Cover / sum(Cover) * 100
+  ) %>%
+  ungroup()
+
+Fes_cov_quad %>%
+  group_by(Site, Transect, Photo_ID) %>%
+  summarise(total = sum(Cover))
+```
+
+Convert to FEs matrix
+
+```{r}
+Fes_cov_quad_wide <- Fes_cov_quad %>%
+    arrange(FE) %>%
+  pivot_wider(
+    names_from = FE,
+    values_from = Cover,
+    values_fill = 0
+  ) %>%
+  ungroup() %>%
+  column_to_rownames("Photo_ID") %>%
+  select(-Site, - Transect)
+```
+
+Compute the following functional diversity indices - Functional
+Divergence (fdiv) - Functional richness (frich) - Functional identity (fide)
+
+```{r}
+alpha_fd_indices_quad <- mFD::alpha.fd.multidim(
+  sp_faxes_coord   = FEs_4D_coord[ , c("PCoA1", "PCoA2", "PCoA3", "PCoA4")],
+  asb_sp_w         = as.matrix(Fes_cov_quad_wide),
+  ind_vect         = c("fric", "fdiv", "fide"),
   scaling          = TRUE,
   check_input      = TRUE,
   details_returned = TRUE)
+
+alpha_fd_indices_quad$functional_diversity_indices
+```
+
+Error in mFD::alpha.fd.multidim(sp_faxes_coord = FEs_4D_coord[, c("PCoA1", :
+Number of species should strictly be higher than the number of axes to compute the convex hull. It is not the case for IMG_3896. Remove this assemblage or decrease the number of functional axes. FRic can not be computed here.
+
+```{r}
+alpha_fd_indices_quad <- mFD::alpha.fd.multidim(
+  sp_faxes_coord   = FEs_4D_coord[ , c("PCoA1", "PCoA2")],
+  asb_sp_w         = as.matrix(Fes_cov_quad_wide),
+  ind_vect         = c("fric", "fdiv", "fide"),
+  scaling          = TRUE,
+  check_input      = TRUE,
+  details_returned = TRUE)
+
+alpha_fd_indices_quad$functional_diversity_indices
+```
+
+
+## Functional alpha diversity per transect
+
+Calculate coverage by FEs per transect
+
+```{r}
+Fes_cov_trans <- cover_quad_scaled %>% 
+  select(Site, Transect, Class, Cover) %>%
+  left_join(Sp_FEs[,1:2]) %>%  
+  group_by(Site, Transect, FE) %>% 
+  summarise(
+    Cover = mean(Cover, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  group_by(Site, Transect) %>%
+  mutate(
+    Cover = Cover / sum(Cover) * 100
+  ) %>%
+  ungroup()
+
+Fes_cov_trans %>%
+  group_by(Site, Transect) %>%
+  summarise(total = sum(Cover))
+```
+
+```{r}
+Fes_cov_trans_Wide <- Fes_cov_trans |>
+  arrange(FE) |> 
+  pivot_wider(names_from = FE,
+              values_from = Cover,
+              values_fn = sum,
+              values_fill = 0) |> 
+  ungroup() |>
+  mutate(Transect = paste(Site, Transect)) |>
+  column_to_rownames("Transect") |>
+  select(-Site)
+```
+
+Compute the following functional diversity indices - Functional
+Divergence (fdiv) - Functional richness (frich) - Functional identity
+(fide)
+
+```{r}
+alpha_fd_indices_trans <- mFD::alpha.fd.multidim(
+  sp_faxes_coord   = FEs_4D_coord[ , c("PCoA1", "PCoA2", "PCoA3", "PCoA4")],
+  asb_sp_w         = as.matrix(Fes_cov_trans_Wide),
+  ind_vect         = c("fric", "fdiv", "fide"),
+  scaling          = TRUE,
+  check_input      = TRUE,
+  details_returned = TRUE)
+
+alpha_fd_indices_trans$functional_diversity_indices
+```
+
+```{r}
+fi_coordinates_4D_site_trans <- alpha_fd_indices_trans$functional_diversity_indices %>%
+  select(fide_PCoA1, 
+         fide_PCoA2,
+         fide_PCoA3, 
+         fide_PCoA4) %>%
+  mutate(Transect = c(rownames(alpha_fd_indices_trans$functional_diversity_indices)),
+         Site = str_sub(Transect, end=-2))
+```
+
+## Functional alpha diversity per site
+
+Calculate coverage by FEs per transect
+
+```{r}
+Fes_cov_site <- cover_quad_scaled %>% 
+  select(Site, Class, Cover) %>%
+  left_join(Sp_FEs[,1:2]) %>%  
+  group_by(Site, FE) %>% 
+  summarise(
+    Cover = mean(Cover, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  group_by(Site) %>%
+  mutate(
+    Cover = Cover / sum(Cover) * 100
+  ) %>%
+  ungroup()
+
+Fes_cov_site %>%
+  group_by(Site) %>%
+  summarise(total = sum(Cover))
+```
+
+```{r}
+Fes_cov_site_Wide <- Fes_cov_site |>
+  arrange(FE) |> 
+  pivot_wider(names_from = FE,
+              values_from = Cover,
+              values_fn = sum,
+              values_fill = 0) |> 
+  ungroup() |>
+  column_to_rownames("Site") 
+```
+
+Export FEs cover per site
+
+```{r}
+write.csv2(
+      t(Fes_cov_site_Wide),
+      file = here(
+        "Output-Processed_data",
+        "FEs_cover_site.csv"
+  ),
+  row.names = TRUE
+)
+```
+
+Export FEs presence/absence per site
+
+```{r, eval = F}
+write.csv2(
+  decostand(
+    t(Fes_cov_site_Wide),
+    method = "pa"
+  ),
+  file = here(
+    "Output-Processed_data",
+    "FEs_pa_site.csv"
+  ),
+  row.names = TRUE
+)
+```
+
+
+Compute the following functional diversity indices - Functional
+Divergence (fdiv) - Functional richness (frich) - Functional identity
+(fide)
+
+```{r}
+alpha_fd_indices_site <- mFD::alpha.fd.multidim(
+  sp_faxes_coord   = FEs_4D_coord[ , c("PCoA1", "PCoA2", "PCoA3", "PCoA4")],
+  asb_sp_w         = as.matrix(Fes_cov_site_Wide),
+  ind_vect         = c("fric", "fdiv", "fide"),
+  scaling          = TRUE,
+  check_input      = TRUE,
+  details_returned = TRUE)
+
+alpha_fd_indices_site$functional_diversity_indices
+```
+
+Extract fi_coordinates_mFD for the plot
+
+```{r}
+fi_coordinates_mFD <- alpha_fd_indices_site$functional_diversity_indices %>%
+  mutate(Site = rownames(alpha_fd_indices_site$functional_diversity_indices)) %>%
+  select(Site, fide_PCoA1, fide_PCoA2, fide_PCoA3, fide_PCoA4)
+```
+
+Extract fric to add them as labels
+
+```{r}
+fric_labels <- data.frame(
+  Site = rownames(alpha_fd_indices_site$functional_diversity_indices),
+  FRic = alpha_fd_indices_site$functional_diversity_indices$fric
+) %>%
+  mutate(
+    label = paste0("Frich = ", "\n" ,round(FRic, 3))
+  )
+```
+
+```{r}
+plot_alpha_CS_EG <- mFD::alpha.multidim.plot(
+  output_alpha_fd_multidim = alpha_fd_indices_site,
+  plot_asb_nm              = c("Cala dei santi","El Gat"),
+  ind_nm                   = c("fric", "fdiv", "fide"),
+  faxes                    = paste0("PCoA", 1:2),
+  faxes_nm                 = NULL,
+  range_faxes              = c(NA, NA),
+  color_bg                 = "grey95",
+  shape_sp                 = c(pool = 3, asb1 = 21, asb2 = 21),
+  size_sp                  = c(pool = 0.7, asb1 = 1, asb2 = 1),
+  color_sp                 = c(pool = "grey50", asb1 = "#1F968BFF", asb2 = "#DCE319FF"),
+  color_vert               = c(pool = "grey50", asb1 = "#1F968BFF", asb2 = "#DCE319FF"),
+  fill_sp                  = c(pool = NA, asb1 = "#1F968BFF", asb2 = "#DCE319FF"),
+  fill_vert                = c(pool = NA, asb1 = "#1F968BFF", asb2 = "#DCE319FF"),
+  color_ch                 = c(pool = NA, asb1 = "#1F968BFF", asb2 = "#DCE319FF"),
+  fill_ch                  = c(pool = "white", asb1 = "#1F968BFF", asb2 = "#DCE319FF"),
+  alpha_ch                 = c(pool = 1, asb1 = 0.3, asb2 = 0.3),
+  shape_centroid_fdis      = c(asb1 = 22,  asb2 = 24),
+  shape_centroid_fdiv      = c(asb1 = 22,  asb2 = 24),
+  shape_centroid_fspe      = 23,
+  color_centroid_fspe      = "black",
+  size_sp_nm               = 3, 
+  color_sp_nm              = "black",
+  plot_sp_nm               = NULL,
+  fontface_sp_nm           = "plain",
+  save_file                = FALSE,
+  check_input              = TRUE) 
+
+plot_alpha_CS_EG$fric$patchwork
+plot_alpha_CS_EG$fdiv$patchwork
+plot_alpha_CS_EG$fide$patchwork
+```
+
+### Functional redundancy
+
+**FUNCTIONAL REDUNDANCY PER TRANSECT**
+
+The function Uniqueness calculates community-level functional uniqueness
+and redundancy.
+
+red: this third data set gives values, per community, for Ricotta et al.
+(2016) coefficients N (species richness), Q (quadratic diversity), D
+(Simpson diversity), U=Q/D (uniqueness), R=1-U (redundancy), and Pavoine
+and Ricotta (2019) Ustar=(1-D)/(1-Q) (uniqueness) and Rstar=1-Ustar
+(redundancy); in this third data frame, coefficients are columns and
+communities are rows, the coefficients are thus calculated per community
+only.
+<https://cran.r-project.org/web/packages/adiv/refman/adiv.html#uniqueness>
+
+```{r}
+adiv_indices_transect <- uniqueness(Fes_cov_trans_Wide, 
+           gaw.groups, abundance = T)
+
+adiv_indices_transect$red
+```
+
+**FUNCTIONAL REDUNDANCY PER QUADRAT**
+
+```{r}
+adiv_indices_quad <- uniqueness(Fes_cov_quad_wide, 
+           gaw.groups, abundance = T)
+
+adiv_indices_quad$red
+```
+
+**FUNCTIONAL REDUNDANCY PER SITE**
+
+```{r}
+adiv_indices_site <- uniqueness(Fes_cov_site_Wide, 
+           gaw.groups, abundance = T)
+
+adiv_indices_site$red
+```
+
+
+### Indices comparison per site
+
+**Frich, D, Fdiv, Red**
+
+```{r}
+alpha_indices_site <- 
+  cbind(alpha_fd_indices_site$functional_diversity_indices[,c(1:3)],
+        adiv_indices_site$red)
+
+alpha_indices_site %<>%
+  rownames_to_column("Site") 
+
+colnames(alpha_indices_site)
+
+alpha_indices_site$Site <- ordered(alpha_indices_site$Site, 
+                                  levels = c("El Gat", "Pota de Llop",
+                                             "Punta secca", "Cala dei santi",
+                                             "Punta del faro", "Gallinara"))
+```
+
+
+```{r}
+retained_func_indices <- alpha_indices_site %>%
+  select(Site, fric, D, fdiv, R) %>%
+  rename(Frich = fric,
+         Fdiv = fdiv,
+         Red = R)
+
+retained_func_indices <- retained_func_indices %>%
+  pivot_longer(
+    cols = -Site,
+    names_to = "Index",
+    values_to = "Value"
+  )  
+
+retained_func_indices$Index <-  ordered(retained_func_indices$Index, 
+                         levels = c("Frich", "D", "Fdiv", "Red")
+                         )
+```
+
+
+```{r}
+retained_func_indices_plot <- ggplot(
+  retained_func_indices,
+  aes(
+    x = Index,
+    y = Value,
+    fill = Site
+  )
+) +
+  geom_col(
+    colour = "black",
+    width = 0.8
+  ) +
+  geom_text(
+    aes(
+      label = round(Value, 2), vjust = -0.5
+    ),
+    fontface = "bold"
+  ) +
+  facet_wrap(
+    ~ Site,
+    nrow = 1,
+    scales = "free_x"
+  ) +
+    scale_fill_manual(
+      values = carto_pal_12_prism[c(2, 3, 1, 9, 6, 7)
+                                  ]
+      ) +
+  ylim(0, max(retained_func_indices$Value) * 1.10) +
+  theme_bw() +
+  theme(
+    strip.background = element_blank(),
+    strip.text = element_blank(),
+    axis.text.x = element_text(size = 15),
+    legend.position = "none"
+  )
+
+retained_func_indices_plot
+```
+
+```{r, eval = F}
+ggsave(retained_func_indices_plot,
+       filename = "retained_func_indices_plot.png",
+       path = here("Output-Figures"),
+       dpi = 300, width = 12, height = 3)
 ```
 
 
 
-# Session info
+```{r}
+FEs_site_barplot <- ggplot(alpha_indices_site, 
+              aes(x = Site, y = N, fill = Site)) +
+  geom_col(width = 0.7) +
+  geom_text(aes(label = N), 
+            hjust = 0.5, vjust = -0.5, size = 5.5,
+            ) +
+  scale_fill_manual(values = carto_pal_12_prism[c(2, 3, 1, 9, 6, 7)]) +
+  labs(x = NULL, y = "N. Functional entities (FEs)") +
+  ylim(0, max(alpha_indices_site$N) * 1.10) +
+  theme_bw() +
+  theme(legend.position = "none",
+        axis.text.x = element_blank(),
+        axis.ticks.x = element_blank())
+```
+
+
+```{r}
+func_indices_site_plots <- FEs_site_barplot + retained_func_indices_plot + plot_layout(nrow = 2, byrow = FALSE)
+
+func_indices_site_plots
+```
+
+```{r, eval = F}
+ggsave(func_indices_site_plots,
+       filename = "func_indices_site_plots.png",
+       path = here("Output-Figures"),
+       dpi = 300, width = 12, height = 6)
+```
+
+### Indices per single siste
+
+```{r}
+retained_func_indices
+```
+
+```{r}
+retained_func_indices %>%
+  split(.$Site) %>%
+  iwalk(~{
+
+    site_name <- .y
+    site_code <- site_abbr[[site_name]]
+
+    ft <- .x %>%
+      select(Index, Value) %>%
+      flextable() %>%
+      theme_booktabs() %>%
+      autofit()
+
+    save_as_image(
+      ft,
+      path = here(
+        "Output-Figures",
+        site_code,
+        paste0(site_code, "_func_diversity_indices.png")
+      )
+    )
+  })
+```
+
+
+### Functional richness convex hull plot
+
+Create convex hull for the full functional space
+
+```{r}
+CHBckgrnd<-as.data.frame(tripack::convex.hull(tripack::tri.mesh(FEs_4D_coord[,1],
+                                                                FEs_4D_coord[,2])))
+```
+
+Extract the coordinates of the vertices of each convex hull per site
+
+```{r}
+all_ch <- lapply(
+  seq_along(alpha_fd_indices_site$details$asb_sp_faxes_coord),
+  function(i){
+
+    coords <- alpha_fd_indices_site$details$asb_sp_faxes_coord[[i]]
+
+    ch <- as.data.frame(
+      tripack::convex.hull(
+        tripack::tri.mesh(
+          coords[, 1],
+          coords[, 2]
+        )
+      )
+    )
+
+    ch$Site <- names(alpha_fd_indices_site$details$asb_sp_faxes_coord)[i]
+
+    ch
+  }
+) |>
+  dplyr::bind_rows()
+```
+
+Extract the coordinates of FEs per site and add relative cover
+
+```{r}
+all_FEs_coord_site <- imap_dfr(
+  alpha_fd_indices_site$details$asb_sp_faxes_coord,
+  ~{
+    as.data.frame(.x) %>%
+      rownames_to_column("FE") %>%
+      mutate(Site = .y)
+  }
+)
+
+all_FEs_coord_site_cov <- all_FEs_coord_site %>%
+  left_join(
+    Fes_cov_site %>%
+      select(Site, FE, Cover),
+    by = c("Site", "FE"),
+    relationship = "one-to-one"
+  )
+```
+
+```{r}
+site_order <- c(
+  "El Gat",
+  "Pota de Llop",
+  "Punta secca",
+  "Cala dei santi",
+  "Punta del faro",
+  "Gallinara"
+)
+
+all_ch <- all_ch %>%
+  mutate(Site = factor(Site, levels = site_order))
+
+all_FEs_coord_site_cov <- all_FEs_coord_site_cov %>%
+  mutate(Site = factor(Site, levels = site_order))
+
+fi_coordinates_mFD <- fi_coordinates_mFD %>%
+  mutate(Site = factor(Site, levels = site_order))
+
+fric_labels <- fric_labels %>%
+  mutate(Site = factor(Site, levels = site_order))
+```
+
+Functional space with functional richness per site
+
+```{r}
+gFI <-
+  ggplot(
+    as.data.frame(FEs_4D_coord),
+    aes(x = PCoA1, y = PCoA2, colour = Site)
+  ) +
+  geom_polygon(
+    data = CHBckgrnd,
+    aes(x = x, y = y),
+    colour = "grey85",
+    fill = alpha("grey85", 0.5),
+    inherit.aes = FALSE
+  ) +
+  geom_polygon(
+    data = all_ch,
+    aes(x = x, y = y, fill = Site, group = Site),
+    alpha = 0.3,
+    colour = NA
+  ) +
+  geom_point(
+    data = as.data.frame(FEs_4D_coord),
+    aes(PCoA1, PCoA2),
+    colour = "grey70",
+    inherit.aes = FALSE
+  ) +
+  geom_point(
+    data = as.data.frame(all_FEs_coord_site_cov),
+    aes(PCoA1, PCoA2, size = Cover)
+  ) +
+        scale_color_manual(
+      values = carto_pal_12_prism[c(2, 3, 1, 9, 6, 7)
+                                  ]
+      ) +
+  geom_point(
+    data = fi_coordinates_mFD,
+    aes(
+      fide_PCoA1,
+      fide_PCoA2,
+      shape = "Functional identity"
+    ),
+    size = 4,
+    stroke = 3,
+    colour = "red3",
+    inherit.aes = FALSE
+  ) +
+  scale_shape_manual(
+    name = NULL,
+    values = c("Functional identity" = 3)
+  ) +
+  scale_size_continuous(
+    name = "Cover (%)",
+    range = c(1, 6)
+  ) +
+      scale_fill_manual(
+      values = carto_pal_12_prism[c(2, 3, 1, 9, 6, 7)
+                                  ]
+      ) +
+  labs(
+    x = paste0(
+      "PCoA1 (",
+      round(glabels[1, ] * 100, 2),
+      "%)"
+    ),
+    y = paste0(
+      "\nPCoA2 (",
+      round(glabels[2, ] * 100, 2),
+      "%)"
+    )
+  ) +
+  facet_wrap2( ~Site,
+              nrow= 1,
+              strip = strip_themed(
+      background_x = elem_list_rect(fill = site_cols),
+      text_x = elem_list_text(
+        colour = rep("white", length(site_cols)),
+        face = rep("bold", length(site_cols),),
+        size = rep(16, length(site_cols),)
+        )
+      )
+      ) +
+  guides(
+    colour = "none",
+    fill = "none",
+    shape = guide_legend(
+      title = NULL,
+      order = 1,
+      override.aes = list(
+        colour = "red3",
+        size = 2.5,
+        shape = 3
+      )
+    ),
+    size = guide_legend(
+      title = "Cover (%)",
+      order = 2
+    )
+  ) +
+  theme_bw() +
+  theme(
+    aspect.ratio = 1,
+    legend.position = "bottom",
+    legend.box = "horizontal",
+    legend.text = element_text(size = 10),
+    legend.title = element_text(size = 10)
+  )
+
+gFI
+```
+
+```{r, eval = F}
+ggsave(gFI,
+       filename = "functional_spaces_site.png",
+       path = here("Output-Figures"),
+       dpi = 300, width = 12, height = 6)
+```
+
+
+```{r}
+functional_indices_space_plots <- FEs_site_barplot + retained_func_indices_plot + gFI + plot_layout(nrow = 3, byrow = T)
+
+functional_indices_space_plots
+```
+
+```{r, eval = F}
+ggsave(functional_indices_space_plots,
+       filename = "functional_indices_space_plots.png",
+       path = here("Output-Figures"),
+       dpi = 300, width = 12, height = 8)
+```
+
+### Single sites functional space
+
+Generate plots per site
+
+```{r}
+
+sites <- c(
+  "Cala dei santi",
+  "El Gat",
+  "Gallinara",
+  "Pota de Llop",
+  "Punta del faro",
+  "Punta secca"
+)
+
+site_abbr <- c(
+  "Cala dei santi" = "CS",
+  "El Gat" = "EG",
+  "Gallinara" = "GA",
+  "Pota de Llop" = "PL",
+  "Punta del faro" = "PF",
+  "Punta secca" = "PS"
+)
+
+site_cols <- c(
+  "El Gat" = carto_pal_12_prism[2],
+  "Pota de Llop" = carto_pal_12_prism[3],
+  "Punta secca" = carto_pal_12_prism[1],
+  "Cala dei santi" = carto_pal_12_prism[9],
+  "Punta del faro" = carto_pal_12_prism[6],
+  "Gallinara" = carto_pal_12_prism[7]
+)
+```
+
+```{r}
+site_cols <- carto_pal_12_prism[c(2, 3, 1, 9, 6, 7)]
+names(site_cols) <- sites
+
+funcspace_site_plots <- lapply(sites, function(site_i) {
+
+  ggplot() +
+
+    # Background functional space
+    geom_polygon(
+      data = CHBckgrnd,
+      aes(x = x, y = y),
+      colour = "grey85",
+      fill = alpha("grey85", 0.5)
+    ) +
+
+    # Convex hull of the focal site only
+    geom_polygon(
+      data = subset(all_ch, Site == site_i),
+      aes(x = x, y = y),
+      fill = site_cols[site_i],
+      alpha = 0.5
+    ) +
+
+    # All species in functional space
+    geom_point(
+      data = as.data.frame(FEs_4D_coord),
+      aes(PCoA1, PCoA2),
+      colour = "grey70"
+    ) +
+
+    # Community-weighted coordinates for focal site
+    geom_point(
+      data = subset(all_FEs_coord_site_cov, Site == site_i),
+      aes(PCoA1, PCoA2, size = Cover),
+      colour = site_cols[site_i]
+    ) +
+
+    # Functional identity
+    geom_point(
+      data = subset(fi_coordinates_mFD, Site == site_i),
+      aes(
+        fide_PCoA1,
+        fide_PCoA2,
+        shape = "Functional identity"
+      ),
+      size = 4,
+      stroke = 3,
+      colour = "red3"
+    ) +
+
+    scale_shape_manual(
+      name = NULL,
+      values = c("Functional identity" = 3)
+    ) +
+
+    scale_size_continuous(
+      name = "Cover (%)",
+      range = c(1, 6)
+    ) +
+
+    labs(
+      title = site_i,
+      x = paste0(
+        "PCoA1 (",
+        round(glabels[1, ] * 100, 2),
+        "%)"
+      ),
+      y = paste0(
+        "\nPCoA2 (",
+        round(glabels[2, ] * 100, 2),
+        "%)"
+      )
+    ) +
+
+    guides(
+      shape = guide_legend(
+        title = NULL,
+        order = 1,
+        override.aes = list(
+          colour = "red3",
+          size = 2.5,
+          shape = 3
+        )
+      ),
+      size = guide_legend(
+        title = "Cover (%)",
+        order = 2
+      )
+    ) +
+
+    theme_bw() +
+    theme(
+      aspect.ratio = 1,
+      legend.position = "bottom",
+      legend.box = "horizontal"
+    )
+
+})
+
+names(funcspace_site_plots) <- sites
+
+funcspace_site_plots
+
+
+funcspace_site_legend <- as_ggplot(ggfun::get_legend(funcspace_site_plots[[1]]))
+```
+
+
+Export each plot in the site folder
+
+```{r}
+purrr::iwalk(funcspace_site_plots, ~{
+
+  ggsave(
+    filename = here(
+      "Output-Figures",
+      site_abbr[[.y]],
+      paste0(site_abbr[[.y]], "_functional_space.png")
+    ),
+    plot = .x,
+    width = 8,
+    height = 8,
+    dpi = 600
+  )
+
+})
+```
+
+
+```{r}
+funcspace_site_plots <- lapply(sites, function(site_i) {
+
+  ggplot() +
+
+    # Background functional space
+    geom_polygon(
+      data = CHBckgrnd,
+      aes(x = x, y = y),
+      colour = "grey85",
+      fill = alpha("grey85", 0.5)
+    ) +
+
+    # Convex hull of the focal site only
+    geom_polygon(
+      data = subset(all_ch, Site == site_i),
+      aes(x = x, y = y),
+      fill = site_cols[site_i],
+      alpha = 0.5
+    ) +
+
+    # All species in functional space
+    geom_point(
+      data = as.data.frame(FEs_4D_coord),
+      aes(PCoA1, PCoA2),
+      colour = "grey70"
+    ) +
+
+    # Community-weighted coordinates for focal site
+    geom_point(
+      data = subset(all_FEs_coord_site_cov, Site == site_i),
+      aes(PCoA1, PCoA2, size = Cover),
+      colour = site_cols[site_i]
+    ) +
+
+    # Functional identity
+    geom_point(
+      data = subset(fi_coordinates_mFD, Site == site_i),
+      aes(
+        fide_PCoA1,
+        fide_PCoA2,
+        shape = "Functional identity"
+      ),
+      size = 4,
+      stroke = 3,
+      colour = "red3"
+    ) +
+
+    scale_shape_manual(
+      name = NULL,
+      values = c("Functional identity" = 3)
+    ) +
+
+    scale_size_continuous(
+      name = "Cover (%)",
+      range = c(1, 6)
+    ) +
+
+    labs(
+      title = site_i,
+      x = paste0(
+        "PCoA1 (",
+        round(glabels[1, ] * 100, 2),
+        "%)"
+      ),
+      y = paste0(
+        "\nPCoA2 (",
+        round(glabels[2, ] * 100, 2),
+        "%)"
+      )
+    ) +
+
+    guides(
+      shape = guide_legend(
+        title = NULL,
+        order = 1,
+        override.aes = list(
+          colour = "red3",
+          size = 2.5,
+          shape = 3
+        )
+      ),
+      size = guide_legend(
+        title = "Cover (%)",
+        order = 2
+      )
+    ) +
+
+    theme_bw() +
+    theme(
+      aspect.ratio = 1,
+      legend.position = "right",
+      legend.box = "right"
+    )
+
+})
+
+funcspace_site_legends <- lapply(
+  funcspace_site_plots,
+  function(p){
+
+    as_ggplot(
+      ggpubr::get_legend(p)
+    )
+
+  }
+)
+
+names(funcspace_site_legends) <- sites
+
+funcspace_site_legends
+```
+
+```{r}
+
+funcspace_site_plots <- lapply(sites, function(site_i) {
+
+  ggplot() +
+
+    # Background functional space
+    geom_polygon(
+      data = CHBckgrnd,
+      aes(x = x, y = y),
+      colour = "grey85",
+      fill = alpha("grey85", 0.5)
+    ) +
+
+    # Convex hull of the focal site only
+    geom_polygon(
+      data = subset(all_ch, Site == site_i),
+      aes(x = x, y = y),
+      fill = site_cols[site_i],
+      alpha = 0.5
+    ) +
+
+    # All species in functional space
+    geom_point(
+      data = as.data.frame(FEs_4D_coord),
+      aes(PCoA1, PCoA2),
+      colour = "grey70"
+    ) +
+
+    # Community-weighted coordinates for focal site
+    geom_point(
+      data = subset(all_FEs_coord_site_cov, Site == site_i),
+      aes(PCoA1, PCoA2, size = Cover),
+      colour = site_cols[site_i]
+    ) +
+
+    # Functional identity
+    geom_point(
+      data = subset(fi_coordinates_mFD, Site == site_i),
+      aes(
+        fide_PCoA1,
+        fide_PCoA2,
+        shape = "Functional identity"
+      ),
+      size = 4,
+      stroke = 3,
+      colour = "red3"
+    ) +
+
+    scale_shape_manual(
+      name = NULL,
+      values = c("Functional identity" = 3)
+    ) +
+
+    scale_size_continuous(
+      name = "Cover (%)",
+      range = c(1, 6)
+    ) +
+
+    labs(
+      title = site_i,
+      x = paste0(
+        "PCoA1 (",
+        round(glabels[1, ] * 100, 2),
+        "%)"
+      ),
+      y = paste0(
+        "\nPCoA2 (",
+        round(glabels[2, ] * 100, 2),
+        "%)"
+      )
+    ) +
+
+    theme_bw() +
+    theme(
+      aspect.ratio = 1,
+      legend.position = "none"
+    )
+
+})
+
+names(funcspace_site_plots) <- sites
+
+funcspace_site_plots
+
+```
+
+
+
+### Traits variation in the functional space
+
+**RANKED TRAITS**
+
+```{r}
+FEs_SQ <- FEs %>% 
+  mutate(across(where(is.ordered), as.numeric)) %>% 
+  select_if(is.numeric)
+
+colnames(FEs_SQ) <- c("Coloniality", "Longevity","Height",
+                      "Width","Epibiosis","Energetic resource",
+                      "Age at reproduction", "Growth rate")
+
+str(FEs_SQ)
+```
+
+```{r}
+efit <- envfit(fit, FEs_SQ, na.rm=TRUE) 
+
+
+efitArrow <- as.data.frame(efit$vectors$arrows) %>% 
+  arrange(Dim1+(Dim2/2000))
+
+efitArrow <- efitArrow[c(2:6,8,7,1),]
+
+efitArrow[1,1] <- efitArrow[1,1]- 0.1
+```
+
+```{r}
+ranked_traits_arrows_funcspace <- ggplot(as.data.frame(FEs_4D_coord),(aes(x = PCoA1, y = PCoA2)))+
+  geom_polygon(data =CHBckgrnd, aes(x = x, y = y), col = "grey85",
+               fill = alpha("grey85",0.5))+
+  geom_point(data = as.data.frame(FEs_4D_coord), aes(PCoA1,PCoA2), col = "grey80")+
+  geom_text(data = efitArrow*0.3,
+            aes(x = Dim1, y = Dim2, label = letters[1:8],
+                color = paste(letters[1:8],rownames(efitArrow))),
+            size = 3)+
+  geom_segment(data = efitArrow*0.29,
+               aes(x = 0, y = 0,xend = Dim1, yend = Dim2),
+               arrow = arrow(length = unit(0.3, "cm")))+
+  # geom_text(data = data.frame(FE = rownames(FEs_4D_coord), FEs_4D_coord), aes(label = FE))+
+  scale_color_manual(values = rep("black",8))+
+  theme_bw()+
+  guides(color = guide_legend(title = "",
+                              override.aes = aes(label = "")))+
+    labs(
+    x = paste0(
+      "PCoA1 (",
+      round(glabels[1, ] * 100, 2),
+      "%)"
+    ),
+    y = paste0(
+      "\nPCoA2 (",
+      round(glabels[2, ] * 100, 2),
+      "%)"
+    )
+  ) +
+  theme(aspect.ratio = 1,
+        legend.box = element_blank(),
+        legend.margin=margin(c(0,80,20,0)),
+        legend.background = element_blank(),
+        legend.title = element_text(size=9),
+        legend.text = element_text(size=8),
+        legend.spacing.y = unit(0.05, "lines"),
+        legend.key.size = unit(0.5,"cm"))
+
+ranked_traits_arrows_funcspace
+
+ranked_traits_arrows_funcspace_legend<- as_ggplot(ggfun::get_legend(ranked_traits_arrows_funcspace))
+```
+
+```{r}
+ranked_traits_arrows_funcspace <- ggplot(as.data.frame(FEs_4D_coord),(aes(x = PCoA1, y = PCoA2)))+
+  geom_polygon(data =CHBckgrnd, aes(x = x, y = y), col = "grey85",
+               fill = alpha("grey85",0.5))+
+  geom_point(data = as.data.frame(FEs_4D_coord), aes(PCoA1,PCoA2), col = "grey80")+
+  geom_text(data = efitArrow*0.3,
+            aes(x = Dim1, y = Dim2, label = letters[1:8],
+                color = paste(letters[1:8],rownames(efitArrow))),
+            size = 3)+
+  geom_segment(data = efitArrow*0.29,
+               aes(x = 0, y = 0,xend = Dim1, yend = Dim2),
+               arrow = arrow(length = unit(0.3, "cm")))+
+  # geom_text(data = data.frame(FE = rownames(FEs_4D_coord), FEs_4D_coord), aes(label = FE))+
+  scale_color_manual(values = rep("black",8))+
+  theme_bw()+
+    labs(
+    x = paste0(
+      "PCoA1 (",
+      round(glabels[1, ] * 100, 2),
+      "%)"
+    ),
+    y = paste0(
+      "\nPCoA2 (",
+      round(glabels[2, ] * 100, 2),
+      "%)"
+    )
+  ) +
+  theme(aspect.ratio = 1,
+        legend.position = "none")
+
+ranked_traits_arrows_funcspace
+```
+
+
+```{r, eval = F}
+ggsave(ranked_traits_arrows_funcspace,
+       filename = "ranked_traits_arrows_funcspace.png",
+       path = here("Output-Figures"),
+       dpi = 600, width = 10, height = 8)
+```
+
+**FACTORIAL TRAITS**
+
+Morphology
+
+```{r}
+efit1 <- envfit(fit, FEs$Morphology, na.rm=TRUE) 
+
+(morphology_arrows_funcspace <- ggplot(as.data.frame(FEs_4D_coord),(aes(x = PCoA1, y = PCoA2)))+
+  geom_polygon(data =CHBckgrnd, aes(x = x, y = y), col = "grey85",
+               fill = alpha("grey85",0.5))+
+  geom_point(data = as.data.frame(FEs_4D_coord), aes(PCoA1,PCoA2), col = "grey80")+
+  geom_text_repel(data = as.data.frame(efit1$factors$centroids),
+                  aes(x = Dim1, y = Dim2, 
+                      label = c("Boring", "Encrusting","Filament",
+                                "Stolonial","Foliose","Dead encrusting","Artic",
+                                "Corymbose","Cup","Mass-Enc","Mass-Erect",
+                                "Mass-Hem","Tree")),size = 3)+
+    labs(title = "Morphology")+
+  theme_bw()+
+    theme(aspect.ratio = 1, title=element_text(size=8),
+          axis.title=element_text(size=8)))+
+      labs(
+    x = paste0(
+      "PCoA1 (",
+      round(glabels[1, ] * 100, 2),
+      "%)"
+    ),
+    y = paste0(
+      "\nPCoA2 (",
+      round(glabels[2, ] * 100, 2),
+      "%)"
+    )
+  ) +
+  theme(aspect.ratio = 1,
+        legend.box = element_blank(),
+        legend.margin=margin(c(0,80,20,0)),
+        legend.background = element_blank(),
+        legend.title = element_text(size=9),
+        legend.text = element_text(size=8),
+        legend.spacing.y = unit(0.05, "lines"),
+        legend.key.size = unit(0.5,"cm"))
+```
+
+```{r, eval = F}
+ggsave(morphology_arrows_funcspace,
+       filename = "morphology_arrows_funcspace.png",
+       path = here("Output-Figures"),
+       dpi = 600, width = 8, height = 8)
+```
+
+Photosynthetic pigment
+
+```{r}
+efit8 <- envfit(fit, FEs$Photosyntetic.pigment, na.rm=TRUE) 
+
+(pigment_arrows_funcspace <- ggplot(as.data.frame(FEs_4D_coord),(aes(x = PCoA1, y = PCoA2)))+
+  geom_polygon(data =CHBckgrnd, aes(x = x, y = y), col = "grey85",
+               fill = alpha("grey85",0.5))+
+  geom_point(data = as.data.frame(FEs_4D_coord), aes(PCoA1,PCoA2), col = "grey80")+
+  geom_text_repel(data = as.data.frame(efit8$factors$centroids),
+                  aes(x = Dim1, y = Dim2,
+                  label = c("No Pigment", "Green type","Brown type","Red type",
+                            "Dead","Cyanob. type","Dynofl type","Mixed")),
+                  size = 3)+
+      theme_bw()+
+        theme(aspect.ratio = 1, title=element_text(size=8),
+          axis.title=element_text(size=8))+
+      labs(title = "Photosyntetic pigment",
+    x = paste0(
+      "PCoA1 (",
+      round(glabels[1, ] * 100, 2),
+      "%)"
+    ),
+    y = paste0(
+      "\nPCoA2 (",
+      round(glabels[2, ] * 100, 2),
+      "%)"
+    )
+  ) +
+  theme(aspect.ratio = 1,
+        legend.box = element_blank(),
+        legend.margin=margin(c(0,80,20,0)),
+        legend.background = element_blank(),
+        legend.title = element_text(size=9),
+        legend.text = element_text(size=8),
+        legend.spacing.y = unit(0.05, "lines"),
+        legend.key.size = unit(0.5,"cm"))
+)
+```
+
+```{r, eval = F}
+ggsave(pigment_arrows_funcspace,
+       filename = "pigment_arrows_funcspace.png",
+       path = here("Output-Figures"),
+       dpi = 600, width = 8, height = 8)
+```
+
+Feeding strategy
+
+```{r}
+unique(efit1$factors$centroids)
+
+efit9 <- envfit(fit, FEs$Feeding, na.rm=TRUE) 
+
+(feeding_arrows_funcspace <- ggplot(as.data.frame(FEs_4D_coord),(aes(x = PCoA1, y = PCoA2)))+
+  geom_polygon(data =CHBckgrnd, aes(x = x, y = y), col = "grey85",
+               fill = alpha("grey85",0.5))+
+  geom_point(data = as.data.frame(FEs_4D_coord), aes(PCoA1,PCoA2), col = "grey80")+
+  geom_text_repel(data = as.data.frame(efit9$factors$centroids),
+                  aes(x = Dim1, y = Dim2, 
+                      label = c("Autotroph", "Active ciliated", "Active pump", "Passive filtering","Dead", "Mixed")),
+                      size = 3
+                  )+
+    labs(title = "Feeding strategy")+
+  theme_bw()+
+    theme(aspect.ratio = 1, title=element_text(size=8),
+          axis.title=element_text(size=8))+
+        labs(
+    x = paste0(
+      "PCoA1 (",
+      round(glabels[1, ] * 100, 2),
+      "%)"
+    ),
+    y = paste0(
+      "\nPCoA2 (",
+      round(glabels[2, ] * 100, 2),
+      "%)"
+    )
+  ) +
+  theme(aspect.ratio = 1,
+        legend.box = element_blank(),
+        legend.margin=margin(c(0,80,20,0)),
+        legend.background = element_blank(),
+        legend.title = element_text(size=9),
+        legend.text = element_text(size=8),
+        legend.spacing.y = unit(0.05, "lines"),
+        legend.key.size = unit(0.5,"cm"))
+)
+feeding_arrows_funcspace
+```
+
+
+```{r, eval = F}
+ggsave(feeding_arrows_funcspace,
+       filename = "feeding_arrows_funcspace.png",
+       path = here("Output-Figures"),
+       dpi = 600, width = 8, height = 8)
+```
+
+Physical defense
+
+```{r}
+efit12 <- envfit(fit, FEs[12], na.rm=TRUE) 
+
+
+( defense_arrows_funcspace <- ggplot(as.data.frame(FEs_4D_coord),(aes(x = PCoA1, y = PCoA2)))+
+  geom_polygon(data =CHBckgrnd, aes(x = x, y = y), col = "grey85",
+               fill = alpha("grey85",0.5))+
+  geom_point(data = as.data.frame(FEs_4D_coord), aes(PCoA1,PCoA2), col = "grey80")+
+  geom_text_repel(data = as.data.frame(efit12$factors$centroids),
+                  aes(x = Dim1, y = Dim2, label = c("None", "No-Ca spicules","Ca spic-scler",
+                                                    "Carb discontinuous","Dead","Carb continues","Mixed")),
+                  size = 3)+
+  theme_bw()+
+    labs(title = "Physical defenses")+
+  theme(aspect.ratio = 1, title=element_text(size=8),
+          axis.title=element_text(size=8))+
+          labs(
+    x = paste0(
+      "PCoA1 (",
+      round(glabels[1, ] * 100, 2),
+      "%)"
+    ),
+    y = paste0(
+      "\nPCoA2 (",
+      round(glabels[2, ] * 100, 2),
+      "%)"
+    )
+  ) +
+  theme(aspect.ratio = 1,
+        legend.box = element_blank(),
+        legend.margin=margin(c(0,80,20,0)),
+        legend.background = element_blank(),
+        legend.title = element_text(size=9),
+        legend.text = element_text(size=8),
+        legend.spacing.y = unit(0.05, "lines"),
+        legend.key.size = unit(0.5,"cm"))
+)
+
+defense_arrows_funcspace
+```
+
+
+```{r, eval = F}
+ggsave(defense_arrows_funcspace,
+       filename = "defense_arrows_funcspace.png",
+       path = here("Output-Figures"),
+       dpi = 600, width = 8, height = 8)
+```
+
+
+```{r}
+arrows_line<- ggarrange(morphology_arrows_funcspace,
+                    pigment_arrows_funcspace,
+                    feeding_arrows_funcspace,
+                   defense_arrows_funcspace,
+                   ranked_traits_arrows_funcspace,
+                   ranked_traits_arrows_funcspace_legend, 
+                   ncol = 6, nrow = 1
+                   )
+
+arrows_line
+```
+
+```{r, eval = F}
+ggsave(arrows_line,
+       filename = "arrows_line.png",
+       path = here("Output-Figures"),
+       dpi = 300, width = 12, height = 5)
+```
+
+
+```{r}
+arrows<- ggarrange(funcspace_site_plots[[2]],
+                   funcspace_site_legend,
+                    morphology_arrows_funcspace,
+                    pigment_arrows_funcspace,
+                    feeding_arrows_funcspace,
+                   defense_arrows_funcspace,
+                   ranked_traits_arrows_funcspace,
+                   ranked_traits_arrows_funcspace_legend, 
+                   ncol = 4, nrow = 2,
+                   labels = c("(f)","","(g)","h",
+                              "(h)","(i)","(j)",""))
+
+arrows
+```
+
+
+```{r}
+arrows_site_plots <- list()
+
+for(site in names(funcspace_site_plots)) {
+
+  arrows_site_plots[[site]] <- ggarrange(
+    funcspace_site_plots[[site]],
+    funcspace_site_legends[[site]],
+
+    morphology_arrows_funcspace,
+    pigment_arrows_funcspace,
+
+    feeding_arrows_funcspace,
+    defense_arrows_funcspace,
+
+    ranked_traits_arrows_funcspace,
+    ranked_traits_arrows_funcspace_legend,
+
+    ncol = 4,
+    nrow = 2,
+
+    labels = c(
+      "(f)", "",
+      "(g)", "(h)",
+      "(i)", "(j)",
+      "(k)", ""
+    )
+  )
+
+}
+
+arrows_site_plots
+```
+
+```{r, eval = F}
+site_abbr <- c(
+  "Cala dei santi" = "CS",
+  "El Gat" = "EG",
+  "Gallinara" = "GA",
+  "Pota de Llop" = "PL",
+  "Punta del faro" = "PF",
+  "Punta secca" = "PS"
+)
+
+iwalk(arrows_site_plots, function(plot, site){
+
+  ggsave(
+    filename = here(
+      "Output-Figures",
+      site_abbr[[site]],
+      paste0(site_abbr[[site]], "_functional_space_traits.png")
+    ),
+    plot = plot,
+    width = 16,
+    height = 8,
+    dpi = 300
+  )
+
+})
+```
+
+
+
+## Functional beta diversity per site
+
+Extract FE occurrence per site
+
+```{r}
+Fes_Occ_Cond_Wide_occ <- Fes_cov_site_Wide %>% 
+  mutate(across(everything(),~ifelse(. > 0, 1,0)))
+```
+
+```{r}
+beta_fd_indices_site <- mFD::beta.fd.multidim(
+      sp_faxes_coord   = FEs_4D_coord[ , c("PCoA1", "PCoA2", "PCoA3", "PCoA4")],
+      asb_sp_occ       = as.matrix(Fes_Occ_Cond_Wide_occ),
+      check_input      = TRUE,
+      beta_family      = c("Jaccard"),
+      details_returned = TRUE)
+
+str(beta_fd_indices_site)
+```
+
+El Gat vs Gallinara
+
+```{r}
+beta_plot_EG_GA <- mFD::beta.multidim.plot(
+  output_beta_fd_multidim = beta_fd_indices_site,
+  plot_asb_nm             = c("El Gat", "Gallinara"),
+  beta_family             = c("Jaccard"),
+  faxes                   = paste0("PCoA", 1:2),
+  color_bg                = "grey95",
+  shape_sp                = c("pool" = 3.0, asb1 = 22, asb2 = 21),
+  size_sp                 = c("pool" = 0.8, asb1 =  1, asb2 =  1),
+  color_sp                = c("pool" = "grey50", asb1 = "blue", asb2 = "red"),
+  fill_sp                 = c("pool" = NA, asb1 = "white", asb2 = "white"),
+  fill_vert               = c("pool" = NA, asb1 = "blue", asb2 = "red"),
+  color_ch                = c("pool" = NA, asb1 = "blue", asb2 = "red"),
+  fill_ch                 = c("pool" = "white", asb1 = "blue", asb2 = "red"),
+  alpha_ch                = c("pool" = 1, asb1 = 0.3, asb2 = 0.3),
+  nm_size                 = 3,
+  nm_color                = "black",
+  nm_fontface             = "plain",
+  check_input             = TRUE)
+
+beta_plot_EG_GA[["patchwork"]]
+```
+
+```{r}
+beta_plot_EG_PF <- mFD::beta.multidim.plot(
+  output_beta_fd_multidim = beta_fd_indices_site,
+  plot_asb_nm             = c("El Gat", "Punta del faro"),
+  beta_family             = c("Jaccard"),
+  plot_sp_nm              = NULL,
+  faxes                   = paste0("PCoA", 1:2),
+  name_file               = NULL,
+  faxes_nm                = NULL,
+  range_faxes             = c(NA, NA),
+  color_bg                = "grey95",
+  shape_sp                = c("pool" = 3.0, asb1 = 22, asb2 = 21),
+  size_sp                 = c("pool" = 0.8, asb1 =  1, asb2 =  1),
+  color_sp                = c("pool" = "grey50", asb1 = "blue", asb2 = "red"),
+  fill_sp                 = c("pool" = NA, asb1 = "white", asb2 = "white"),
+  fill_vert               = c("pool" = NA, asb1 = "blue", asb2 = "red"),
+  color_ch                = c("pool" = NA, asb1 = "blue", asb2 = "red"),
+  fill_ch                 = c("pool" = "white", asb1 = "blue", asb2 = "red"),
+  alpha_ch                = c("pool" = 1, asb1 = 0.3, asb2 = 0.3),
+  nm_size                 = 3,
+  nm_color                = "black",
+  nm_fontface             = "plain",
+  check_input             = TRUE)
+
+beta_plot_EG_PF[["patchwork"]]
+```
+
+```{r}
+beta_plot_CS_EG <- mFD::beta.multidim.plot(
+  output_beta_fd_multidim = beta_fd_indices_site,
+  plot_asb_nm             = c("Cala dei santi", "El Gat"),
+  beta_family             = c("Jaccard"),
+  plot_sp_nm              = NULL,
+  faxes                   = paste0("PCoA", 1:2),
+  name_file               = NULL,
+  faxes_nm                = NULL,
+  range_faxes             = c(NA, NA),
+  color_bg                = "grey95",
+  shape_sp                = c("pool" = 3.0, asb1 = 22, asb2 = 21),
+  size_sp                 = c("pool" = 0.8, asb1 =  1, asb2 =  1),
+  color_sp                = c("pool" = "grey50", asb1 = "blue", asb2 = "red"),
+  fill_sp                 = c("pool" = NA, asb1 = "white", asb2 = "white"),
+  fill_vert               = c("pool" = NA, asb1 = "blue", asb2 = "red"),
+  color_ch                = c("pool" = NA, asb1 = "blue", asb2 = "red"),
+  fill_ch                 = c("pool" = "white", asb1 = "blue", asb2 = "red"),
+  alpha_ch                = c("pool" = 1, asb1 = 0.3, asb2 = 0.3),
+  nm_size                 = 3,
+  nm_color                = "black",
+  nm_fontface             = "plain",
+  check_input             = TRUE)
+
+beta_plot_CS_EG[["patchwork"]]
+```
+
+```{r}
+beta_plot_EG_PS <- mFD::beta.multidim.plot(
+  output_beta_fd_multidim = beta_fd_indices_site,
+  plot_asb_nm             = c("El Gat","Punta secca"),
+  beta_family             = c("Jaccard"),
+  plot_sp_nm              = NULL,
+  faxes                   = paste0("PCoA", 1:2),
+  name_file               = NULL,
+  faxes_nm                = NULL,
+  range_faxes             = c(NA, NA),
+  color_bg                = "grey95",
+  shape_sp                = c("pool" = 3.0, asb1 = 22, asb2 = 21),
+  size_sp                 = c("pool" = 0.8, asb1 =  1, asb2 =  1),
+  color_sp                = c("pool" = "grey50", asb1 = "blue", asb2 = "red"),
+  fill_sp                 = c("pool" = NA, asb1 = "white", asb2 = "white"),
+  fill_vert               = c("pool" = NA, asb1 = "blue", asb2 = "red"),
+  color_ch                = c("pool" = NA, asb1 = "blue", asb2 = "red"),
+  fill_ch                 = c("pool" = "white", asb1 = "blue", asb2 = "red"),
+  alpha_ch                = c("pool" = 1, asb1 = 0.3, asb2 = 0.3),
+  nm_size                 = 3,
+  nm_color                = "black",
+  nm_fontface             = "plain",
+  check_input             = TRUE)
+
+beta_plot_EG_PS[["patchwork"]]
+```
+
+```{r}
+beta_plot_EG_PL <- mFD::beta.multidim.plot(
+  output_beta_fd_multidim = beta_fd_indices_site,
+  plot_asb_nm             = c("El Gat","Pota de Llop"),
+  beta_family             = c("Jaccard"),
+  plot_sp_nm              = NULL,
+  faxes                   = paste0("PCoA", 1:2),
+  name_file               = NULL,
+  faxes_nm                = NULL,
+  range_faxes             = c(NA, NA),
+  color_bg                = "grey95",
+  shape_sp                = c("pool" = 3.0, asb1 = 22, asb2 = 21),
+  size_sp                 = c("pool" = 0.8, asb1 =  1, asb2 =  1),
+  color_sp                = c("pool" = "grey50", asb1 = "blue", asb2 = "red"),
+  fill_sp                 = c("pool" = NA, asb1 = "white", asb2 = "white"),
+  fill_vert               = c("pool" = NA, asb1 = "blue", asb2 = "red"),
+  color_ch                = c("pool" = NA, asb1 = "blue", asb2 = "red"),
+  fill_ch                 = c("pool" = "white", asb1 = "blue", asb2 = "red"),
+  alpha_ch                = c("pool" = 1, asb1 = 0.3, asb2 = 0.3),
+  nm_size                 = 3,
+  nm_color                = "black",
+  nm_fontface             = "plain",
+  check_input             = TRUE)
+
+beta_plot_EG_PL[["patchwork"]]
+```
+
+```{r}
+beta_plot_GA_PL <- mFD::beta.multidim.plot(
+  output_beta_fd_multidim = beta_fd_indices_site,
+  plot_asb_nm             = c("Gallinara", "Pota de Llop"),
+  beta_family             = c("Jaccard"),
+  plot_sp_nm              = NULL,
+  faxes                   = paste0("PCoA", 1:2),
+  name_file               = NULL,
+  faxes_nm                = NULL,
+  range_faxes             = c(NA, NA),
+  color_bg                = "grey95",
+  shape_sp                = c("pool" = 3.0, asb1 = 22, asb2 = 21),
+  size_sp                 = c("pool" = 0.8, asb1 =  1, asb2 =  1),
+  color_sp                = c("pool" = "grey50", asb1 = "blue", asb2 = "red"),
+  fill_sp                 = c("pool" = NA, asb1 = "white", asb2 = "white"),
+  fill_vert               = c("pool" = NA, asb1 = "blue", asb2 = "red"),
+  color_ch                = c("pool" = NA, asb1 = "blue", asb2 = "red"),
+  fill_ch                 = c("pool" = "white", asb1 = "blue", asb2 = "red"),
+  alpha_ch                = c("pool" = 1, asb1 = 0.3, asb2 = 0.3),
+  nm_size                 = 3,
+  nm_color                = "black",
+  nm_fontface             = "plain",
+  check_input             = TRUE)
+
+beta_plot_GA_PL[["patchwork"]]
+```
+
+```{r}
+beta_plot_GA_CS <- mFD::beta.multidim.plot(
+  output_beta_fd_multidim = beta_fd_indices_site,
+  plot_asb_nm             = c("Cala dei santi", "Gallinara"),
+  beta_family             = c("Jaccard"),
+  plot_sp_nm              = NULL,
+  faxes                   = paste0("PCoA", 1:2),
+  name_file               = NULL,
+  faxes_nm                = NULL,
+  range_faxes             = c(NA, NA),
+  color_bg                = "grey95",
+  shape_sp                = c("pool" = 3.0, asb1 = 22, asb2 = 21),
+  size_sp                 = c("pool" = 0.8, asb1 =  1, asb2 =  1),
+  color_sp                = c("pool" = "grey50", asb1 = "blue", asb2 = "red"),
+  fill_sp                 = c("pool" = NA, asb1 = "white", asb2 = "white"),
+  fill_vert               = c("pool" = NA, asb1 = "blue", asb2 = "red"),
+  color_ch                = c("pool" = NA, asb1 = "blue", asb2 = "red"),
+  fill_ch                 = c("pool" = "white", asb1 = "blue", asb2 = "red"),
+  alpha_ch                = c("pool" = 1, asb1 = 0.3, asb2 = 0.3),
+  nm_size                 = 3,
+  nm_color                = "black",
+  nm_fontface             = "plain",
+  check_input             = TRUE)
+beta_plot_GA_CS
+```
+
+# SINGLE TRAIT VARIATION AMONG SITES
+
+```{r}
+cov_site <- cover_quad_scaled %>%
+  group_by(Site, Class) %>%
+  summarise(
+    Cover = mean(Cover, na.rm = TRUE),
+    .groups = "drop") %>%
+ungroup() %>%
+  group_by(Site) %>%
+  mutate(
+    Cover = Cover / sum(Cover) * 100
+  ) %>%
+  ungroup()
+
+cov_site %>%
+  group_by(Site) %>%
+  summarise(total = sum(Cover))
+```
+
+```{r}
+site_trait <- as.data.frame(cov_site) %>% 
+  left_join(traits[,1:13], by = "Class") 
+str(site_trait)
+```
+
+```{r}
+trait_cols <- setdiff(names(site_trait),
+                      c("Site", "Class", "Cover"))
+
+trait_comp <- site_trait %>%
+  mutate(
+    across(all_of(trait_cols), as.character)
+  ) %>%
+  pivot_longer(
+    cols = all_of(trait_cols),
+    names_to = "Trait",
+    values_to = "Trait_modality"
+  ) %>%
+  group_by(Site, Trait, Trait_modality) %>%
+  summarise(
+    Cover = sum(Cover),
+    .groups = "drop"
+  )
+
+trait_comp %>%
+  group_by(Site, Trait) %>%
+  summarise(
+    TotalCover = sum(Cover),
+    .groups = "drop"
+  )
+```
+
+Stacked bar plot for ranked traits
+
+```{r}
+stacked_ranked_trait <- function(trait_name){
+  
+  ggplot(
+    filter(trait_comp, Trait == trait_name),
+    aes(
+      x = factor(Site),
+      y = Cover,
+      fill = Trait_modality
+    )
+  ) +
+    geom_col()+
+    scale_fill_brewer(palette = "Blues") +
+    labs(title = trait_name) +
+    xlab(label= "Site") +
+    theme_classic()
+}
+
+factor_traits <- c("Morphology", "Photosyntetic.pigment", "Feeding", "Physical.defences" )
+
+trait_plots <- lapply(setdiff(unique(trait_comp$Trait),factor_traits),
+                      stacked_ranked_trait)
+
+wrap_plots(trait_plots[1:4],
+           ncol=2)
+
+wrap_plots(trait_plots[5:8],
+           ncol=2)
+```
+
+Stacked bar plot for factorial traits
+
+```{r}
+stacked_fact_trait <- function(trait_name){
+  
+  ggplot(
+    filter(trait_comp, 
+           Trait == trait_name),
+    aes(
+      x = factor(Site),
+      y = Cover,
+      fill = Trait_modality
+    )
+  ) +
+    geom_col()+
+    ggthemes::scale_color_colorblind() + # Uses Okabe-Ito
+    labs(title = trait_name) +
+    xlab(label= "Site") +
+    theme_classic()
+}
+
+factor_traits <- c("Morphology", "Photosyntetic.pigment", "Feeding", "Physical.defences" )
+
+trait_plots <- lapply(factor_traits,
+                      stacked_fact_trait)
+
+wrap_plots(trait_plots,
+           ncol=2)
+```
+
+```{r}
+
+```
+
+
+# STATISTICAL ANALYSIS
+
+## Test functional community composition with PERMANOVA routine
+
+Calculate coverage by FEs per quadrat
+
+```{r}
+Fes_cov_quad <- cover_quad_scaled %>% 
+  select(Site, Transect, Photo_ID, Class, Cover) %>%
+  left_join(Sp_FEs[,1:2]) %>%  
+  group_by(Site, Transect, Photo_ID, FE) %>% 
+  summarise(
+    Cover = mean(Cover, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  group_by(Site, Transect, Photo_ID,) %>%
+  mutate(
+    Cover = Cover / sum(Cover) * 100
+  ) %>%
+  ungroup()
+
+Fes_cov_quad %>%
+  group_by(Site, Transect, Photo_ID) %>%
+  summarise(total = sum(Cover))
+```
+
+Convert to FEs matrix
+
+```{r}
+Fes_cov_quad_wide <- Fes_cov_quad %>%
+  pivot_wider(
+    names_from = FE,
+    values_from = Cover,
+    values_fill = 0
+  )
+
+meta <- Fes_cov_quad_wide %>%
+  select(Site, Transect, Photo_ID) %>%
+  mutate(Transect = paste(Site, Transect))
+
+comm_FE <- Fes_cov_quad_wide %>%
+  select(-Site, -Transect, -Photo_ID)
+
+
+meta_primer <- t(meta)
+```
+
+```{r}
+comm_FE_primer <- t(comm_FE)
+
+str(comm_FE_primer)
+
+FE_primer <- rbind(comm_FE_primer,
+                   rep(NA, ncol(comm_FE_primer)),
+                   meta_primer)
+
+FE_primer <- cbind(c(rownames(comm_FE_primer), NA, "Site", "Transect"),
+                     FE_primer)
+
+str(FE_primer)
+```
+
+```{r}
+cover_quad_scaled
+
+cover_quad_scaled %>%
+  group_by(Site, Transect, Photo_ID) %>%
+  summarise(total = sum(Cover))
+```
+
+```{r}
+taxo_cov_quad_wide <- cover_quad_scaled %>%
+  pivot_wider(
+    names_from = Class,
+    values_from = Cover,
+    values_fill = 0
+  )
+
+taxo_cov_quad_wide <- taxo_cov_quad_wide %>%
+  select(-Zone, -Site, -Transect, -Photo_ID)
+
+comm_taxo_primer <- t(taxo_cov_quad_wide)
+
+taxo_primer <- rbind(comm_taxo_primer,
+                   rep(NA, ncol(comm_taxo_primer)),
+                   meta_primer) 
+
+taxo_primer <- cbind(c(rownames(comm_taxo_primer), NA, "Site", "Transect"),
+                     taxo_primer)
+
+str(taxo_primer)
+```
+
+Export file for primer
+
+```{r}
+openxlsx::write.xlsx(list("taxo_primer" = taxo_primer,
+                            "FE_primer" = FE_primer),
+                       file = here("Data",
+                                   "func_coralligenous_comm_primer.xlsx")
+                     )
+```
+
+```{r}
+n_photo <- Fes_cov_quad_wide %>%
+  group_by(Site, Transect) %>%
+  summarise(
+    N_Photo_ID = n_distinct(Photo_ID),
+    .groups = "drop"
+  ) %>%
+  arrange(Site, Transect)
+
+n_photo
+
+n_photo %>%
+  summarise(
+    Min = min(N_Photo_ID),
+    Max = max(N_Photo_ID),
+    Mean = mean(N_Photo_ID),
+    SD = sd(N_Photo_ID)
+  )
+
+xtabs(
+  ~ Site + Transect,
+  data = Fes_cov_quad_wide
+)
+
+areaCS <- 0.2*0.2*3*10
+areaPS <-  0.2*0.2*3*10
+areaCat<- 0.25*0.25*10*3
+areaLig <- 0.21*0.28*10*3
+
+print(c(areaCS, areaPS, areaCat, areaLig))
+```
+
+```{r}
+# 7 for Liguria 1.23
+# 7 for Catalunya 1.3
+# 8 for Toscana 1.2
+```
+
+# PERMANOVA IN R
+
+```{r}
+bc <- vegdist(comm_FE, method = "bray")
+```
+
+> If significant heterogeneity were detected by PERMDISP and differences
+> among groups were also detected using PERMANOVA, then the latter could
+> have been caused by differences in location, differences in
+> dispersion, or some combination of the two.- Anderson et al., 2008
+
+```{r}
+set.seed(7)
+disp_site <- betadisper(bc, # distance matrix
+                        group =meta$Site,
+                        type = "centroid") # Marti Anderson's PERMDISP2 procedure for the analysis of multivariate homogeneity of group dispersions (variances)
+
+permutes_disp_site <- permutest(disp_site)
+permutes_disp_site
+
+plot(disp_site, hull = F, ellipse = TRUE)
+boxplot(disp_site)
+```
+
+```{r}
+set.seed(7)
+adonis2(bc ~ Site/Transect,
+        data = meta,
+        permutations = 999,
+        by = "margin")
+```
+
+The last column of the PERMANOVA table (‘Unique perms’) indicates how
+many unique values of the test statistic were obtained under
+permutation. Recall that PERMANOVA does not systematically do all
+permutations, but rather draws a random subset of them. In the example
+(Fig. 1.10), this value is very large (9862) and close to the number of
+random permutations that were chosen to be done by the user (9999). This
+means that only a few repeated values of pseudo-F were encountered
+under permutation, and the number of unique values is plenty enough to
+make reasonable inferences using the resulting permutation P-value, as
+shown. This information is important because, in some cases, the number
+of possible permutations is not large, and very few unique values of the
+test statistic are obtained. In such cases, a more meaningful (but
+approximate) P-value can be obtained by random sampling from the
+asymptotic permutation distribution instead (see the section Monte Carlo
+P-values below).
+
+## Custom function
+
+```{r}
+nested_permanova <- function(comm,
+                             site,
+                             transect,
+                             permutations = 9999,
+                             method = "bray",
+                             seed = NULL){
+
+  library(vegan)
+
+  if(!is.null(seed))
+    set.seed(seed)
+
+  meta <- data.frame(
+    Site = factor(site),
+    Transect = factor(transect)
+  )
+
+  meta$SiteTransect <- interaction(
+    meta$Site,
+    meta$Transect,
+    drop = TRUE
+  )
+
+  # -------------------------
+  # DISTANCE MATRIX
+  # -------------------------
+
+  bc <- vegdist(comm, method = method)
+
+  # -------------------------
+  # TEST TRANSECT(SITE)
+  # denominator = Residual
+  # -------------------------
+
+  mod_tr <- adonis2(
+    bc ~ SiteTransect,
+    data = meta,
+    by = "margin",
+    permutations = permutations
+  )
+
+  # -------------------------
+  # TEST SITE
+  # using transects as replicates
+  # -------------------------
+
+  comm_tr <- aggregate(
+    comm,
+    by = list(
+      Site = meta$Site,
+      Transect = meta$Transect
+    ),
+    FUN = mean
+  )
+
+  meta_tr <- comm_tr[,1:2]
+
+  comm_tr <- comm_tr[,-c(1,2)]
+
+  bc_tr <- vegdist(
+    comm_tr,
+    method = method
+  )
+
+  mod_site <- adonis2(
+    bc_tr ~ Site,
+    data = meta_tr,
+    by = "margin",
+    permutations = permutations
+  )
+
+  # -------------------------
+  # EXTRACT SS
+  # -------------------------
+
+  SS_site <- mod_site["Site","SumOfSqs"]
+  DF_site <- mod_site["Site","Df"]
+
+  SS_tr <- mod_tr["SiteTransect","SumOfSqs"]
+  DF_tr <- mod_tr["SiteTransect","Df"]
+
+  SS_res <- mod_tr["Residual","SumOfSqs"]
+  DF_res <- mod_tr["Residual","Df"]
+
+  MS_site <- SS_site / DF_site
+  MS_tr <- SS_tr / DF_tr
+  MS_res <- SS_res / DF_res
+
+  # PERMANOVA+ style EMS logic
+
+  F_site <- MS_site / MS_tr
+
+  F_tr <- MS_tr / MS_res
+
+  total_ss <- SS_site + SS_tr + SS_res
+
+  out <- data.frame(
+
+    Source = c(
+      "Site",
+      "Transect(Site)",
+      "Residual"
+    ),
+
+    Df = c(
+      DF_site,
+      DF_tr,
+      DF_res
+    ),
+
+    SS = c(
+      SS_site,
+      SS_tr,
+      SS_res
+    ),
+
+    MS = c(
+      MS_site,
+      MS_tr,
+      MS_res
+    ),
+
+    F = c(
+      F_site,
+      F_tr,
+      NA
+    ),
+
+    R2 = c(
+      SS_site/total_ss,
+      SS_tr/total_ss,
+      SS_res/total_ss
+    ),
+
+    Pr = c(
+      mod_site["Site","Pr(>F)"],
+      mod_tr["SiteTransect","Pr(>F)"],
+      NA
+    )
+  )
+
+  rownames(out) <- NULL
+
+  return(
+    list(
+      table = out,
+      site_model = mod_site,
+      transect_model = mod_tr,
+      dist = bc
+    )
+  )
+}
+```
+
+```{r}
+permanova_FEs_site_trans <- nested_permanova(
+  comm = comm_FE,
+  site = meta$Site,
+  transect = meta$Transect,
+  permutations = 999,
+  seed = 7
+)
+
+permanova_FEs_site_trans_table <- permanova_FEs_site_trans$table
+
+rownames(permanova_FEs_site_trans_table) <- permanova_FEs_site_trans_table$Source
+permanova_FEs_site_trans_table$Source <- NULL
+
+permanova_FEs_site_trans_table
+```
+
+```{r}
+nested_permanova_unbalanced <- function(
+  comm,
+  site,
+  transect,
+  permutations = 9999,
+  method = "bray",
+  seed = NULL
+){
+
+  library(vegan)
+
+  if(!is.null(seed))
+    set.seed(seed)
+
+  ###########################################################
+  # 0. Metadata
+  ###########################################################
+
+  meta <- data.frame(
+    Site = factor(site),
+    Transect = factor(transect)
+  )
+
+  meta$SiteTransect <- interaction(
+    meta$Site,
+    meta$Transect,
+    drop = TRUE
+  )
+
+  ###########################################################
+  # 1. Quadrat-level Bray Curtis
+  ###########################################################
+
+  bc <- vegdist(
+    comm,
+    method = method
+  )
+
+  ###########################################################
+  # 2. Full nested model
+  #
+  # SiteTransect is treated as the smallest
+  # explanatory unit.
+  ###########################################################
+
+  mod_full <- adonis2(
+    bc ~ SiteTransect,
+    data = meta,
+    permutations = permutations,
+    by = "margin"
+  )
+
+  ###########################################################
+  # 3. Site model at quadrat level
+  ###########################################################
+
+  mod_site_quad <- adonis2(
+    bc ~ Site,
+    data = meta,
+    permutations = permutations,
+    by = "margin"
+  )
+
+  ###########################################################
+  # 4. Construct nested SS following
+  # PERMANOVA+ logic
+  ###########################################################
+
+  SS_site <- mod_site_quad["Site", "SumOfSqs"]
+  DF_site <- mod_site_quad["Site", "Df"]
+
+  SS_siteTransect <- mod_full["SiteTransect", "SumOfSqs"]
+  DF_siteTransect <- mod_full["SiteTransect", "Df"]
+
+  SS_tr <- SS_siteTransect - SS_site
+  DF_tr <- DF_siteTransect - DF_site
+
+  SS_res <- mod_full["Residual", "SumOfSqs"]
+  DF_res <- mod_full["Residual", "Df"]
+
+  ###########################################################
+  # 5. Mean Squares
+  ###########################################################
+
+  MS_site <- SS_site / DF_site
+  MS_tr   <- SS_tr   / DF_tr
+  MS_res  <- SS_res  / DF_res
+
+  ###########################################################
+  # 6. PERMANOVA+ pseudo-F
+  ###########################################################
+
+  F_site <- MS_site / MS_tr
+
+  F_tr <- MS_tr / MS_res
+
+  ###########################################################
+  # 7. R2
+  ###########################################################
+
+  SS_total <- SS_site + SS_tr + SS_res
+
+  R2_site <- SS_site / SS_total
+  R2_tr   <- SS_tr   / SS_total
+  R2_res  <- SS_res  / SS_total
+
+  ###########################################################
+  # 8. Site permutation test
+  #
+  # Use transects as exchangeable units
+  ###########################################################
+
+  comm_tr <- aggregate(
+    comm,
+    by = list(
+      Site = meta$Site,
+      Transect = meta$Transect
+    ),
+    FUN = mean
+  )
+
+  meta_tr <- comm_tr[, 1:2]
+
+  comm_tr <- comm_tr[, -(1:2)]
+
+  bc_tr <- vegdist(
+    comm_tr,
+    method = method
+  )
+
+  site_perm <- adonis2(
+    bc_tr ~ Site,
+    data = meta_tr,
+    permutations = permutations,
+    by = "margin"
+  )
+
+  P_site <- site_perm["Site", "Pr(>F)"]
+
+  ###########################################################
+  # 9. Transect(Site) permutation test
+  ###########################################################
+
+  P_tr <- mod_full[
+    "SiteTransect",
+    "Pr(>F)"
+  ]
+
+  ###########################################################
+  # 10. Output table
+  ###########################################################
+
+  results <- data.frame(
+
+    Source = c(
+      "Site",
+      "Transect(Site)",
+      "Residual"
+    ),
+
+    Df = c(
+      DF_site,
+      DF_tr,
+      DF_res
+    ),
+
+    SS = c(
+      SS_site,
+      SS_tr,
+      SS_res
+    ),
+
+    MS = c(
+      MS_site,
+      MS_tr,
+      MS_res
+    ),
+
+    F = c(
+      F_site,
+      F_tr,
+      NA
+    ),
+
+    R2 = c(
+      R2_site,
+      R2_tr,
+      R2_res
+    ),
+
+    Pr = c(
+      P_site,
+      P_tr,
+      NA
+    )
+  )
+
+  rownames(results) <- NULL
+
+  list(
+    table = results,
+    site_model = site_perm,
+    nested_model = mod_full,
+    dist = bc
+  )
+}
+```
+
+```{r}
+res_permanova_unbalanced <- nested_permanova_unbalanced(
+  comm = comm_FE,
+  site = meta$Site,
+  transect = meta$Transect,
+  permutations = 9999,
+  seed = 7
+)
+
+res_permanova_unbalanced$table
+```
+
+```{r}
+permanova_FEs_site_trans$table
+```
+
+## Test alpha diversity among sites
+
+Create indices tables per quadrat for statistical analysis
+
+```{r}
+site_transect_quadrat <- Fes_cov_quad %>%
+    arrange(FE) %>%
+  pivot_wider(
+    names_from = FE,
+    values_from = Cover,
+    values_fill = 0
+  ) %>%
+  ungroup() %>%
+  select(Site, Transect, Photo_ID) %>%
+  mutate(Transect = paste(Site, Transect))
+```
+
+
+```{r}
+alpha_indices_quad <- 
+  cbind(site_transect_quadrat,
+        alpha_fd_indices_quad$functional_diversity_indices[,c(1:3)], 
+        adiv_indices_quad$red)
+
+alpha_indices_quad
+```
+
+
+## Alpha diversity indices among sites
+
+```{r}
+alpha_indices_trans
+```
+
+
+```{r}
+# Columns containing the indices to test
+index_cols <- setdiff(
+  names(alpha_indices_trans),
+  c("Site", "Transect")
+)
+
+# Run one permutation test for each index
+perm_results <- lapply(index_cols, function(index) {
+  
+  # Extract response variable
+  y <- alpha_indices_trans[[index]]
+  
+  # Euclidean-distance permutation test
+  adonis2(
+    y ~ Site,
+    data = alpha_indices_trans,
+    method = "euclidean",
+    permutations = 9999,
+    seed = 7
+  )
+})
+
+# Name each result
+names(perm_results) <- index_cols
+```
+
+```{r}
+perm_summary <- map_dfr(
+  names(perm_results),
+  function(index) {
+    
+    res <- perm_results[[index]]
+    
+    data.frame(
+      Index = index,
+      F = res$F[1],
+      R2 = res$R2[1],
+      p = res$`Pr(>F)`[1]
+    )
+  }
+)
+```
+
+```{r}
+perm_summary <- perm_summary %>%
+  mutate(
+    p_BH = p.adjust(p, method = "BH"),
+    p_Holm = p.adjust(p, method = "holm")
+  )
+
+perm_summary
+```
+
+```{r}
+# Select index columns
+index_cols <- setdiff(
+  names(alpha_indices_trans),
+  c("Site", "Transect")
+)
+
+# Create one plot per index
+alpha_indices_plots <- lapply(index_cols, function(index) {
+  
+  ggplot(
+    alpha_indices_trans,
+    aes(x = Site, y = .data[[index]], fill = Site)
+  ) +
+    geom_boxplot(
+      outlier.shape = NA,
+      width = 0.7
+    ) +
+    geom_jitter(
+      width = 0.1,
+      size = 1.5
+    ) +
+    scale_fill_manual(values = site_cols) +
+    labs(
+      x = NULL,
+      y = index,
+      title = index
+    ) +
+    theme_bw() +
+    theme(
+      legend.position = "none"
+    )
+})
+
+# Name plots according to the index
+names(alpha_indices_plots) <- index_cols
+```
+
+```{r}
+# Identify indices with a significant Site effect
+sig_indices <- perm_summary %>%
+  filter(p_BH < 0.05) %>%
+  pull(Index)
+
+sig_indices
+```
+
+
+```{r}
+permdisp_results <- lapply(sig_indices, function(index) {
+
+  # Euclidean distance for this FD index
+  d <- dist(
+    alpha_indices_trans[[index]],
+    method = "euclidean"
+  )
+
+  # Test homogeneity of dispersion among Sites
+  bd <- betadisper(
+    d,
+    group = alpha_indices_trans$Site
+  )
+
+  # Permutation test
+  permutest(
+    bd,
+    permutations = 9999
+  )
+})
+
+names(permdisp_results) <- sig_indices
+```
+
+
+```{r}
+permdisp_summary <- map_dfr(
+  names(permdisp_results),
+  function(index) {
+
+    res <- permdisp_results[[index]]
+
+    data.frame(
+      Index = index,
+      F = res$tab[1, "F"],
+      p = res$tab[1, "Pr(>F)"]
+    )
+  }
+)
+
+permdisp_summary
+
+perm_summary <- perm_summary %>%
+  left_join(
+    permdisp_summary %>%
+      rename(
+        PERMDISP_F = F,
+        PERMDISP_p = p
+      ),
+    by = "Index"
+  )
+
+perm_summary
+```
+
+Pairwise PERMANOVA for frich
+
+```{r}
+fric_mat <- as.matrix(alpha_indices_trans[, "fric", drop = FALSE])
+
+pairwise_fric <- pairwise.adonis2(
+  fric_mat ~ Site,
+  data = alpha_indices_trans,
+  nperm = 9999,
+  method = "euclidean"
+)
+
+pairwise_fric
+rm(fric_mat)
+```
+
+```{r}
+sp_richn_mat <- as.matrix(alpha_indices_trans[, "sp_richn", drop = FALSE])
+
+pairwise_sp_richn <- pairwise.adonis2(
+  sp_richn_mat ~ Site,
+  data = alpha_indices_trans,
+  nperm = 9999,
+  method = "euclidean"
+)
+
+rm(sp_richn_mat)
+
+pairwise_sp_richn
+```
+Pairwise PERMANOVA for N
+
+```{r}
+N_mat <- as.matrix(alpha_indices_trans[, "N", drop = FALSE])
+
+pairwise_N <- pairwise.adonis2(
+  N_mat ~ Site,
+  data = alpha_indices_trans,
+  nperm = 9999,
+  method = "euclidean"
+)
+
+rm(N_mat)
+
+pairwise_N
+```
+
+Pairwise PERMANOVA for fdiv
+
+```{r}
+fdiv_mat <- as.matrix(alpha_indices_trans[, "fdiv", drop = FALSE])
+
+pairwise_fdiv <- pairwise.adonis2(
+  fdiv_mat ~ Site,
+  data = alpha_indices_trans,
+  nperm = 9999,
+  method = "euclidean"
+)
+
+rm(fdiv_mat)
+
+pairwise_fdiv
+```
+
+**Functional identity among transects within sites**
+
+```{r}
+fi_coordinates_4D_site_trans_matrix <- fi_coordinates_4D_site_trans %>%
+  select(-Site, -Transect)
+
+adonis2(fi_coordinates_4D_site_trans_matrix ~ Site,
+        data = fi_coordinates_4D_site_trans,
+        method = "euclidean",
+        permutations = 999,
+        seed = 7)
+```
+
+# Area-sensitive indices
+
+## Rarefaction-by-area approach repeated many times
+
+Toscana   : 10 quadrats × 0.04   = 0.40 m²
+Catalunya :  6 quadrats × 0.0625 = 0.375 m²
+Liguria   :  7 quadrats × 0.0588 = 0.412 m²
+
+Function for area-based rarefaction
+
+```{r}
+sample_equal_area <- function(dat){
+
+  quadrats_keep <- dat %>%
+    distinct(Zone, Site, Transect, Photo_ID) %>%
+    group_by(Zone, Site, Transect) %>%
+    group_modify(~{
+
+      zone <- as.character(.y$Zone)
+
+      if(zone == "Catalunya") {
+
+        slice_sample(.x, n = 6)
+
+      } else if(zone == "Liguria") {
+
+        slice_sample(.x, n = 7)
+
+      } else {
+
+        .x
+
+      }
+
+    }) %>%
+    ungroup()
+
+  dat %>%
+    semi_join(
+      quadrats_keep,
+      by = c("Zone", "Site", "Transect", "Photo_ID")
+    )
+}
+```
+
+```{r}
+Fes_cov_quad %<>%
+  mutate(Zone = case_when(Site == 'El Gat' | Site == "Pota de Llop" ~ "Catalunya",
+                          Site == 'Punta secca'| Site == "Cala dei santi" ~ "Toscana",
+                          Site == 'Punta del faro'| Site == "Gallinara"  ~ "Liguria") 
+  )
+
+str(Fes_cov_quad)
+```
+
+Generate one rarified dataset to check
+```{r}
+set.seed(7)
+
+Fes_cov_quad_rarefied <- sample_equal_area(Fes_cov_quad)
+```
+
+
+```{r}
+n_quadrats <- Fes_cov_quad_rarefied %>%
+  group_by(Zone, Site, Transect) %>%
+  summarise(
+    Number_quadrat_transect = n_distinct(Photo_ID),
+    .groups = "drop"
+  )
+
+n_quadrats
+```
+
+1000 iterations
+```{r}
+n_iter <- 1000
+
+rarefied_datasets <- replicate(
+  n_iter,
+  sample_equal_area(Fes_cov_quad),
+  simplify = FALSE
+)
+```
+
+Generate a function to calculate alpha diversity indices per site
+
+```{r}
+alpha_fun_trans <- function(dat,
+                            FE_coord){
+
+  # FE community matrix per transect
+  comm_trans <- dat %>%
+    group_by(Site, Transect, FE) %>%
+    summarise(
+      Cover = sum(Cover),
+      .groups = "drop"
+    ) %>%
+    pivot_wider(
+      names_from = FE,
+      values_from = Cover,
+      values_fill = 0
+    )
+
+  # Save metadata
+  meta <- comm_trans %>%
+    select(Site, Transect)
+
+  # FE matrix
+  comm <- comm_trans %>%
+    select(-Site, -Transect) %>%
+    as.data.frame()
+
+  rownames(comm) <- paste(
+    meta$Site,
+    meta$Transect,
+    sep = "_"
+  )
+
+  # FE richness
+  FE_richness <- specnumber(comm)
+
+  # Functional richness
+  fd <- alpha.fd.multidim(
+    sp_faxes_coord = FE_coord,
+    asb_sp_w = as.matrix(comm),
+    ind_vect = "fric",
+    scaling = TRUE,
+    check_input = TRUE,
+    details_returned = FALSE
+  )
+
+  FRic <- fd$functional_diversity_indices$fric
+
+  data.frame(
+    Site = meta$Site,
+    Transect = meta$Transect,
+    FE_richness = FE_richness,
+    FRic = FRic
+  )
+}
+```
+
+```{r, show = F}
+set.seed(7)
+
+alpha_fd_trans_all <- purrr::map_dfr(
+  1:1000,
+  function(i){
+
+    dat_i <- sample_equal_area(Fes_cov_quad)
+
+    alpha_fun_trans(
+      dat_i,
+      FE_coord = FEs_4D_coord
+    ) %>%
+      mutate(
+        Iteration = i
+      )
+
+  }
+)
+```
+
+```{r}
+alpha_fd_summary <- alpha_fd_trans_all %>%
+  group_by(Site) %>%
+  summarise(
+    Fe_richness_mean = mean(FE_richness),
+    FRic_mean  = mean(FRic),
+
+    Fe_richness_sd = sd(FE_richness),
+    FRic_sd  = sd(FRic),
+    
+    .groups = "drop"
+  )
+
+alpha_fd_summary
+```
+
+```{r}
+alpha_fd_trans_summary <- alpha_fd_trans_all %>%
+  group_by(Site, Transect) %>%
+  summarise(
+    Fe_richness_mean = mean(FE_richness),
+    FRic_mean  = mean(FRic),
+
+    Fe_richness_sd = sd(FE_richness),
+    FRic_sd  = sd(FRic),
+    
+    .groups = "drop"
+  )
+
+alpha_fd_trans_summary
+```
+
+```{r}
+alpha_fd_trans_mean <- alpha_fd_trans_all %>%
+  group_by(Site, Transect) %>%
+  summarise(
+    Fe_richness_mean = mean(FE_richness),
+    FRic_mean  = mean(FRic),
+    .groups = "drop"
+  )
+
+str(alpha_fd_trans_mean)
+```
+
+```{r}
+kruskal.test(
+  Fe_richness_mean ~ Site,
+  data = alpha_fd_trans_mean
+)
+```
+
+```{r}
+kruskal.test(
+  FRic_mean ~ Site,
+  data = alpha_fd_trans_mean
+)
+```
+
+## Plot indices
+
+```{r}
+alpha_fd_trans_summary_long <- alpha_fd_trans_summary %>%
+  pivot_longer(
+    cols = -c(Site, Transect),
+    names_to = "Index",
+    values_to = "Value"
+  ) %>%
+  group_by(Site, Transect, Index) %>%
+  summarise(
+    Mean  = mean(Value),
+    SD    = sd(Value),
+    Lower = quantile(Value, 0.025),
+    Upper = quantile(Value, 0.975),
+    .groups = "drop"
+  )
+
+alpha_fd_trans_summary_long <- alpha_fd_trans_summary %>%
+  pivot_longer(
+    cols = -c(Site, Transect),
+    names_to = "Index",
+    values_to = "Value"
+  ) %>%
+  group_by(Site, Transect, Index) %>%
+  mutate(
+    Lower = quantile(Value, 0.025),
+    Upper = quantile(Value, 0.975),
+    .groups = "drop"
+  )
+
+
+alpha_fd_trans_summary_long
+```
+
+
+```{r}
+carto_pal_12_prism <- carto_pal(12, "Prism")
+
+site_cols <- carto_pal_12_prism[c(2, 3, 1, 9, 6, 7)] # palette using
+
+site_order <- c(
+  "El Gat",
+  "Pota de Llop",
+  "Punta secca",
+  "Cala dei santi",
+  "Punta del faro",
+  "Gallinara"
+)
+
+
+alpha_fd_trans_summary_long %<>%
+  mutate(Site = factor(Site, levels = site_order))
+
+indices <- unique(alpha_fd_trans_summary_long$Index)
+
+index_labels <- c(
+  FRic_mean = "Functional richness",
+  Fe_richness_mean = "Functional entities",
+  Evenness = "Pielou's evenness",
+  Simpson = "Simpson dominance"
+)
+
+alpha_pointrange_plots <- lapply(indices, function(idx){
+  
+  plot_data <- subset(alpha_fd_trans_summary, Index == idx)
+
+  idx_max <- max(plot_data$Upper, na.rm = TRUE)
+  idx_min <- min(plot_data$Lower, na.rm = TRUE)
+
+  ggplot(
+    plot_data,
+    aes(
+      x = Site,
+      y = Mean,
+      colour = Site
+    )
+  ) +
+
+    geom_pointrange(
+      aes(
+        ymin = Lower,
+        ymax = Upper
+      ),
+      linewidth = 0.8,
+      size = 0.4
+    ) +
+
+    geom_text(
+      aes(
+        label = round(Mean, 2),
+        y = Upper + 0.1 * max(Upper)
+      ),
+      fontface = "bold",
+      size = 4
+    ) +
+
+    scale_colour_manual(
+      values = carto_pal_12_prism[c(2, 3, 1, 9, 6, 7)]
+    ) +
+    
+    coord_cartesian(
+      ylim = c(idx_min *0.8, idx_max * 1.2)
+    ) +
+    
+    labs(
+      x = NULL,
+      y = index_labels[idx]
+    ) +
+
+    theme_bw() +
+
+    theme(
+      legend.position = "none",
+      axis.text.x = element_text(
+        angle = 45,
+        hjust = 1
+      )
+    )
+
+})
+
+names(alpha_pointrange_plots) <- indices
+```
+
+## Rarefaction-by-area to 1 m²
+
+- Toscana 25 × 0.04 = 1.000 m² 
+- Catalunya 16 × 0.0625 = 1.000 m² 
+- Liguria 17 × 0.0588 = 0.9996 m²
+
+```{r}
+sample_equal_area_1m2 <- function(dat){
+
+  quadrats_keep <- dat %>%
+    distinct(Zone, Site, Transect, Photo_ID) %>%
+    group_by(Zone, Site) %>%
+    group_modify(~{
+
+      zone <- as.character(.y$Zone)
+
+      if(zone == "Catalunya") {
+
+        slice_sample(.x, n = 16)
+
+      } else if(zone == "Liguria") {
+
+        slice_sample(.x, n = 17)
+
+      } else {
+
+        slice_sample(.x, n = 25)
+
+      }
+
+    }) %>%
+    ungroup()
+
+  dat %>%
+    semi_join(
+      quadrats_keep,
+      by = c("Zone", "Site", "Transect", "Photo_ID")
+    )
+}
+```
+
+
+Generate one rarified dataset to check
+```{r}
+set.seed(7)
+
+Fes_cov_quad_rarefied_1m2 <- sample_equal_area_1m2(Fes_cov_quad)
+```
+
+
+```{r}
+n_quadrats <- Fes_cov_quad_rarefied_1m2 %>%
+  group_by(Zone, Site, Transect) %>%
+  summarise(
+    Number_quadrat_transect = n_distinct(Photo_ID),
+    .groups = "drop"
+  )
+
+n_quadrats
+```
+
+Run rarefaction
+
+```{r}
+alpha_site_all_1m2 <- purrr::map_dfr(
+  1:1000,
+  function(i){
+
+    dat_i <- sample_equal_area_1m2(Fes_cov_quad)
+
+    alpha_fun_trans(dat_i) %>%
+      mutate(
+        Iteration = i
+      )
+
+  }
+)
+```
+
+
+
+# SESSION INFO
 
 ```{r}
 sessionInfo()
 ```
 
-# References
+# REFERENCES
 
 ```{r}
 library(report)
 report(sessionInfo())
 ```
-

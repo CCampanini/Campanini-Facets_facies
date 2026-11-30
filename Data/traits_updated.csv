@@ -1,0 +1,296 @@
+"","Label","Morphology","Solitary.colonial","Maximum.longevity","Height","Width","Epibiosis","Energetic.resource","Photosyntetic.pigment","Feeding","Age.at.reproduction","Growth.rates","Physicial.defences","Present","Group name","Phylum","Less resolution","Source column"
+"1","Acanthella acuta","k",2,4,3,3,3,3,"a","c",3,3,"b",TRUE,"Porifera","Porifera",NA,"Taxonomic unit"
+"2","Acrosymphyton purpuriferum","f",1,3,2,2,3,1,"d","a",2,4,"d",FALSE,NA,NA,NA,NA
+"3","Adeonella calveti","g",2,4,4,4,2,3,"a","b",3,3,"e",FALSE,NA,NA,NA,NA
+"4","Agelas oroides","k",2,5,4,4,3,3,"a","c",3,3,"b",TRUE,"Porifera","Porifera",NA,"Taxonomic unit"
+"5","Aglaophenia sp","c",2,1,1,1,2,3,"a","b",1,5,"a",FALSE,NA,NA,NA,NA
+"6","Alcyonium acaule","l",2,5,3,3,3,3,"a","d",5,1,"c",TRUE,"Octocorallia","Cnidaria",NA,"Both"
+"7","Alcyonium coralloides","i",2,4,2,2,2,3,"a","d",4,2,"c",TRUE,"Octocorallia","Cnidaria",NA,"Both"
+"8","Algal turf","c",2,2,1,3,2,1,"f","a",2,5,"a",FALSE,"Algal turf","Not assigned",NA,"Taxonomic unit"
+"9","Amphiroa rubra","f",1,3,2,2,3,1,"d","a",2,4,"d",FALSE,"Rhodophyta","Rhodophyta","Amphiroa spp.","Taxonomic unit"
+"10","Antennella siliquosa","c",2,1,1,1,2,3,"a","b",1,5,"a",FALSE,"Hydrozoa","Hydrozoa",NA,"Taxonomic unit"
+"11","Anemonia viridis","h",1,5,3,4,3,2,"g","d",3,3,"e",FALSE,"Hexacorallia","Cnidaria",NA,"Taxonomic unit"
+"12","Aplidium conicum","b",2,3,2,3,2,3,"a","c",3,3,"a",TRUE,"Tunicata","Tunicata",NA,"Taxonomic unit"
+"13","Aplidium fuscum","b",2,3,2,3,2,3,"a","c",3,3,"a",FALSE,NA,NA,NA,NA
+"14","Aplidium sp","b",2,3,2,3,2,3,"a","c",3,3,"a",FALSE,NA,NA,NA,NA
+"15","Aplysina cavernicola","k",2,5,4,4,3,3,"a","c",3,3,"b",TRUE,"Porifera","Porifera",NA,"Taxonomic unit"
+"16","Axinella damicornis","k",2,4,3,3,3,3,"a","c",3,3,"b",TRUE,"Porifera","Porifera",NA,"Taxonomic unit"
+"17","Axinella polypoides","l",2,4,5,5,3,3,"a","c",3,3,"b",TRUE,"Porifera","Porifera",NA,"Taxonomic unit"
+"18","Axinella verrucosa","l",2,4,3,3,3,3,"a","c",3,3,"b",FALSE,"Porifera","Porifera",NA,"Taxonomic unit"
+"19","Bivalvia","a",1,4,2,2,2,3,"a","c",4,3,"e",FALSE,"Mollusca","Mollusca",NA,"Taxonomic unit"
+"20","Bare substrate","None",0,0,0,0,0,0,"None","None",0,0,"None",FALSE,NA,NA,NA,NA
+"21","Beania magellanica","g",2,4,2,2,3,3,"a","b",3,3,"e",TRUE,NA,NA,NA,NA
+"22","Brown macroalgae erect no id","e",1,2,3,2,2,1,"c","a",2,5,"a",FALSE,NA,NA,NA,NA
+"23","Brown turf algae","c",2,2,1,3,2,1,"c","a",2,5,"a",TRUE,"Phaeophyceae","Phaeophyceae",NA,"Taxonomic unit"
+"24","Bryopsis type","c",1,2,2,2,2,1,"b","a",2,5,"a",FALSE,NA,NA,NA,NA
+"25","Caberea boryi","g",2,3,1,1,2,3,"a","b",2,3,"e",TRUE,"Bryozoa","Bryozoa",NA,"Taxonomic unit"
+"26","Caberea dichotoma","g",2,3,1,1,2,3,"a","b",2,3,"e",FALSE,"Bryozoa","Bryozoa",NA,"Taxonomic unit"
+"27","Cacospongia scalaris type","i",2,4,2,4,2,3,"a","c",3,3,"b",FALSE,NA,NA,NA,NA
+"28","Caryophyllia inornata","h",1,5,2,2,3,3,"a","d",3,1,"e",TRUE,"Hexacorallia","Cnidaria",NA,"Taxonomic unit"
+"29","Caryophyllia sp Corynactis viridis","h",1,4,2,2,3,3,"a","d",3,1,"e",FALSE,NA,NA,NA,NA
+"30","Caulerpacylindracea","d",2,3,3,3,2,1,"b","a",2,5,"a",FALSE,NA,NA,NA,NA
+"31","Cellaria sp","g",2,3,1,1,2,3,"a","b",2,3,"e",FALSE,NA,NA,NA,NA
+"32","Cellepora pumicosa","g",2,3,1,1,2,3,"a","b",2,3,"e",FALSE,NA,NA,NA,NA
+"33","Celleporina sp","g",2,3,1,1,2,3,"a","b",2,3,"e",FALSE,NA,NA,NA,NA
+"34","Chartella sp","g",2,4,4,4,2,3,"a","b",3,3,"e",FALSE,NA,NA,NA,NA
+"35","Chartella tenella","g",2,4,4,4,2,3,"a","b",3,3,"e",FALSE,NA,NA,NA,NA
+"36","Chondria type","c",1,2,2,2,2,1,"b","a",2,5,"a",FALSE,NA,NA,NA,NA
+"37","Chondrosia reniformis","k",2,5,4,4,3,3,"a","c",3,3,"b",TRUE,"Porifera","Porifera",NA,"Taxonomic unit"
+"38","Clathrina clathrus","k",2,4,2,3,3,3,"a","c",3,4,"c",TRUE,"Porifera","Porifera",NA,"Taxonomic unit"
+"39","Clathrina coriacea","k",2,4,2,3,3,3,"a","c",3,4,"c",TRUE,"Porifera","Porifera",NA,"Taxonomic unit"
+"40","Clavelina dellavallei","j",2,2,2,2,3,3,"a","c",2,4,"a",TRUE,"Tunicata","Tunicata","Clavelina spp.","Taxonomic unit"
+"41","Clavelina lepadiformis","j",2,2,2,2,3,3,"a","c",2,4,"a",TRUE,"Tunicata","Tunicata","Clavelina spp.","Taxonomic unit"
+"42","Clavelina oblonga","j",2,2,2,2,3,3,"a","c",2,4,"a",FALSE,"Tunicata","Tunicata","Clavelina spp.","Taxonomic unit"
+"43","Clavularia crassa","g",2,4,1,1,2,3,"a","d",4,2,"c",FALSE,"Octocorallia","Cnidaria",NA,"Taxonomic unit"
+"44","Cliona sp","a",2,4,1,3,3,2,"g","c",3,2,"b",FALSE,NA,NA,NA,NA
+"45","Cliona viridis","a",2,4,1,3,3,2,"g","c",3,2,"b",TRUE,"Porifera","Porifera",NA,"Not trained yet"
+"46","Cliona schmidtii","a",2,4,1,3,3,2,"g","c",3,2,"b",FALSE,NA,NA,NA,NA
+"47","Codium bursa","k",1,4,4,4,3,1,"b","a",3,2,"a",FALSE,"Chlorophyta","Chlorophyta",NA,"Both"
+"48","Contarinia squamariae","e",1,3,2,2,3,1,"d","a",2,4,"d",FALSE,"Rhodophyta","Rhodophyta",NA,"Taxonomic unit"
+"49","Corallina elongata","f",1,3,2,2,3,1,"d","a",2,4,"d",FALSE,NA,NA,NA,NA
+"50","Corallium rubrum","l",2,5,4,4,3,3,"a","d",5,1,"c",TRUE,"Octocorallia","Cnidaria",NA,"Taxonomic unit"
+"51","Corallium rubrum transplanted","l",2,5,4,4,3,3,"a","d",5,1,"c",FALSE,NA,NA,NA,NA
+"52","Cornularia cornucopiae","g",2,4,1,1,2,3,"a","d",4,2,"c",TRUE,"Octocorallia","Cnidaria",NA,"Taxonomic unit"
+"53","Corticium candelabrum","i",2,4,2,3,2,3,"a","c",3,3,"b",TRUE,"Porifera","Porifera",NA,"Taxonomic unit"
+"54","Corynactis viridis","h",1,4,2,2,3,3,"a","d",3,1,"e",TRUE,"Hexacorallia","Cnidaria",NA,"Taxonomic unit"
+"55","Crambe crambe","b",2,4,1,5,2,3,"a","c",3,3,"b",FALSE,NA,NA,NA,NA
+"56","Crella pulvinar","b",2,4,1,5,2,3,"a","c",3,3,"b",TRUE,"Porifera","Porifera",NA,"Taxonomic unit"
+"57","Crisia sp","g",2,3,1,1,2,3,"a","b",2,3,"e",FALSE,NA,NA,NA,NA
+"58","Cystodytes dellechiajei","b",2,3,2,3,2,3,"a","c",3,3,"a",TRUE,"Tunicata","Tunicata",NA,"Both"
+"59","Dead Encrusting corallinacea no id",NA,0,0,0,0,0,0,NA,NA,0,0,NA,FALSE,NA,NA,NA,NA
+"60","Dead Poriferan",NA,0,0,0,0,0,0,NA,NA,0,0,NA,FALSE,NA,NA,NA,NA
+"61","Dead black massive Poriferan",NA,0,0,0,0,0,0,NA,NA,0,0,NA,FALSE,NA,NA,NA,NA
+"62","Dead calcareus algae","b",1,1,1,1,1,3,"a","h",1,5,"a",FALSE,NA,NA,NA,NA
+"63","Dead decomposing","b",2,1,1,1,1,3,"a","h",1,5,"a",FALSE,NA,NA,NA,NA
+"64","Dead sponge bryozoan",NA,0,0,0,0,0,0,NA,NA,0,0,NA,FALSE,NA,NA,NA,NA
+"65","Dendroxea lenis","b",2,4,1,5,2,3,"a","c",3,3,"b",FALSE,"Porifera","Porifera",NA,"Taxonomic unit"
+"66","Dentiporella sardonica","g",2,3,2,2,2,3,"a","b",3,3,"e",FALSE,"Bryozoa","Bryozoa",NA,"Taxonomic unit"
+"67","Detritic sediment",NA,0,0,0,0,0,0,NA,NA,0,0,NA,FALSE,NA,NA,NA,NA
+"68","Dictyopteris membranacea","e",1,2,3,2,2,1,"c","a",2,5,"a",FALSE,NA,NA,NA,NA
+"69","Dictyopteris type","e",1,2,3,2,2,1,"c","a",2,5,"a",FALSE,NA,NA,NA,NA
+"70","Dictyota dichotoma var intrincata","e",1,2,3,2,2,1,"c","a",2,5,"a",FALSE,NA,NA,NA,NA
+"71","Dictyota sp","e",1,2,3,2,2,1,"c","a",2,5,"a",FALSE,NA,NA,NA,NA
+"72","Dictyotales","e",1,2,3,2,2,1,"c","a",2,5,"a",TRUE,NA,NA,NA,NA
+"73","Didemnidae","b",2,3,1,1,2,3,"a","c",3,3,"a",TRUE,"Tunicata","Tunicata",NA,"Both"
+"74","Didemnum fulgens","b",2,3,2,3,2,3,"a","c",3,3,"a",FALSE,"Tunicata","Tunicata",NA,"Taxonomic unit"
+"75","Didemnum vexillum","b",2,3,2,3,2,3,"a","c",3,3,"a",FALSE,"Tunicata","Tunicata",NA,"Taxonomic unit"
+"76","Diplastrella bistellata","b",2,4,1,5,2,3,"a","c",3,3,"b",FALSE,"Porifera","Porifera",NA,"Taxonomic unit"
+"77","Diplosoma spongiforme","b",2,3,2,3,2,3,"a","c",3,3,"a",FALSE,"Tunicata","Tunicata",NA,"Taxonomic unit"
+"78","Disporella hispida","b",2,4,1,2,2,3,"a","b",3,3,"e",TRUE,"Bryozoa","Bryozoa",NA,"Taxonomic unit"
+"79","Dynamena Laomedea type","c",2,1,1,1,2,3,"a","b",1,5,"a",FALSE,NA,NA,NA,NA
+"80","Dysidea avara","i",2,4,2,3,3,3,"a","c",3,3,"b",FALSE,NA,NA,NA,NA
+"81","Dysidea fragilis","b",2,4,2,3,3,3,"a","c",3,3,"b",TRUE,"Porifera","Porifera",NA,"Not trained yet"
+"82","Encrusting Briozoa no id","b",2,4,1,4,2,3,"a","b",2,3,"e",FALSE,NA,NA,NA,NA
+"83","Encrusting Briozoa no id Green","b",2,4,1,4,2,3,"a","b",2,3,"e",FALSE,NA,NA,NA,NA
+"84","Encrusting Briozoa no id Orange","b",2,4,1,4,2,3,"a","b",2,3,"e",FALSE,NA,NA,NA,NA
+"85","Encrusting calcareous no id","b",1,4,1,4,3,1,"d","a",2,3,"e",FALSE,NA,NA,NA,NA
+"86","Encrusting corallinacea no id","b",1,4,1,4,3,1,"d","a",2,3,"e",FALSE,NA,NA,NA,NA
+"87","Epizoanthus cerianthus type","g",2,4,2,3,2,3,"a","d",3,4,"a",FALSE,NA,NA,NA,NA
+"88","Epizoanthus arenaceus","g",2,4,2,3,2,3,"a","d",3,4,"a",FALSE,"Hexacorallia","Cnidaria",NA,"Taxonomic unit"
+"89","Erect corallinacea no id","f",1,3,2,2,3,1,"d","a",2,4,"d",FALSE,NA,NA,NA,NA
+"90","Erythroglossum Rodriguezella type","e",1,2,2,2,2,1,"d","a",2,5,"a",FALSE,NA,NA,NA,NA
+"91","Erythroglossum sandrianum","e",1,2,2,2,2,1,"d","a",2,5,"a",FALSE,NA,NA,NA,NA
+"92","Eudendrium sp","c",2,1,1,1,2,3,"a","b",1,5,"a",FALSE,NA,NA,NA,NA
+"93","Eunicella cavolinii","l",2,5,5,5,3,3,"a","d",5,3,"c",FALSE,NA,NA,NA,NA
+"94","Fasciospongia cavernosa","b",2,4,1,3,2,3,"a","c",3,3,"b",FALSE,"Porifera","Porifera",NA,"Taxonomic unit"
+"95","Filamentous red algae","c",1,1,2,2,2,1,"d","a",1,5,"a",FALSE,NA,NA,NA,NA
+"96","Filamentous red algae falkenbergia type","c",1,1,2,2,2,1,"d","a",1,5,"a",FALSE,NA,NA,NA,NA
+"97","Filograna implexa Salamacina dysteri","b",2,2,1,2,1,3,"a","b",2,4,"e",FALSE,NA,NA,NA,NA
+"98","Flabellia petiolata","d",2,3,3,3,2,1,"b","a",3,3,"d",TRUE,"Chlorophyta","Chlorophyta",NA,"Both"
+"99","Green macroalgae erect no id","e",1,2,3,2,2,1,"b","a",2,5,"a",FALSE,NA,NA,NA,NA
+"100","Green turf algae","c",2,2,1,3,2,1,"b","a",2,5,"a",TRUE,"Chlorophyta","Chlorophyta",NA,"Taxonomic unit"
+"101","Gregarinidra gregaria","b",2,4,1,4,2,3,"a","b",2,3,"e",FALSE,NA,NA,NA,NA
+"102","Halecium halecium","c",2,1,1,1,2,3,"a","b",1,5,"a",FALSE,"Hydrozoa","Hydrozoa",NA,"Taxonomic unit"
+"103","Haliclona fulva","i",2,4,2,3,2,3,"a","c",3,3,"b",TRUE,"Porifera","Porifera",NA,"Taxonomic unit"
+"104","Haliclona mucosa","i",2,5,3,3,2,3,"a","c",3,3,"b",TRUE,"Porifera","Porifera",NA,"Taxonomic unit"
+"105","Haliclona mediterranea","i",2,5,3,3,2,3,"a","c",3,3,"b",FALSE,"Porifera","Porifera",NA,"Taxonomic unit"
+"106","Halimeda tuna","d",2,4,3,2,2,1,"b","a",3,3,"d",TRUE,"Chlorophyta","Chlorophyta",NA,"Both"
+"107","Haliptilon virgatum","f",1,3,2,2,3,1,"d","a",2,4,"d",FALSE,NA,NA,NA,NA
+"108","Halocynthia papillosa","j",1,3,3,3,3,3,"a","c",2,3,"a",TRUE,"Tunicata","Tunicata",NA,"Both"
+"109","Hemimycale columella","i",2,4,2,3,3,3,"a","c",3,3,"b",TRUE,"Porifera","Porifera",NA,"Taxonomic unit"
+"110","Hexadella pruvoti","b",2,4,1,5,2,3,"a","c",3,3,"b",FALSE,NA,NA,NA,NA
+"111","Hexadella racovitzai","b",2,4,1,5,2,3,"a","c",3,3,"b",FALSE,NA,NA,NA,NA
+"112","Hexadella topsenti","b",2,4,1,5,2,3,"a","c",3,3,"b",FALSE,NA,NA,NA,NA
+"113","Hildebrandia rubra","b",1,4,1,4,3,1,"d","a",2,3,"e",FALSE,NA,NA,NA,NA
+"114","Hole shadows","None",0,0,0,0,0,0,"None","None",0,0,"None",FALSE,NA,NA,NA,NA
+"115","Hoplangia durotrix","g",2,5,2,3,3,3,"a","d",3,2,"e",TRUE,"Hexacorallia","Cnidaria",NA,"Taxonomic unit"
+"116","Hydrozoa turf","c",2,1,1,1,2,3,"a","b",1,5,"a",TRUE,"Hydrozoa","Hydrozoa",NA,"Taxonomic unit"
+"117","Hymedesmia sp type","b",2,4,1,5,2,3,"a","c",3,3,"b",FALSE,NA,NA,NA,NA
+"118","Idmidronea sp","g",2,3,1,1,2,3,"a","b",2,3,"e",FALSE,NA,NA,NA,NA
+"119","Idmidronea sp Crisia sp","g",2,3,1,1,2,3,"a","b",2,3,"e",FALSE,NA,NA,NA,NA
+"120","Invertebrate mixture thin sponges layers","b",2,4,1,3,2,3,"a","c",3,3,"b",FALSE,NA,NA,NA,NA
+"121","Ircinia dendroides","k",2,5,4,4,3,3,"a","c",3,3,"b",FALSE,NA,NA,NA,NA
+"122","Ircinia oros","k",2,5,4,4,3,3,"a","c",3,3,"b",TRUE,"Porifera","Porifera","Irciniidae","Taxonomic unit"
+"123","Ircinia oros type Massive black","k",2,5,4,4,3,3,"a","c",3,3,"b",FALSE,NA,NA,NA,NA
+"124","Ircinia variabilis","k",2,5,4,4,3,2,"e","c",3,3,"b",TRUE,"Porifera","Porifera","Irciniidae","Taxonomic unit"
+"125","Laurencia sp","f",1,3,3,3,2,1,"d","a",2,4,"d",FALSE,NA,NA,NA,NA
+"126","Leptopsammia pruvoti","h",1,5,2,2,3,3,"a","d",3,2,"e",TRUE,"Hexacorallia","Cnidaria",NA,"Taxonomic unit"
+"127","Leptosammia pruvoti","h",1,5,2,2,3,3,"a","d",3,2,"e",FALSE,NA,NA,NA,NA
+"128","Liagora sp","f",1,3,2,2,3,1,"d","a",2,4,"d",FALSE,NA,NA,NA,NA
+"129","Lichenophora radiata","b",2,4,1,2,2,3,"a","b",3,3,"e",FALSE,NA,NA,NA,NA
+"130","Lithophyllum frondosum","b",1,4,3,3,2,1,"d","a",2,4,"e",FALSE,NA,NA,NA,NA
+"131","Lithophyllum incrustans","b",1,4,2,3,2,1,"d","a",2,4,"e",FALSE,NA,NA,NA,NA
+"132","Lithophyllum stictiforme","b",1,4,2,3,2,1,"d","a",2,4,"e",TRUE,"Rhodophyta","Rhodophyta",NA,"Taxonomic unit"
+"133","Lima lima","a",1,4,2,2,2,3,"a","c",4,3,"e",FALSE,"Mollusca","Mollusca",NA,"Taxonomic unit"
+"134","Madracis pharensis","i",2,5,1,3,3,2,"e","d",3,2,"e",FALSE,NA,NA,NA,NA
+"135","Margaretta cereoides","g",2,3,1,1,2,3,"a","b",2,3,"e",FALSE,"Bryozoa","Bryozoa","Flustrina","Taxonomic unit"
+"136","Mesophyllum alternans","b",1,4,2,3,2,1,"d","a",2,4,"e",TRUE,"Rhodophyta","Rhodophyta",NA,"Taxonomic unit"
+"137","Mesophyllum expansum","b",1,4,3,3,2,1,"d","a",2,4,"e",TRUE,"Rhodophyta","Rhodophyta",NA,"Taxonomic unit"
+"138","Microporella verrucosa","l",2,4,2,2,3,3,"a","b",3,1,"e",TRUE,"Bryozoa","Bryozoa",NA,"Taxonomic unit"
+"139","Miniacina mineacea","g",2,3,1,1,2,3,"a","b",2,3,"e",FALSE,NA,NA,NA,NA
+"140","Mixture.complex","c",2,1,1,1,2,2,"f","e",1,5,"f",FALSE,NA,NA,NA,NA
+"141","Myriapora truncata","l",2,4,3,3,3,3,"a","b",3,1,"e",TRUE,"Bryozoa","Bryozoa",NA,"Taxonomic unit"
+"142","Nolella stipata","g",2,3,1,1,2,3,"a","b",2,3,"e",TRUE,"Bryozoa","Bryozoa",NA,"Not trained yet"
+"143","Oscarella sp","i",2,4,2,3,2,3,"a","c",3,3,"b",FALSE,NA,NA,NA,NA
+"144","Other polychaeta","b",1,2,1,1,2,3,"a","b",2,3,"e",FALSE,NA,NA,NA,NA
+"145","Other sponge 1 black massive","k",2,5,4,4,3,3,"a","c",3,3,"b",FALSE,NA,NA,NA,NA
+"146","Other sponge 2 black encrusting","b",2,4,1,3,2,3,"a","c",3,3,"b",FALSE,NA,NA,NA,NA
+"147","Other sponge 3 orange encrusting","b",2,4,1,3,2,3,"a","c",3,3,"b",FALSE,NA,NA,NA,NA
+"148","Other sponge 4 yellow encrusting","b",2,4,1,3,2,3,"a","c",3,3,"b",FALSE,NA,NA,NA,NA
+"149","Other sponge 5 grey white emcrusting","b",2,4,1,3,2,3,"a","c",3,3,"b",FALSE,NA,NA,NA,NA
+"150","Other sponge 6 grey white massive","k",2,5,4,4,3,3,"a","c",3,3,"b",FALSE,NA,NA,NA,NA
+"151","Other sponge encrusting green","b",2,4,1,3,2,3,"a","c",3,3,"b",FALSE,NA,NA,NA,NA
+"152","Other sponge encrusting red","b",2,4,1,3,2,3,"a","c",3,3,"b",FALSE,NA,NA,NA,NA
+"153","Padina pavonica","e",1,2,3,2,2,1,"c","a",2,5,"a",TRUE,"Phaeophyceae","Phaeophyceae",NA,"Both"
+"154","Palmophyllum crassum","b",1,4,1,3,2,1,"b","a",2,4,"a",TRUE,"Chlorophyta","Chlorophyta",NA,"Both"
+"155","Paramuricea clavata","l",2,5,5,5,3,3,"a","d",5,3,"c",TRUE,"Octocorallia","Cnidaria",NA,"Taxonomic unit"
+"156","Parazoanthus axinellae","g",2,4,2,3,2,3,"a","d",3,4,"a",TRUE,"Hexacorallia","Cnidaria",NA,"Taxonomic unit"
+"157","Pentapora fascialis","g",2,4,3,4,2,3,"a","b",3,3,"e",TRUE,"Bryozoa","Bryozoa",NA,"Both"
+"158","Petrosia ficiformis","i",2,5,3,5,3,2,"e","c",3,1,"c",TRUE,"Porifera","Porifera",NA,"Taxonomic unit"
+"159","Peyssonnelia sp","b",1,4,2,3,2,1,"d","a",2,4,"e",FALSE,NA,NA,NA,NA
+"160","Peyssonnelia squamarina","b",1,4,2,3,2,1,"d","a",2,4,"e",FALSE,NA,NA,NA,NA
+"161","Peyssonnelia rubra","b",1,4,2,3,2,1,"d","a",2,4,"e",FALSE,NA,NA,NA,NA
+"162","Phorbas tenacior","b",2,4,1,5,2,3,"a","c",3,3,"b",TRUE,"Porifera","Porifera",NA,"Taxonomic unit"
+"163","Phorbas topsenti","b",2,4,1,5,2,3,"a","c",3,3,"b",FALSE,"Porifera","Porifera",NA,"Taxonomic unit"
+"164","Plakina sp","b",2,4,1,3,2,3,"a","c",3,3,"b",FALSE,NA,NA,NA,NA
+"165","Platoma cyclocolpum","e",1,2,2,2,2,1,"d","a",2,5,"a",FALSE,"Rhodophyta","Rhodophyta",NA,"Taxonomic unit"
+"166","Pleraplysilla spinifera","i",2,4,2,3,3,3,"a","c",3,3,"b",TRUE,"Porifera","Porifera",NA,"Taxonomic unit"
+"167","Pleraplysilla spinifera Dysidea fragilis","i",2,4,2,3,3,3,"a","c",3,3,"b",FALSE,NA,NA,NA,NA
+"168","Polycitor Pseudodistoma_type","b",2,3,2,3,2,3,"a","c",3,3,"a",FALSE,NA,NA,NA,NA
+"169","Prosuberites longispinus","b",2,4,1,3,2,3,"a","c",3,3,"b",TRUE,"Porifera","Porifera",NA,NA
+"170","Protula sp Serpula vermicularis","b",1,3,1,2,2,3,"a","b",2,3,"e",FALSE,NA,NA,NA,NA
+"171","Putty Ivegor","b",2,3,1,4,2,2,"f","e",2,4,"f",FALSE,NA,NA,NA,NA
+"172","Pycnoclavella nana","b",2,2,1,1,2,3,"a","c",2,5,"a",FALSE,NA,NA,NA,NA
+"173","Pycnoclavella sp","b",2,2,1,1,2,3,"a","c",2,5,"a",FALSE,NA,NA,NA,NA
+"174","Raspaciona aculeata","b",2,4,1,3,2,3,"a","c",3,3,"b",TRUE,"Porifera","Porifera",NA,"Taxonomic unit"
+"175","Red encrusting algae","b",1,4,1,4,3,1,"d","a",2,3,"e",FALSE,NA,NA,NA,NA
+"176","Red laminar algae n id","e",1,2,2,2,2,1,"d","a",2,5,"a",FALSE,NA,NA,NA,NA
+"177","Red macroalgae erect no id","f",1,3,2,2,3,1,"d","a",2,4,"d",FALSE,NA,NA,NA,NA
+"178","Red macroalgae laminar no id","e",1,2,2,2,2,1,"d","a",2,5,"a",FALSE,NA,NA,NA,NA
+"179","Red turf algae","c",2,2,1,3,2,1,"d","a",2,4,"a",FALSE,"Rhodophyta","Rhodophyta",NA,"Taxonomic unit"
+"180","Reteporella grimaldii","g",2,4,3,3,3,3,"a","b",3,3,"e",FALSE,NA,NA,NA,NA
+"181","Reteporella mediterranea","g",2,4,2,2,3,3,"a","b",3,3,"e",FALSE,NA,NA,NA,NA
+"182","Rhodymenia ardissonei","e",1,2,2,2,2,1,"d","a",2,5,"a",FALSE,NA,NA,NA,NA
+"183","Sargassum type","l",1,3,4,2,3,1,"c","a",2,5,"a",FALSE,"Phaeophyceae","Phaeophyceae",NA,"Both"
+"184","Scalarispongia scalaris","k",2,5,4,4,3,3,"a","c",3,3,"b",FALSE,NA,NA,NA,NA
+"185","Schizomavella linearis","b",2,4,1,2,2,3,"a","b",3,3,"e",FALSE,NA,NA,NA,NA
+"186","Schizomavella mamillata","b",2,4,1,2,2,3,"a","b",3,3,"e",FALSE,NA,NA,NA,NA
+"187","Schizomavella sanguinia","b",2,4,1,2,2,3,"a","b",3,3,"e",FALSE,NA,NA,NA,NA
+"188","Schizomavella sp","b",2,4,1,2,2,3,"a","b",3,3,"e",FALSE,NA,NA,NA,NA
+"189","Schizoretepora serratimargo","g",2,4,2,3,2,3,"a","b",3,3,"e",FALSE,NA,NA,NA,NA
+"190","Scrupocellaria sp","g",2,3,1,1,2,3,"a","b",2,3,"e",FALSE,NA,NA,NA,NA
+"191","Serpulidae","b",1,2,1,1,2,3,"a","b",2,3,"e",TRUE,"Polychaeta","Polychaeta",NA,"Both"
+"192","Smittina cervicornis","g",2,4,2,3,2,3,"a","b",3,3,"e",FALSE,NA,NA,NA,NA
+"193","Smittoidea sp","b",2,4,1,2,2,3,"a","b",3,3,"e",FALSE,NA,NA,NA,NA
+"194","Sphaerococcus coronopifolius","f",1,3,4,3,2,1,"d","a",2,4,"d",FALSE,"Rhodophyta","Rhodophyta",NA,"Taxonomic unit"
+"195","Spirastrella cunctatrix","b",2,4,1,5,2,3,"a","c",3,3,"b",FALSE,NA,NA,NA,NA
+"196","Spongia virgultosa","b",2,4,1,3,2,3,"a","c",3,3,"b",FALSE,"Porifera","Porifera",NA,"Taxonomic unit"
+"197","Spongosorites intrincatus","b",2,4,1,3,2,3,"a","c",3,3,"b",FALSE,NA,NA,NA,NA
+"198","Sycon raphanus","g",2,4,2,1,2,3,"a","c",3,3,"b",FALSE,NA,NA,NA,NA
+"199","Terpios granulosus","b",2,4,1,3,2,3,"a","c",3,3,"b",FALSE,"Porifera","Porifera",NA,"Taxonomic unit"
+"200","Turbicellepora sp","b",2,4,1,2,2,3,"a","b",3,3,"e",FALSE,NA,NA,NA,NA
+"201","Valonia macrophysa","k",1,3,2,2,2,1,"b","a",2,3,"a",FALSE,NA,NA,NA,NA
+"202","Valonia utricularis","k",1,3,2,2,2,1,"b","a",2,3,"a",FALSE,NA,NA,NA,NA
+"203","Womersleyella type","c",1,1,2,2,2,1,"d","a",1,5,"a",FALSE,NA,NA,NA,NA
+"204","Zanardinia typus","b",1,4,1,3,2,1,"c","a",2,4,"a",FALSE,NA,NA,NA,NA
+"205","Adeonella calveti/Smittina cervicornis",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Bryozoa","Bryozoa",NA,"Taxonomic unit"
+"206","Aplidium spp.",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Tunicata","Tunicata",NA,"Both"
+"207","Astroides calycularis",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Hexacorallia","Cnidaria",NA,NA
+"208","Black encrusting Porifera",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Porifera","Porifera",NA,"Both"
+"209","Crambe crambe/Spirastrella cunctratrix",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,NA,NA,NA,NA
+"210","Dysidea spp.",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Porifera","Porifera","Dysidea spp.","Taxonomic unit"
+"211","Encrusting Bryozoa",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Bryozoa","Bryozoa",NA,"Both"
+"212","Encrusting calcified Rhodophyta",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Rhodophyta","Rhodophyta",NA,"Both"
+"213","Eunicella cavolini",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Octocorallia","Cnidaria",NA,"Taxonomic unit"
+"214","Green encrusting Bryozoa",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Bryozoa","Bryozoa",NA,"Both"
+"215","Grey/White encrusting  Porifera",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Porifera","Porifera",NA,"Both"
+"216","Human",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Not applicable","Not applicable",NA,NA
+"217","Human 2",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Not applicable","Not applicable",NA,NA
+"218","Non-identifiable / Mixture Complex",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Non-identifiable / Mixture Complex","Background",NA,"Script"
+"219","Orange encrusting Bryozoa",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Bryozoa","Bryozoa",NA,"Both"
+"220","Orange encrusting Porifera",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Porifera","Porifera",NA,"Both"
+"221","Oscarella spp.",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Porifera","Porifera","Oscarella spp.","Taxonomic unit"
+"222","Peyssonnelia spp.",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Rhodophyta","Rhodophyta",NA,"Taxonomic unit"
+"223","Polycitor/Pseudodistoma type",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Tunicata","Tunicata",NA,"Taxonomic unit"
+"224","Reteporella spp.",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Bryozoa","Bryozoa",NA,"Both"
+"225","Sampling gear",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Not applicable","Not applicable",NA,"Not trained yet"
+"226","Sediment",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Non-living substrate","Not applicable",NA,NA
+"227","Unknown",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Non-identifiable / Mixture Complex","Not assigned",NA,NA
+"228","Yellow encrusting  Porifera",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Porifera","Porifera",NA,"Both"
+"229","Crevice",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Crevice","Not applicable",NA,"Not trained yet"
+"230","Dark",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Not applicable","Not applicable",NA,"Not trained yet"
+"231","Leptogorgia sarmentosa",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Octocorallia","Cnidaria",NA,"Not trained yet"
+"232","Sarcotragus spp.",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Porifera","Porifera","Irciniidae","Not trained yet"
+"233","Erect cylindrical Ochrophyta",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Phaeophyceae","Phaeophyceae",NA,"Both"
+"234","Filograna implexa/Salamacina dysteri",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Polychaeta","Polychaeta",NA,"Both"
+"235","Cellaria spp.",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Bryozoa","Bryozoa",NA,"Taxonomic unit"
+"236","Cliona spp.",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Porifera","Porifera",NA,"Taxonomic unit"
+"237","Dead Encrusting calcified Rhodophyta",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Rhodophyta","Rhodophyta",NA,"Not trained yet"
+"238","Disporella hipsida",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,NA,NA,NA,NA
+"239","Filamentous Chlorophyta",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Chlorophyta","Chlorophyta",NA,"Taxonomic unit"
+"240","Dead encrusting calcified Rhodophyta",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,NA,NA,NA,NA
+"241","Phorbas dives",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Porifera","Porifera",NA,"Not trained yet"
+"242","Beania mediterranea",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Bryozoa","Bryozoa",NA,"Taxonomic unit"
+"243","Chartella spp.",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Bryozoa","Bryozoa",NA,"Taxonomic unit"
+"244","Colpomenia sinuosa",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Phaeophyceae","Phaeophyceae",NA,"Taxonomic unit"
+"245","Hexadella racovitzai/Hexadella topsenti",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Porifera","Porifera",NA,"Taxonomic unit"
+"246","Pachycerianthus dohrni",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Hexacorallia","Cnidaria",NA,"Not trained yet"
+"247","Polycyathus muellerae",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Hexacorallia","Cnidaria",NA,"Not trained yet"
+"248","Turbicellepora avicularis",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Bryozoa","Bryozoa",NA,"Both"
+"249","Axinella spp.",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Porifera","Porifera",NA,"Taxonomic unit"
+"250","Branching Bryozoa",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Bryozoa","Bryozoa",NA,"Both"
+"251","Caberea boryi / Scrupocellaria spp.",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Bryozoa","Bryozoa",NA,"Not trained yet"
+"252","Faeces",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Non-living substrate","Not applicable",NA,"Not trained yet"
+"253","Gastropoda",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Vagile fauna","Mollusca",NA,NA
+"254","Nudibranchia",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Vagile fauna","Mollusca",NA,NA
+"255","Orange massive-encrusting Porifera",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Porifera","Porifera",NA,"Less resolution"
+"256","Phorbas fictitius",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Porifera","Porifera",NA,"Not trained yet"
+"257","Valonia spp.",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Chlorophyta","Chlorophyta",NA,"Taxonomic unit"
+"258","Yellow massive-encrusting Porifera",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Porifera","Porifera",NA,"Less resolution"
+"259","Yellow massive-erect Porifera",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Porifera","Porifera",NA,"Less resolution"
+"260","Pseudochlorodesmis furcellata",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Chlorophyta","Chlorophyta",NA,"Not trained yet"
+"261","Yellow encrusting Bryozoa",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Bryozoa","Bryozoa",NA,NA
+"262","Erect flattened Ochrophyta",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Phaeophyceae","Phaeophyceae",NA,"Both"
+"263","Scrupocellaria spp.",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Bryozoa","Bryozoa",NA,"Not trained yet"
+"264","Clavelina spp.",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Tunicata","Tunicata","Clavelina spp.","Not trained yet"
+"265","Erect flattened Rhodophyta",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Rhodophyta","Rhodophyta",NA,"Both"
+"266","Filamentous Rhodophyta",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Rhodophyta","Rhodophyta",NA,"Both"
+"267","Pentapora spp. / Schizotheca serratimargo",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Bryozoa","Bryozoa",NA,"Not trained yet"
+"268","Phallusia mammillata",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Tunicata","Tunicata",NA,"Both"
+"269","Tubulipora plumosa",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Bryozoa","Bryozoa",NA,"Not trained yet"
+"270","Plerasplysilla spinifera",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,NA,NA,NA,NA
+"271","Grey/White massive-encrusting Porifera",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Porifera","Porifera",NA,"Less resolution"
+"272","Pennaria disticha",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Hydrozoa","Cnidaria",NA,NA
+"273","Red encrusting Porifera",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Porifera","Porifera","Encrusting Porifera","Not trained yet"
+"274","Amphiroa spp.",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Rhodophyta","Rhodophyta",NA,"Taxonomic unit"
+"275","Borojevia cerebrum",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Porifera","Porifera",NA,"Not trained yet"
+"276","Eudendrium spp.",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Hydrozoa","Hydrozoa",NA,"Taxonomic unit"
+"277","Frondipora spp.",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Bryozoa","Bryozoa",NA,"Not trained yet"
+"278","Frondipora verrucosa",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Bryozoa","Bryozoa",NA,"Not trained yet"
+"279","Ircinia oros / Sarcotragus scalaris",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Porifera","Porifera","Irciniidae","Taxonomic unit"
+"280","Margaretta cereoides / Cellaria spp.",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Bryozoa","Bryozoa","Flustrina","Taxonomic unit"
+"281","Phallusia fumigata",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Tunicata","Tunicata",NA,"Not trained yet"
+"282","Pycnoclavella aurilucens/nana",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Tunicata","Tunicata","Pycnoclavella spp.","Not trained yet"
+"283","Pycnoclavella spp.",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Tunicata","Tunicata",NA,"Taxonomic unit"
+"284","Sarcotragus pipetta",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Porifera","Porifera","Irciniidae","Not trained yet"
+"285","Crella elegans",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Porifera","Porifera",NA,"Taxonomic unit"
+"286","Crisia spp.",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Bryozoa","Bryozoa",NA,"Taxonomic unit"
+"287","Erect cylindrical Rhodophyta",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Rhodophyta","Rhodophyta",NA,"Both"
+"288","Aplysina aerophoba",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Porifera","Porifera",NA,NA
+"289","Schizoretepora serratirmargo",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Bryozoa","Bryozoa",NA,"Not trained yet"
+"290","Dictyopteris spp.",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Phaeophyceae","Phaeophyceae",NA,"Not trained yet"
+"291","Hacelia attenuata",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Vagile fauna","Echinodermata",NA,"Not trained yet"
+"292","Mucilage",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Phaeophyceae","Not assigned",NA,"Not trained yet"
+"293","Oscarella lobularis",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Porifera","Porifera","Oscarella spp.","Not trained yet"
+"294","Acetabularia acetabulum",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Chlorophyta","Chlorophyta",NA,"Taxonomic unit"
+"295","Cladocora caespitosa",NA,0,0,0,0,0,0,NA,NA,0,0,NA,TRUE,"Hexacorallia","Cnidaria",NA,"Taxonomic unit"

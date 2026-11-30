@@ -1,0 +1,2368 @@
+---
+title: "Coverage Data analysis"
+author: "Claudia Campanini"
+date: '`r Sys.Date()`'
+output:
+  word_document:
+    toc: true
+  html_document:
+    toc: true
+    number_sections: true
+  pdf_document:
+    toc: true
+editor_options:
+  markdown:
+    wrap: 72
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = TRUE, tidy = "styler"
+)
+```
+
+# SETUP
+
+LOAD LIBRARIES
+
+Libraries for file management
+
+```{r, show = F}
+library(here)
+library(rio)
+library(readxl)   # to import excel data sets
+```
+
+Libraries for data wrangling
+
+```{r}
+library(tidyr)
+library(dplyr)
+library(magrittr)
+library(stringr) 
+library(tibble)
+library(purrr)
+```
+
+Libraries for plotting
+
+```{r}
+library(ggplot2)
+library(patchwork)
+library(rcartocolor)
+library(ggh4x)
+library(ggpubr)
+library(forcats)
+library(flextable)
+```
+
+Libraries for statistical analysis
+
+```{r, show = F}
+library(vegan)
+library(pairwiseAdonis)
+library(car) # for leveneTest
+library(betapart)
+```
+
+# QUADRAT DATA
+
+## IMPORT DATASHEETS FOR EACH SITE IN A SINGLE LIST OF LISTS
+
+```{r import coverage_extracted}
+coverage_extracted <- list.files(path = here("Data","1-Photoquadrats-Data-Annotations_w_summary"),
+             pattern = "*.xlsx",
+             full.names =T) %>%  
+  sapply(rio::import_list, #rio package needed
+         simplify = F, 
+         USE.NAMES = T) 
+
+
+names(coverage_extracted) = str_remove_all(names(coverage_extracted),
+                                           paste(c("C:/Users/claud/Documents/COMUNE/STUDIO_LAVORO/Data_analysis/Projects/PhD_functional_coralligenous/Data/1-Photoquadrats-Data-Annotations_w_summary/","_cov_data.xlsx"), 
+                                                 collapse = "|"))
+```
+
+```{r}
+cov_quad <- list()
+
+
+for (i in names(coverage_extracted)) {
+  cov_quad[[i]] <- coverage_extracted[[i]][["Coverage"]][, c(1:3, 5, 6, 9)]
+
+  cov_quad[[i]][, 1:5] <- lapply(cov_quad[[i]][, 1:5], factor)
+
+  cov_quad[[i]][, 6] <- as.numeric(cov_quad[[i]][, 6])
+}
+
+rm(i)
+```
+
+```{r}
+all_cover <- bind_rows(cov_quad)
+
+all_cover %<>%
+  rename(Site = Station) |>
+  mutate(Transect =  paste(Site, Transect)) |>
+  mutate(across(where(is.numeric), 
+                ~tidyr::replace_na(., 0)))
+
+str(all_cover)
+```
+
+**Number of quadrats**
+
+```{r}
+n_quadrats <- all_cover %>%
+  group_by(Zone, Site, Transect) %>%
+  summarise(
+    Number_quadrat_transect = n_distinct(Photo_ID),
+    .groups = "drop"
+  )
+
+n_quadrats
+```
+
+```{r}
+all_cover %<>%
+  filter(!Class %in% c(
+    "Dark", # Not assigned
+    "Unknown", # Not assigned
+    "Human", # Not relevant
+    "Human 2", # Not relevant
+    "Sampling gear", # Not relevant
+    "Crevice", # Non-living substrate
+    "Sediment", # Non-living substrate
+    "Faeces", # Non-living substrate
+    "Paramuricea clavata", # Structuring species
+    "Leptogorgia sarmentosa", # Structuring species
+    "Eunicella cavolini", # Structuring species
+    "Corallium rubrum", # Structuring species
+    "Eunicella singularis", # Structuring species
+    "Nudibranchia", # Vagile taxon
+    "Hacelia attenuata", # Vagile taxon
+    "Fish", # Vagile taxon
+    "Bonellidae", # Vagile taxon
+    "Gastropoda" # Vagile taxon
+  )) %>%
+  group_by(Zone, Site, Transect, Photo_ID) %>%
+  mutate(
+    total = sum(`Coverage (%)`),
+    `Coverage (%)` = 100 * `Coverage (%)` / total
+  ) %>%
+  ungroup() %>%
+  select(-total)
+```
+
+```{r}
+photo_sums <- all_cover %>%
+  group_by(Zone, Site, Transect, Photo_ID) %>%
+  summarise(
+    total_cover = sum(`Coverage (%)`, na.rm = TRUE),
+    .groups = "drop"
+  )
+
+summary(photo_sums$total_cover)
+```
+
+Aggregate class per photoquadrat
+
+```{r}
+cover_rescaled <- all_cover %>%
+  group_by(Zone, Site, Transect, Photo_ID, Class) %>%
+  summarise(
+    Cover = mean(`Coverage (%)`, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  group_by(Photo_ID) %>%
+  mutate(
+    Cover = Cover / sum(Cover) * 100
+  ) %>%
+  ungroup()
+
+cover_rescaled %>%
+  group_by(Photo_ID) %>%
+  summarise(total = sum(Cover))
+```
+
+```{r}
+str(cover_rescaled)
+```
+
+```{r export cover_quad_scaled, eval = F, echo = FALSE}
+write.csv(cover_rescaled,
+           file = here("Data","cover_quad_scaled.csv"),
+          row.names = F
+           )
+```
+
+## Rarefaction-by-area approach repeated many times
+
+Toscana : 10 quadrats × 0.04 = 0.40 m² Catalunya : 6 quadrats × 0.0625 =
+0.375 m² Liguria : 7 quadrats × 0.0588 = 0.412 m²
+
+Function for area-based rarefaction
+
+```{r}
+sample_equal_area <- function(dat){
+
+  quadrats_keep <- dat %>%
+    distinct(Zone, Site, Transect, Photo_ID) %>%
+    group_by(Zone, Site, Transect) %>%
+    group_modify(~{
+
+      zone <- as.character(.y$Zone)
+
+      if(zone == "Catalunya") {
+
+        slice_sample(.x, n = 6)
+
+      } else if(zone == "Liguria") {
+
+        slice_sample(.x, n = 7)
+
+      } else {
+
+        .x
+
+      }
+
+    }) %>%
+    ungroup()
+
+  dat %>%
+    semi_join(
+      quadrats_keep,
+      by = c("Zone", "Site", "Transect", "Photo_ID")
+    )
+}
+```
+
+Generate one rarified dataset to check
+
+```{r}
+set.seed(7)
+
+all_cover_rarefied <- sample_equal_area(all_cover)
+```
+
+```{r}
+n_quadrats <- all_cover_rarefied %>%
+  group_by(Zone, Site, Transect) %>%
+  summarise(
+    Number_quadrat_transect = n_distinct(Photo_ID),
+    .groups = "drop"
+  )
+
+n_quadrats
+```
+
+1000 iterations
+
+```{r}
+n_iter <- 1000
+
+rarefied_datasets <- replicate(
+  n_iter,
+  sample_equal_area(all_cover),
+  simplify = FALSE
+)
+```
+
+# COMMUNITY ANALYSIS
+
+Create the community matrix and metadata of the photoquadrats
+
+```{r}
+meta_quadrat <- all_cover |>
+  distinct(Zone, Site, Transect, Photo_ID) |>
+  mutate(Transect = paste(Site,Transect))
+
+comm_quadrat <- cover_rescaled |>
+  group_by(Photo_ID, Class) |>
+  summarise(Cover = sum(Cover), .groups = "drop") |>
+  pivot_wider(
+    names_from = Class,
+    values_from = Cover,
+    values_fill = 0
+  )
+```
+
+```{r export community matrix for primer, eval=F}
+write.csv(comm_quadrat_primer,
+           file = here("Data","community_matrix_primer.csv"),
+          row.names = TRUE
+           )
+```
+
+Create the community matrix and metadata of the sites
+
+```{r}
+comm_site <- cover_rescaled |>
+  group_by(Site, Class) |>
+  summarise(Cover = sum(Cover), .groups = "drop") |>
+  pivot_wider(
+    names_from = Class,
+    values_from = Cover,
+    values_fill = 0
+  ) 
+
+comm_site <- column_to_rownames(comm_site, var = "Site")
+comm_site$Site <- NULL
+```
+
+# PCoA with transects
+
+Create the community matrix and metadata of the transect
+
+```{r}
+meta_transect <- all_cover |>
+  distinct(Zone, Site, Transect) |>
+  mutate(Transect = paste(Site,Transect))
+
+comm_transect <- cover_rescaled |>
+  group_by(Site, Transect, Class) |>
+  summarise(Cover = sum(Cover), .groups = "drop") |>
+  pivot_wider(
+    names_from = Class,
+    values_from = Cover,
+    values_fill = 0
+  ) %>%
+  mutate(Transect = paste(Site, Transect))
+
+comm_transect <- column_to_rownames(comm_transect, var = "Transect")
+comm_transect$Site <- NULL
+```
+
+Compute distance with Bray-Curtis dissimilarity
+
+```{r}
+dist_comm_transect <- vegdist(comm_transect, "bray")
+```
+
+Compute the Principal Coordinates Analysis
+
+```{r}
+taxo_pcoa <- cmdscale(dist_comm_transect, 
+                eig= TRUE,
+                k = 4)
+str(taxo_pcoa)
+```
+
+Calculate percentage of variance explained by each axis
+
+```{r}
+var_explained <- round(100 * taxo_pcoa$eig / sum(taxo_pcoa$eig), 1)
+var_explained
+
+print(paste("Variance explained by PCoA1:",var_explained[1],"%", " ",
+            "Variance explained by PCoA2:",var_explained[2], "%"))
+```
+
+```{r}
+plot(var_explained,
+     type = "b",
+     xlab = "Axis",
+     ylab = "Proportion explained")
+```
+
+```{r}
+sum(taxo_pcoa$eig < 0)
+
+sum(abs(taxo_pcoa$eig [taxo_pcoa$eig  < 0])) / sum(abs(taxo_pcoa$eig ))
+
+eig <- taxo_pcoa$eig
+
+neg_prop <- sum(abs(eig[eig < 0])) /
+            sum(abs(eig))
+
+neg_prop
+
+min(eig); max(eig)
+```
+
+Evaluate ordination quality
+
+```{r}
+scores2 <- taxo_pcoa$points[,1:2]
+
+dist_2d <- dist(scores2)
+
+cor(as.vector(dist_comm_transect),
+    as.vector(dist_2d))
+```
+
+## PCoA plot
+
+```{r}
+scores <- as.data.frame(taxo_pcoa$points)
+
+scores$Transect <- rownames(scores)
+
+site_order <- c(
+  "El Gat",
+  "Pota de Llop",
+  "Punta secca",
+  "Cala dei santi",
+  "Punta del faro",
+  "Gallinara"
+)
+
+scores %<>%
+  rename(PCoA1 = "V1",
+         PCoA2 = "V2") %>%
+  mutate(Site = str_remove(Transect, " [0-9]+$")) %>%
+  mutate(
+    Transect = case_when(
+      str_detect(Transect, "^El Gat") ~ str_replace(Transect, "^El Gat", "EG"),
+      str_detect(Transect, "^Pota de Llop") ~ str_replace(Transect, "^Pota de Llop", "PL"),
+      str_detect(Transect, "^Punta secca") ~ str_replace(Transect, "^Punta secca", "PS"),
+      str_detect(Transect, "^Cala dei santi") ~ str_replace(Transect, "^Cala dei santi", "CS"),
+      str_detect(Transect, "^Punta del faro") ~ str_replace(Transect, "^Punta del faro", "PF"),
+      str_detect(Transect, "^Gallinara") ~ str_replace(Transect, "^Gallinara", "GA"),
+      TRUE ~ Transect
+    ),
+    Transect = str_replace_all(Transect, " ", "")
+  ) %>%
+  mutate(Site = ordered(Site, levels = site_order)) %>%
+  arrange(Site)
+```
+
+PCoA plot with convex hulls
+
+```{r}
+hulls <- scores %>%
+  group_by(Site) %>%
+  slice(chull(PCoA1, PCoA2))
+
+carto_pal_12_prism <- carto_pal(12, "Prism")
+
+site_cols <- carto_pal_12_prism[c(2, 3, 1, 9, 6, 7)] # palette using
+
+ggplot(scores,
+       aes(x = PCoA1,
+           y = PCoA2)) +
+
+  geom_polygon(
+    data = hulls,
+    aes(fill = Site,
+        group = Site),
+    alpha = 0.2,
+    colour = NA
+  ) +
+
+  geom_point(
+    aes(colour = Site),
+    size = 2
+  ) +
+
+  geom_text(
+    aes(label = Transect,
+        colour = Site),
+    nudge_y = 0.01,
+    fontface = "bold",
+    show.legend = FALSE
+  ) +
+
+  scale_colour_manual(values = site_cols) +
+  scale_fill_manual(values = site_cols) +
+
+  theme_bw() +
+  theme(
+    legend.position = "bottom",
+    panel.grid = element_blank()
+  ) +
+
+  labs(
+    colour = "Site",
+    fill = "Site",
+    x = paste0(
+      "PCoA1 (",
+      var_explained[1],
+      "%)"
+    ),
+    y = paste0(
+      "\nPCoA2 (",
+      var_explained[2],
+      "%)"
+    )
+  )
+```
+
+PCoA with centroids per site
+
+```{r}
+centroids <- scores %>%
+  group_by(Site) %>%
+  summarise(
+    PCoA1 = mean(PCoA1),
+    PCoA2 = mean(PCoA2)
+  )
+```
+
+```{r}
+pcoa_transect_centroids <- ggplot(scores,
+       aes(x = PCoA1,
+           y = PCoA2)) +
+
+  geom_polygon(
+    data = hulls,
+    aes(fill = Site,
+        group = Site),
+    alpha = 0.2,
+    colour = NA
+  ) +
+
+  geom_point(
+    aes(colour = Site),
+    size = 2
+  ) +
+  
+
+  geom_text(
+    aes(label = Transect,
+        colour = Site),
+    nudge_y = 0.01,
+    fontface = "bold",
+    show.legend = FALSE
+  ) +
+  
+  geom_point(
+  data = centroids,
+  aes(PCoA1, PCoA2, fill = Site),
+  shape = 21,
+  size = 2.5,
+  colour = "black",
+  stroke = 1
+) +
+  
+  scale_colour_manual(values = site_cols) +
+  scale_fill_manual(values = site_cols) +
+
+  theme_bw() +
+  theme(
+    legend.position = "bottom",
+    panel.grid = element_blank()
+  ) +
+
+  labs(
+    colour = "Site",
+    fill = "Site",
+    x = paste0(
+      "PCoA1 (",
+      var_explained[1],
+      "%)"
+    ),
+    y = paste0(
+      "\nPCoA2 (",
+      var_explained[2],
+      "%)")
+  )
+
+pcoa_transect_centroids
+```
+
+```{r, eval = F}
+ggsave(pcoa_transect_centroids,
+       filename = "pcoa_transect_centroids.png",
+       path = here("Output-Figures"),
+       dpi = 300, width = 8, height = 6)
+```
+
+# Alpha diversity
+
+## Alpha diversity indices
+
+```{r}
+str(comm_site)
+
+richness_site <- specnumber(comm_site)                 # number of species present
+shannon_site  <- diversity(comm_site, index = "shannon")
+simpson_site  <- diversity(comm_site, index = "simpson")
+evenness_site <- shannon_site/log(richness_site)
+
+
+tax_indices <- 
+  as.data.frame(cbind(Site = rownames(comm_site),
+                                   richness = richness_site, 
+                                   Shannon = round(shannon_site, 2), 
+                                   Simpson = round(simpson_site,2),
+                                   Pielou = round(evenness_site,2)
+                             )) %>%
+      mutate(across(c(richness,
+             Shannon, 
+             Simpson, 
+             Pielou),
+           as.numeric)
+           )
+
+tax_indices
+
+site_order <- c(
+  "El Gat",
+  "Pota de Llop",
+  "Punta secca",
+  "Cala dei santi",
+  "Punta del faro",
+  "Gallinara"
+)
+
+tax_indices %<>%
+  mutate(Site = factor(Site, levels = site_order))
+
+str(tax_indices)
+```
+
+
+```{r}
+index_order <- c(
+  "Richness",
+  "Shannon",
+  "Simpson",
+  "Pielou"
+)
+
+tax_indices %<>%
+  rename(Richness = richness,
+         `Shannon diversity` = Shannon,
+         `Simpson dominance` = Simpson,
+         `Pielou's evenness` = Pielou)
+```
+
+```{r}
+# Convert to publication-style format
+tax_long <- tax_indices %>%
+  pivot_longer(
+    cols = c(Richness, `Shannon diversity`, 
+             `Simpson dominance`, `Pielou's evenness` ),
+    names_to = "Index",
+    values_to = "Value"
+    )
+```
+
+```{r, eval = F}
+# One PNG per site
+
+site_abbr <- c(
+  "Cala dei santi" = "CS",
+  "El Gat" = "EG",
+  "Gallinara" = "GA",
+  "Pota de Llop" = "PL",
+  "Punta del faro" = "PF",
+  "Punta secca" = "PS"
+)
+
+tax_long %>%
+  split(.$Site) %>%
+  iwalk(~{
+
+    site_name <- .y
+    site_code <- site_abbr[[site_name]]
+
+    ft <- .x %>%
+      select(Index, Value) %>%
+      flextable() %>%
+      theme_booktabs() %>%
+      autofit()
+
+    save_as_image(
+      ft,
+      path = here(
+        "Output-Figures",
+        site_code,
+        paste0(site_code, "_diversity_indices.png")
+      )
+    )
+  })
+```
+
+
+
+```{r}
+str()
+broom::tidy(tax_indices) %>%
+  filter(Site == "Cala dei santi") %>%
+  flextable() %>%
+  autofit()
+```
+
+
+
+
+# Beta diversity
+
+## Presence-absence
+
+Convert to P/A data
+
+```{r}
+comm_pa <- decostand(comm_site, method = "pa")
+```
+
+Incidence-based pair-wise dissimilarities
+
+```{r}
+beta_pair <- beta.pair(
+  comm_pa,
+  index.family = "sorensen"
+)
+```
+
+```{r}
+print("Turnover:")
+beta_pair$beta.sim  # turnover
+print("Nestedness:")
+beta_pair$beta.sne  # nestedness
+print("Total beta diversity:")
+beta_pair$beta.sor  # total beta diversity
+```
+
+Multiple-site partitioning
+
+```{r}
+beta_multi <- beta.multi(
+  comm_pa,
+  index.family = "sorensen"
+)
+
+beta_multi
+```
+
+```{r}
+print(paste("Beta diversity due to turnover:", 
+            round(beta_multi$beta.SIM / beta_multi$beta.SOR*100, 2),
+            "%"))
+
+print(paste("Beta diversity due to nestedness:", 
+      round(1- (beta_multi$beta.SIM / beta_multi$beta.SOR), 2), 
+      "%"))
+```
+
+## Weighted for abundance
+
+Core calculations of betapart for abundance-based dissimilarity measures
+
+```{r}
+core <- betapart.core.abund(comm_site)
+```
+
+```{r}
+beta_abund <- beta.multi.abund(core, index.family = "bray")
+beta_abund
+```
+
+# STATISTICAL ANALYSIS
+
+## Test taxonomic community composition with PERMANOVA routine
+
+```{r}
+comm <- comm %>%
+tibble::column_to_rownames("Photo_ID")
+
+all(meta$Photo_ID == rownames(comm))
+```
+
+```{r}
+library(vegan)
+set.seed(7)
+adonis2(
+  comm ~ Site + Transect,
+  data = meta,
+  method = "bray",
+  permutations = 999
+)
+```
+
+```{r}
+broom::tidy(permanova_CB) %>%
+  mutate(across(where(is.numeric), ~ round(., 3))) %>%
+  flextable() %>%
+  autofit()
+```
+
+```{r}
+library(permute)
+
+perm <- how(nperm = 9999)
+setBlocks(perm) <- meta$Transect
+
+adonis2(
+  comm ~ Site + Transect,
+  data = meta,
+  method = "bray",
+  permutations = perm
+)
+```
+
+```{r}
+bc <- vegdist(Y, method = "bray")
+
+disp <- betadisper(bc, meta$Site)
+permutest(disp, permutations = 9999)
+```
+
+```{r}
+plot(disp, hull = F, ellipse = TRUE)
+boxplot(disp)
+```
+
+```{r}
+disp$distances
+```
+
+```{r}
+library(pairwiseAdonis)
+
+pairwise.adonis2(
+  Y ~ Site,
+  data = meta,
+  perm = 9999,
+  method = "bray"
+)
+```
+
+# PERMANOVA MANUAL
+
+Step 1: Test "Transect within Site" (Correctly uses Plot Residuals)
+
+To test if transects within a site differ from each other, you restrict
+permutations so that plots are only shuffled within the same Transect
+(or within the same Site if transects are the exchangeable units)
+
+```{r}
+perm_transect <- how(
+  blocks = meta$Transect, # Assuming unique IDs for each transect (e.g., Site1_T1)
+  nperm = 999
+)
+
+# Run PERMANOVA
+# Site must come first in a Type-I sequential formula
+test_transect <- adonis2(
+  comm[,-1] ~ Site / Transect, 
+  data = meta, 
+  method = "bray", 
+  permutations = perm_transect,
+  by = "terms" # Strictly evaluates Site first, then Transect within Site
+)
+
+permanova_transect
+
+broom::tidy(permanova_transect) %>%
+  mutate(across(where(is.numeric), ~ round(., 3))) %>%
+  flextable::flextable() %>%
+  flextable::autofit()
+```
+
+# DATA PREPARATION
+
+IMPORT DATASHEETS FOR EACH SITE IN A SINGLE LIST OF LISTS
+
+```{r import coverage_extracted}
+coverage_extracted <- list.files(path = here("Data","1-Photoquadrats-Data-Annotations_w_summary"),
+             pattern = "*.xlsx",
+             full.names =T) %>%  
+  sapply(rio::import_list, # rio package needed
+         simplify = F, 
+         USE.NAMES = T) 
+
+
+names(coverage_extracted) = str_remove_all(names(coverage_extracted),
+                                           paste(c("C:/Users/claud/Documents/COMUNE/STUDIO_LAVORO/Data_analysis/Projects/PhD_functional_coralligenous/Data/1-Photoquadrats-Data-Annotations_w_summary/","_cov_data.xlsx"), 
+                                                 collapse = "|"))
+```
+
+# Create a data frame with mean coverage per taxonomic unit per transect
+
+```{r}
+avg_cov_transect <- list()
+for (i in names(coverage_extracted)) {
+  avg_cov_transect[[i]] <- as.data.frame(cbind(coverage_extracted[[i]][["Summary_by_class"]]$Class,
+                             coverage_extracted[[i]][["Summary_by_class"]]$`Mean Coverage (%)`))
+  names(avg_cov_transect[[i]]) <- c("Label","Mean_cov_perc")
+  avg_cov_transect[[i]][[1]] <- as.factor(avg_cov_transect[[i]][[1]])
+  avg_cov_transect[[i]][[2]] <- as.numeric(avg_cov_transect[[i]][[2]])
+}
+rm(i)
+```
+
+```{r}
+merged_avg_cov_transect <- avg_cov_transect %>%
+  purrr::imap(~ rename(.x, !!.y := Mean_cov_perc)) %>%   # rename coverage column to transect name
+  purrr::reduce(full_join, by = "Label") %>%    # merge all transects
+  mutate(across(where(is.numeric), ~tidyr::replace_na(., 0)))
+```
+
+Import labels_group with taxonomic information
+
+```{r import labels_group with taxonomic information}
+labels_groups <-read_excel(here("Data","Labels_groups.xlsx"))
+str(labels_groups)
+```
+
+```{r}
+merged_avg_cov_transect %<>%
+  mutate(Label = case_when(
+    Label == "Crambe crambe/Spirastrella cunctratrix" ~ 
+      "Crambe crambe/Spirastrella cunctatrix",
+    Label == "Red turf" ~ "Red turf algae",
+                          T ~ Label)
+         )
+```
+
+```{r}
+setdiff(unique(merged_avg_cov_transect$Label), unique(labels_groups$Label))
+```
+
+```{r}
+setdiff(unique(merged_avg_cov_transect$Label), unique(labels_groups$Label))
+```
+
+NEW ITEMS / LABELS WITH RESPECT TO AI
+
+```{r}
+setdiff(unique(labels_groups$Label), unique(merged_avg_cov_transect$Label))
+```
+
+```{r}
+grouped_merged_avg_cov_transect <- 
+  left_join(merged_avg_cov_transect, labels_groups, by = 'Label') %>% 
+  mutate(across(where(is.numeric), ~tidyr::replace_na(., 0)))
+```
+
+Eliminate sampling gears, dark areas, and humans
+
+```{r}
+grouped_merged_avg_cov_transect %<>%
+  filter(`Group name` != "Not applicable")
+
+
+str(grouped_merged_avg_cov_transect)
+```
+
+Export community matrix
+
+```{r export community matrix, eval=F}
+write.csv(grouped_merged_avg_cov_transect[,-c(20:23)],
+           file = here("Data","community_matrix.csv"),
+          row.names = TRUE
+           )
+```
+
+# TAXONOMIC ANALYSIS
+
+## Benthic macrocategories
+
+Lump into macrocategories
+
+```{r}
+macrocategories <- grouped_merged_avg_cov_transect %>%
+  mutate(
+    `Group name` = if_else(
+      `Group name` %in% c(
+        "Crevice",
+        "Non-identifiable / Mixture Complex",
+        "Non-living substrate",
+        "Algal turf"
+      ),
+      `Group name`,
+      "Structured community"
+    )
+  )
+```
+
+Recalculate relative cover in %
+
+```{r}
+macrocategories %<>%
+  group_by(`Group name`) %>%
+  summarise(
+    across(where(is.numeric), ~ sum(.x, na.rm = TRUE)),
+    .groups = "drop"
+  ) %>%
+  mutate(
+    across(
+      -`Group name`,
+      ~ .x / sum(.x) * 100
+    )
+  )
+```
+
+```{r}
+macrocategories_long <- macrocategories %>%
+  pivot_longer(
+    cols = -`Group name`,
+    names_to = "Transect",
+    values_to = "Coverage"
+  )
+```
+
+Add site and area columns
+
+```{r}
+macrocategories_long %<>%
+  mutate(Site = str_sub(Transect, end=-2))
+
+macrocategories_long %<>%
+  mutate(Abbr = case_when(Site == 'ElGat' ~ "EG",
+                          Site == "PotadeLlop" ~ "PL",
+                          Site == 'PuntaSecca' ~ "PS",
+                          Site == 'CalaDeiSanti' ~ "CS",
+                          Site == 'PuntaDelFaro' ~ "PF",
+                          Site == 'Gallinara' ~ "GA")
+  )
+
+macrocategories_long %<>%
+  mutate(Area = case_when(Abbr == 'EG' | Abbr == "PL" ~ "Catalunya",
+                          Abbr == 'PS'| Abbr == "CS" ~ "Toscana",
+                          Abbr == 'PF'| Abbr == "GA"  ~ "Liguria")
+  )
+
+macrocategories_long %<>%
+  mutate(TransectN = str_sub(Transect, -1))
+```
+
+Single stacked bar plot with relative coverage by benthic macrotegories
+of each site
+
+```{r}
+carto_pal_12_prism <- carto_pal(12, "Prism")
+
+site_cols <- carto_pal_12_prism[c(2, 3, 1, 9, 6, 7)] # palette using
+
+levels(macrocategories_long$`Group name`)
+
+macrocategories_cols <- c(
+  "Algal turf"    = "#59A14FFF",
+  "Crevice" = "grey16",
+  "Non-identifiable / Mixture Complex"    = "cadetblue",
+  "Non-living substrate"  = "grey55",
+  "Structured community"  = "tomato2"
+)
+
+sites <- unique(macrocategories_long$Site)
+
+# Order groups by total coverage, from highest to lowest
+macrocategories_long <- macrocategories_long %>%
+  mutate(
+    `Group name` = fct_reorder(
+      `Group name`,
+      Coverage,
+      .fun = sum,
+      .desc = TRUE
+    )
+  )
+
+macrocategories_site_plots <- lapply(sites, function(site_i){
+
+  ggplot(
+    subset(macrocategories_long, Site == site_i),
+    aes(
+      x = TransectN,
+      y = Coverage,
+      fill = `Group name`
+    )
+  ) +
+    geom_col(alpha = 0.8) +
+
+    scale_fill_manual(values = macrocategories_cols) +
+
+    labs(
+      title = site_i,
+      x = "Transect",
+      y = "Relative coverage (%)",
+      fill = "Benthic macrocategory"
+    ) +
+
+    theme_bw() +
+
+    theme(
+      plot.title = element_text(
+        face = "bold",
+        size = 20,
+        hjust = 0.5
+      ),
+      legend.position = "bottom"
+    )
+
+})
+
+names(macrocategories_site_plots) <- sites
+macrocategories_site_plots
+```
+
+```{r}
+site_abbr <- c(
+  "CalaDeiSanti" = "CS",
+  "ElGat" = "EG",
+  "Gallinara" = "GA",
+  "PotadeLlop" = "PL",
+  "PuntaDelFaro" = "PF",
+  "PuntaSecca" = "PS"
+)
+
+iwalk(macrocategories_site_plots, function(plot, site_name){
+
+  ggsave(
+    filename = here(
+      "Output-Figures",
+      site_abbr[[site_name]],
+      paste0(gsub(" ", "_", site_name), "_macrocategories.png")
+    ),
+    plot = plot,
+    width = 8,
+    height = 6,
+    dpi = 300
+  )
+
+})
+```
+
+Stacked bar plot with relative coverage by benthic macrotegories for
+across site comparisons
+
+```{r}
+carto_pal_12_prism <- carto_pal(12, "Prism")
+
+site_cols <- carto_pal_12_prism[c(2, 3, 1, 9, 6, 7)] # palette using
+
+levels(macrocategories_long$`Group name`)
+
+macrocategories_cols <- c(
+  "Algal turf"    = "#59A14FFF",
+  "Crevice" = "grey16",
+  "Non-identifiable / Mixture Complex"    = "cadetblue",
+  "Non-living substrate"  = "grey55",
+  "Structured community"  = "tomato2"
+)
+
+# Order groups by total coverage, from highest to lowest
+macrocategories_long <- macrocategories_long %>%
+  mutate(
+    `Group name` = fct_reorder(
+      `Group name`,
+      Coverage,
+      .fun = sum,
+      .desc = TRUE
+    )
+  )
+
+macrocategories_site_stacked <- ggplot(
+  macrocategories_long,
+  aes(
+    x = TransectN,
+    y = Coverage,
+    fill = `Group name`
+  )
+) +
+  geom_col(alpha = 0.8) +
+  facet_wrap2(
+    ~ Site,
+    nrow = 1,
+    strip = strip_themed(
+      background_x = elem_list_rect(fill = "white"),
+      text_x = elem_list_text(
+        colour = "black",
+        face = rep("bold", length(site_cols)),
+        size = rep(20, length(site_cols))
+      )
+    )
+  ) +
+  scale_fill_manual(values = macrocategories_cols)+
+  labs(
+    x = "Transect",
+    y = "Relative coverage (%)",
+    fill = "Benthic macrocategory"
+  ) +
+  theme_bw() +
+  theme(
+    legend.position = "bottom"
+  )
+
+macrocategories_site_stacked
+```
+
+```{r Export plot, eval = F}
+ggsave(macrocategories_site_stacked,
+       filename = "macrocategories_stacked.png",
+       path = here("Output-Figures"),
+       dpi = 300, width = 12, height = 10)
+```
+
+## Structured community
+
+```{r}
+structured_community <- grouped_merged_avg_cov_transect %>%
+  filter(!Label %in% c(
+    "Dark", # Not assigned
+    "Unknown", # Not assigned
+    "Non-identifiable / Mixture Complex",
+    "Human", # Not relevant
+    "Human 2", # Not relevant
+    "Sampling gear", # Not relevant
+    "Crevice", # Non-living substrate
+    "Sediment", # Non-living substrate
+    "Faeces", # Non-living substrate
+    "Paramuricea clavata", # Structuring species
+    "Leptogorgia sarmentosa", # Structuring species
+    "Eunicella cavolini", # Structuring species
+    "Corallium rubrum", # Structuring species
+    "Eunicella singularis", # Structuring species
+    "Nudibranchia", # Vagile taxon
+    "Hacelia attenuata", # Vagile taxon
+    "Fish", # Vagile taxon
+    "Bonellidae", # Vagile taxon
+    "Gastropoda", # Vagile taxon
+    "Green turf algae", # Algal turf
+    "Brown turf algae", # Vagile taxon
+    "Red turf algae", # Algal turf
+    "Algal turf"# Algal turf
+  )) 
+```
+
+Recalculate relative cover in %
+
+```{r}
+structured_community <- structured_community %>%
+  group_by(`Group name`) %>%
+  summarise(
+    across(where(is.numeric), ~ sum(.x, na.rm = TRUE)),
+    .groups = "drop"
+  ) %>%
+  mutate(
+    across(
+      -`Group name`,
+      ~ .x / sum(.x) * 100
+    )
+  )
+```
+
+```{r}
+structured_community_long <- structured_community %>%
+  pivot_longer(
+    cols = -`Group name`,
+    names_to = "Transect",
+    values_to = "Coverage"
+  )
+```
+
+Add site and area columns
+
+```{r}
+structured_community_long %<>%
+  mutate(Site = str_sub(Transect, end=-2))
+
+structured_community_long %<>%
+  mutate(Abbr = case_when(Site == 'ElGat' ~ "EG",
+                          Site == "PotadeLlop" ~ "PL",
+                          Site == 'PuntaSecca' ~ "PS",
+                          Site == 'CalaDeiSanti' ~ "CS",
+                          Site == 'PuntaDelFaro' ~ "PF",
+                          Site == 'Gallinara' ~ "GA")
+  )
+
+structured_community_long %<>%
+  mutate(Area = case_when(Abbr == 'EG' | Abbr == "PL" ~ "Catalunya",
+                          Abbr == 'PS'| Abbr == "CS" ~ "Toscana",
+                          Abbr == 'PF'| Abbr == "GA"  ~ "Liguria")
+  )
+
+structured_community_long %<>%
+  mutate(TransectN = str_sub(Transect, -1))
+
+structured_community_long %<>%
+  mutate(Site = case_when(Site == "CalaDeiSanti" ~ "Cala dei santi",
+                          Site == "ElGat" ~ "El Gat",
+                          Site == "PuntaSecca"  ~ "Punta secca",
+                          Site == "PotadeLlop"  ~ "Pota de Llop",
+                          Site == "PuntaDelFaro"  ~ "Punta del faro",
+                          T ~ Site)
+         )
+
+structured_community_long$Site <- 
+  ordered(structured_community_long$Site,
+          levels = c("El Gat","Pota de Llop",
+                     "Punta secca", "Cala dei santi",
+                     "Punta del faro", "Gallinara")
+          )
+```
+### Heatmap per site 
+
+```{r}
+taxo_heat <- structured_community_long %>%
+  group_by(Site, `Group name`) %>%
+  summarise(
+    Coverage = mean(Coverage),
+    .groups = "drop"
+  ) %>%
+  mutate(
+    `Group name` = forcats::fct_reorder(
+      `Group name`,
+      Coverage,
+      .fun = sum,
+      .desc = TRUE
+    ),
+    Coverage_class = cut(
+      Coverage,
+      breaks = c(
+        -Inf,
+        1,
+        5,
+        25,
+        50
+      ),
+      labels = c(
+        "<1%",
+        "1-5%",
+        "5-25%",
+        "25-50%"
+      ),
+      right = FALSE
+    )
+  )
+
+coverage_cols <- c(
+  "<1%"     = "#D9F0A3",
+  "1-5%"    = "#ADDD8E",
+  "5-25%"   = "#78C679",
+  "25-50%"  = "#41AB5D"
+)
+
+taxo_heatmap <- ggplot(
+  taxo_heat,
+  aes(
+    x = Site,
+    y = `Group name`,
+    fill = Coverage_class
+  )
+) +
+  geom_tile(
+    colour = "white",
+    linewidth = 0.5
+  ) +
+  scale_fill_manual(
+    values = coverage_cols,
+    drop = FALSE,
+    name = "Coverage (%)"
+  ) +
+  theme_bw() +
+  theme(
+    panel.grid = element_blank(),
+    axis.title = element_blank(),
+    axis.text.x = element_text(
+      angle = 45,
+      hjust = 1
+    ),
+    legend.position = "right"
+  )
+
+taxo_heatmap
+```
+
+```{r, eval = F}
+ggsave(taxo_heatmap,
+       filename = "taxo_heatmap.png",
+       path = here("Output-Figures"),
+       dpi = 300, width = 8.5, height = 6)
+```
+
+```{r}
+taxo_groups_cols <- c(
+  "Bryozoa"    = "#FFBE7DFF",
+  "Chlorophyta"    = "#8CD17DFF",
+  "Hexacorallia"  = "#F28E2BFF",
+  "Hydrozoa"  = "#86BCB6FF",
+  "Octocorallia"      = "#E15759FF",
+  "Phaeophyceae"   = "#B6992DFF",
+  "Polychaeta" ="#9D7660FF", 
+  "Porifera"= "#F1CE63FF",
+  "Rhodophyta" = "#D37295FF", 
+  "Tunicata" = "#499894FF",
+  "Annelida" = "#BAB0ACFF"
+)
+
+taxo_heat <- structured_community_long %>%
+  group_by(Site, `Group name`) %>%
+  summarise(
+    Coverage = mean(Coverage),
+    .groups = "drop"
+  ) %>%
+  mutate(
+    `Group name` = forcats::fct_reorder(
+      `Group name`,
+      Coverage,
+      .fun = sum,
+      .desc = TRUE
+    ),
+    Coverage_class = cut(
+      Coverage,
+      breaks = c(0, 1, 5, 25, 50),
+      labels = c(
+        "<1%",
+        "1-5%",
+        "5-25%",
+        "25-50%"
+      ),
+      right = FALSE
+    )
+  )
+
+library(colorspace)
+
+coverage_levels <- c(
+  "<1%",
+  "1-5%",
+  "5-25%",
+  "25-50%"
+)
+
+taxo_heat <- taxo_heat %>%
+  rowwise() %>%
+  mutate(
+    fill_col = {
+
+      base_col <- taxo_groups_cols[`Group name`]
+
+      grad <- colorRampPalette(
+        c("white", base_col)
+      )(4)
+
+      grad[
+        match(Coverage_class, coverage_levels)
+      ]
+
+    }
+  ) %>%
+  ungroup()
+
+ggplot(
+  taxo_heat,
+  aes(
+    x = Site,
+    y = `Group name`,
+    fill = fill_col
+  )
+) +
+  geom_tile(
+    colour = "white",
+    linewidth = 0.5
+  ) +
+  scale_fill_identity() +
+  theme_bw() +
+  theme(
+    panel.grid = element_blank(),
+    axis.title = element_blank(),
+    axis.text.x = element_text(
+      angle = 45,
+      hjust = 1
+    )
+  )
+```
+
+
+
+### Stacked bar plot with relative coverage of the structured community for site comparisons per site
+
+```{r}
+make_taxo_group_plot <- function(site_name){
+
+  ggplot(
+    subset(
+      structured_community_long,
+      Site == site_name
+    ),
+    aes(
+      x = TransectN,
+      y = Coverage,
+      fill = `Group name`
+    )
+  ) +
+    geom_col() +
+
+    scale_fill_manual(
+      values = taxo_groups_cols
+    ) +
+
+    labs(
+      title = site_name,
+      x = "Transect",
+      y = "Relative coverage (%)",
+      fill = "Taxonomic group"
+    ) +
+
+    theme_bw() +
+
+    theme(
+      plot.title = element_text(
+        face = "bold",
+        size = 20,
+        hjust = 0.5
+      ),
+      axis.text = element_text(size = 16),
+      axis.title = element_text(size = 18),
+      legend.text = element_text(size = 16),
+      legend.title = element_text(size = 20),
+      legend.position = "right"
+    ) +
+
+    guides(
+      fill = guide_legend(
+        title = "Taxonomic group"
+      )
+    )
+}
+```
+
+```{r}
+sites <- unique(as.character(structured_community_long$Site))
+
+taxo_group_site_plots <- lapply(
+  sites,
+  make_taxo_group_plot
+)
+
+site_abbr <- c("CS", "EG", "GA", "PL", "PF", "PS")
+
+names(taxo_group_site_plots) <- site_abbr
+
+taxo_group_site_plots
+sites
+```
+
+```{r, eval = F}
+site_abbr <- c(
+  "Cala dei santi" = "CS",
+  "El Gat" = "EG",
+  "Gallinara" = "GA",
+  "Pota de Llop" = "PL",
+  "Punta del faro" = "PF",
+  "Punta secca" = "PS"
+)
+
+names(taxo_group_site_plots)
+
+iwalk(taxo_group_site_plots, function(plot, site_name){
+
+  ggsave(
+    filename = here(
+      "Output-Figures",
+      site_name,
+      paste0(site_name,"_cover_phylum_stacked.png")),
+    plot = plot,
+    width = 8,
+    height = 6,
+    dpi = 300
+  )
+
+})
+```
+### Stacked bar plot with relative coverage of the structured community for site comparisons
+
+```{r}
+ggplot(
+  structured_community_long,
+  aes(
+    x = TransectN,
+    y = Coverage,
+    fill = `Group name`
+  )
+) +
+  geom_col() +
+  ggh4x::facet_nested(
+    ~ Area + Site,
+    scales = "free_x",
+    space = "free_x"
+  ) +
+  labs(
+    x = "Transect",
+    y = "Relative coverage (%)",
+    fill = "Group"
+  ) +
+  paletteer:: scale_fill_paletteer_d("ggthemes::Tableau_20")+
+  theme_bw()
+```
+
+```{r}
+unique(structured_community_long$`Group name`)
+
+unique(structured_community_long$`Group name`)
+
+c("#4E79A7FF", "#A0CBE8FF", "#F28E2BFF", "#FFBE7DFF", "#59A14FFF", "#8CD17DFF", "#B6992DFF", "#F1CE63FF", "#499894FF", "#86BCB6FF", "#E15759FF", "#FF9D9AFF", "#79706EFF", "#BAB0ACFF", "#D37295FF", "#FABFD2FF", "#B07AA1FF", "#D4A6C8FF", "#9D7660FF", "#D7B5A6FF")
+
+taxo_groups_cols <- c(
+  "Bryozoa"    = "#FFBE7DFF",
+  "Chlorophyta"    = "#8CD17DFF",
+  "Hexacorallia"  = "#F28E2BFF",
+  "Hydrozoa"  = "#86BCB6FF",
+  "Octocorallia"      = "#E15759FF",
+  "Phaeophyceae"   = "#B6992DFF",
+  "Polychaeta" ="#9D7660FF", 
+  "Porifera"= "#F1CE63FF",
+  "Rhodophyta" = "#D37295FF", 
+  "Tunicata" = "#499894FF",
+  "Annelida" = "#BAB0ACFF"
+)
+
+taxo_group_barplot <- ggplot(
+  structured_community_long,
+  aes(
+    x = TransectN,
+    y = Coverage,
+    fill = `Group name`
+  )
+) +
+  geom_col() +
+  facet_wrap2(
+    ~ Site,
+    nrow = 1,
+              strip = strip_themed(
+      background_x = elem_list_rect(fill = "white"),
+      text_x = elem_list_text(
+        colour = "black",
+        face = rep("bold", length(site_cols),),
+        size = rep(20, length(site_cols),)
+        )
+      )
+  ) +
+  scale_fill_manual(values= taxo_groups_cols) + 
+  theme_bw()+
+  theme(
+    axis.text = element_text(size = 16),
+    axis.title = element_text(size = 18),
+    legend.text = element_text(size = 16),
+    legend.title = element_text(size = 20),
+    legend.position = "bottom"
+  ) +
+  xlab("Transect") +
+  ylab("Relative coverage (%)") +
+  guides(
+    fill = guide_legend(
+      title = "Taxonomic group"
+    )
+  ) 
+taxo_group_barplot
+```
+
+```{r, eval = F}
+ggsave(taxo_group_barplot,
+       filename = "taxo_group_barplot.png",
+       path = here("Output-Figures"),
+       dpi = 300, width = 12.5, height = 10)
+```
+
+# Area-sensitive indices
+
+## Rarefaction-by-area approach repeated many times
+
+Toscana : 10 quadrats × 0.04 = 0.40 m² Catalunya : 6 quadrats × 0.0625 =
+0.375 m² Liguria : 7 quadrats × 0.0588 = 0.412 m²
+
+Function for area-based rarefaction
+
+```{r}
+sample_equal_area <- function(dat){
+
+  quadrats_keep <- dat %>%
+    distinct(Zone, Site, Transect, Photo_ID) %>%
+    group_by(Zone, Site, Transect) %>%
+    group_modify(~{
+
+      zone <- as.character(.y$Zone)
+
+      if(zone == "Catalunya") {
+
+        slice_sample(.x, n = 6)
+
+      } else if(zone == "Liguria") {
+
+        slice_sample(.x, n = 7)
+
+      } else {
+
+        .x
+
+      }
+
+    }) %>%
+    ungroup()
+
+  dat %>%
+    semi_join(
+      quadrats_keep,
+      by = c("Zone", "Site", "Transect", "Photo_ID")
+    )
+}
+```
+
+Generate one rarified dataset to check
+
+```{r}
+set.seed(7)
+
+all_cover_rarefied <- sample_equal_area(all_cover)
+```
+
+```{r}
+n_quadrats <- all_cover_rarefied %>%
+  group_by(Zone, Site, Transect) %>%
+  summarise(
+    Number_quadrat_transect = n_distinct(Photo_ID),
+    .groups = "drop"
+  )
+
+n_quadrats
+```
+
+1000 iterations
+
+```{r}
+n_iter <- 1000
+
+rarefied_datasets <- replicate(
+  n_iter,
+  sample_equal_area(all_cover),
+  simplify = FALSE
+)
+```
+
+Generate a function to calculate alpha diversity indices per site
+
+```{r}
+alpha_fun <- function(dat){
+
+  comm_site <- dat %>%
+    group_by(Site, Class) %>%
+    summarise(
+      Cover = sum(`Coverage (%)`),
+      .groups = "drop"
+    ) %>%
+    pivot_wider(
+      names_from = Class,
+      values_from = Cover,
+      values_fill = 0
+    ) %>%
+    column_to_rownames("Site")
+
+  shannon <- diversity(comm_site, index = "shannon")
+  
+  simpson <- diversity(comm_site, index = "simpson")
+
+  richness <- specnumber(comm_site)
+
+  evenness <- shannon / log(richness)
+
+  data.frame(
+    Site = rownames(comm_site),
+    Richness = richness,
+    Shannon = shannon,
+    Evenness = evenness,
+    Simpson = simpson
+  )
+}
+```
+
+Run rarefaction
+
+```{r}
+alpha_site_all <- purrr::map_dfr(
+  1:1000,
+  function(i){
+
+    dat_i <- sample_equal_area(all_cover)
+
+    alpha_fun(dat_i) %>%
+      mutate(
+        Iteration = i
+      )
+
+  }
+)
+```
+
+```{r}
+alpha_summary <- alpha_site_all %>%
+  group_by(Site) %>%
+  summarise(
+    Richness_mean = mean(Richness),
+    Shannon_mean  = mean(Shannon),
+    Evenness_mean = mean(Evenness),
+    Simpson_mean = mean(Simpson),
+
+    Richness_sd = sd(Richness),
+    Shannon_sd  = sd(Shannon),
+    Evenness_sd = sd(Evenness),
+    Simpson_sd = sd(Simpson),
+    
+    .groups = "drop"
+  )
+```
+
+### Test difference among sites and transects nested within sites
+
+```{r}
+alpha_fun_trans <- function(dat){
+
+  comm_trans <- dat %>%
+    group_by(Site, Transect, Class) %>%
+    summarise(
+      Cover = sum(`Coverage (%)`),
+      .groups = "drop"
+    ) %>%
+    pivot_wider(
+      names_from = Class,
+      values_from = Cover,
+      values_fill = 0
+    )
+
+  meta <- comm_trans %>%
+    select(Site, Transect)
+
+  comm <- comm_trans %>%
+    select(-Site, -Transect) %>%
+    as.data.frame()
+
+  richness <- specnumber(comm)
+
+  shannon <- diversity(
+    comm,
+    index = "shannon"
+  )
+
+  simpson <- diversity(
+    comm,
+    index = "simpson"
+  )
+
+  evenness <- shannon / log(richness)
+
+  data.frame(
+    Site = meta$Site,
+    Transect = meta$Transect,
+    Richness = richness,
+    Shannon = shannon,
+    Evenness = evenness,
+    Simpson = simpson
+  )
+}
+```
+
+```{r}
+alpha_trans_all <- purrr::map_dfr(
+  1:1000,
+  function(i){
+
+    dat_i <- sample_equal_area(all_cover)
+
+    alpha_fun_trans(dat_i) %>%
+      mutate(
+        Iteration = i
+      )
+
+  }
+)
+```
+
+```{r}
+alpha_summary <- alpha_trans_all %>%
+  group_by(Site) %>%
+  summarise(
+    Richness_mean = mean(Richness),
+    Richness_sd   = sd(Richness),
+    Shannon_mean  = mean(Shannon),
+    Shannon_sd    = sd(Shannon),
+    Evenness_mean = mean(Evenness),
+    Evenness_sd   = sd(Evenness),
+    Simpson_mean  = mean(Simpson),
+    Simpson_sd    = sd(Simpson),
+    .groups = "drop"
+  )
+```
+
+```{r}
+alpha_trans_summary <- alpha_trans_all %>%
+  group_by(Site, Transect) %>%
+  summarise(
+    Richness_mean = mean(Richness),
+    Richness_sd   = sd(Richness),
+    Shannon_mean  = mean(Shannon),
+    Shannon_sd    = sd(Shannon),
+    Evenness_mean = mean(Evenness),
+    Evenness_sd   = sd(Evenness),
+    Simpson_mean  = mean(Simpson),
+    Simpson_sd    = sd(Simpson),
+    .groups = "drop"
+  )
+
+alpha_trans_summary
+```
+
+```{r}
+alpha_trans_mean <- alpha_trans_all %>%
+  group_by(Site, Transect) %>%
+  summarise(
+    Richness = mean(Richness),
+    Shannon = mean(Shannon),
+    Evenness = mean(Evenness),
+    Simpson = mean(Simpson),
+    .groups = "drop"
+  )
+
+str(alpha_trans_mean)
+```
+
+```{r}
+kruskal.test(
+  Richness ~ Site,
+  data = alpha_trans_mean
+)
+```
+
+```{r}
+index_cols <- colnames(alpha_trans_mean[,-c(1,2)]) 
+
+kw_results <- lapply(index_cols, function(idx){
+
+  form <- as.formula(
+    paste(idx, "~ Site")
+  )
+
+  kruskal.test(
+    form,
+    data = alpha_trans_mean
+  )
+
+})
+
+names(kw_results) <- index_cols
+```
+
+```{r}
+kw_summary <- purrr::map_dfr(
+  names(kw_results),
+  function(idx){
+
+    res <- kw_results[[idx]]
+
+    tibble::tibble(
+      Index = idx,
+      Chi_sq = unname(res$statistic),
+      p = res$p.value
+    )
+
+  }
+) %>%
+  mutate(
+    p_BH = p.adjust(p, method = "BH") #Benjamini and Hochberg (1995) ("BH" or its alias "fdr"
+  )
+
+kw_summary
+```
+
+### Plot indices
+
+```{r}
+site_order <- c(
+  "El Gat",
+  "Pota de Llop",
+  "Punta secca",
+  "Cala dei santi",
+  "Punta del faro",
+  "Gallinara"
+)
+
+index_order <- c(
+  "Richness",
+  "Shannon",
+  "Simpson",
+  "Evenness"
+)
+
+alpha_summary %<>%
+  mutate(Site = factor(Site, levels = site_order))
+```
+
+```{r}
+alpha_summary_long <- alpha_site_all %>%
+  pivot_longer(
+    cols = -c(Site, Iteration),
+    names_to = "Index",
+    values_to = "Value"
+  ) %>%
+  group_by(Site, Index) %>%
+  summarise(
+    Mean  = mean(Value),
+    SD    = sd(Value),
+    Lower = quantile(Value, 0.025),
+    Upper = quantile(Value, 0.975),
+    .groups = "drop"
+  )
+```
+
+```{r}
+carto_pal_12_prism <- carto_pal(12, "Prism")
+
+site_cols <- carto_pal_12_prism[c(2, 3, 1, 9, 6, 7)] # palette using
+
+alpha_summary_long %<>%
+  mutate(Site = factor(Site, levels = site_order))
+
+indices <- unique(alpha_summary_long$Index)
+
+index_labels <- c(
+  Richness = "Taxonomic richness",
+  Shannon = "Shannon diversity",
+  Evenness = "Pielou's evenness",
+  Simpson = "Simpson dominance"
+)
+
+alpha_pointrange_plots <- lapply(indices, function(idx){
+  
+  plot_data <- subset(alpha_summary_long, Index == idx)
+
+  idx_max <- max(plot_data$Upper, na.rm = TRUE)
+  idx_min <- min(plot_data$Lower, na.rm = TRUE)
+
+  ggplot(
+    plot_data,
+    aes(
+      x = Site,
+      y = Mean,
+      colour = Site
+    )
+  ) +
+
+    geom_pointrange(
+      aes(
+        ymin = Lower,
+        ymax = Upper
+      ),
+      linewidth = 0.8,
+      size = 0.4
+    ) +
+
+    geom_text(
+      aes(
+        label = round(Mean, 2),
+        y = Upper + 0.1 * max(Upper)
+      ),
+      fontface = "bold",
+      size = 4
+    ) +
+
+    scale_colour_manual(
+      values = carto_pal_12_prism[c(2, 3, 1, 9, 6, 7)]
+    ) +
+    
+    coord_cartesian(
+      ylim = c(idx_min *0.8, idx_max * 1.2)
+    ) +
+    
+    labs(
+      x = NULL,
+      y = index_labels[idx]
+    ) +
+
+    theme_bw() +
+
+    theme(
+      legend.position = "none",
+      axis.text.x = element_text(
+        angle = 45,
+        hjust = 1
+      )
+    )
+
+})
+
+names(alpha_pointrange_plots) <- indices
+```
+
+```{r}
+taxonomic_alpha_pointrange_plots <- 
+  alpha_pointrange_plots[[2]] + alpha_pointrange_plots[[3]] + 
+  alpha_pointrange_plots[[1]] + alpha_pointrange_plots[[4]]
+
+taxonomic_alpha_pointrange_plots
+```
+
+```{r, eval = F}
+ggsave(taxonomic_alpha_pointrange_plots,
+       filename = "taxonomic_alpha_pointrange_plots.png",
+       path = here("Output-Figures"),
+       dpi = 300, width = 10, height = 6)
+```
+
+```{r}
+index_order
+
+alpha_summary_long %<>%
+  mutate(Index = ordered(Index, levels  = index_order))
+
+point_range_facet_site <- 
+  ggplot(
+    subset(alpha_summary_long, 
+           alpha_summary_long$Index != "Richness"),
+    aes(
+      x = Index,
+      y = Mean,
+      colour = Site
+    )
+  ) +
+
+    geom_pointrange(
+      aes(
+        ymin = Lower,
+        ymax = Upper
+      ),
+      linewidth = 0.8,
+      size = 0.4
+    ) +
+
+    geom_text(
+      aes(
+        label = round(Mean, 2),
+        y = Upper + 0.1 * max(Upper)
+      ),
+      fontface = "bold",
+      size = 4
+    ) +
+  
+  facet_wrap2(
+    ~ Site,
+    nrow = 1,
+    strip = strip_themed(
+      background_x = elem_list_rect(fill = site_cols),
+      text_x = elem_list_text(
+        colour = rep("white", length(site_cols)),
+        face = rep("bold", length(site_cols),),
+        size = rep(14.6, length(site_cols),)
+      )
+    )
+  ) +
+
+    scale_colour_manual(
+      values = carto_pal_12_prism[c(2, 3, 1, 9, 6, 7)]
+    ) +
+  
+    labs(
+      x = NULL,
+      y = index_labels
+    ) +
+
+    theme_bw() +
+
+    theme(
+      legend.position = "none",
+      axis.text.x = element_text(
+        angle = 45,
+        hjust = 1
+      )
+    )
+
+point_range_facet_site
+```
+
+```{r}
+tax_indices_plot <- tax_indices %>%
+  pivot_longer(
+    cols = c(richness, Shannon, Simpson, Pielou),
+    names_to = "Index",
+    values_to = "Value"
+  ) %>%
+  mutate(Index = ordered(Index, levels = c("richness","Shannon", "Simpson", "Pielou")))
+```
+
+```{r}
+carto_pal_12_prism <- carto_pal(12, "Prism")
+
+site_cols <- carto_pal_12_prism[c(2, 3, 1, 9, 6, 7)] # palette using
+
+speciesn_site_barplot <- ggplot(subset(tax_indices_plot, 
+              tax_indices_plot$Index == "richness"), 
+              aes(x = Site, y = Value, fill = Site)) +
+  geom_col(width = 0.7) +
+  geom_text(aes(label = Value), 
+            hjust = 0.5, vjust = -0.5, size = 5.5,
+            ) +
+  scale_fill_manual(values = carto_pal_12_prism[c(2, 3, 1, 9, 6, 7)]) +
+  labs(x = NULL, y = "N. taxonomic units") +
+  ylim(0, max(tax_indices$richness) * 1.15) +
+  theme_bw() +
+  theme(legend.position = "none",
+        axis.text.x = element_blank(),
+        axis.ticks.x = element_blank())
+```
+
+Bar plot of taxonomic alpha diversity by site
+
+```{r}
+tax_indices_barplot <- ggplot(
+  subset(alpha_summary_long, alpha_summary_long$Index != "Richness"),
+  aes(x = Index, y = Mean)
+) +
+  geom_col(aes(fill = Site), width = 0.7) +
+  geom_text(aes(label = round(Mean,2)),
+            hjust = 0.5, 
+            vjust = -1, 
+            size = 5.5) +
+  
+  geom_errorbar(aes(ymin = Mean, ymax= Upper))+
+
+  facet_wrap2(
+    ~ Site,
+    nrow = 1,
+    strip = strip_themed(
+      background_x = elem_list_rect(fill = site_cols),
+      text_x = elem_list_text(
+        colour = rep("white", length(site_cols)),
+        face = rep("bold", length(site_cols),),
+        size = rep(14.6, length(site_cols),)
+      )
+    )
+  ) +
+
+  scale_fill_manual(values = site_cols) +
+
+  scale_x_discrete(
+    labels = c(
+      "Shannon" = "H'",
+      "Simpson" = "D",
+      "Evenness" = "J"
+    )
+  ) +
+
+  labs(x = NULL, y = "Index value") +
+  ylim(0, max(alpha_summary$Shannon_mean) * 1.25) +
+  theme_bw() +
+  theme(
+    axis.text.x = element_text(size = 18),
+    legend.position = "none"
+  )
+
+tax_indices_barplot
+```
+
+```{r}
+taxonomic_indices_barplot <- 
+  speciesn_site_barplot + tax_indices_barplot + 
+  plot_layout(nrow = 2, byrow = FALSE)
+
+taxonomic_indices_barplot
+```
+
+```{r, eval = F}
+ggsave(taxonomic_indices_barplot,
+       filename = "taxonomic_indices_barplot.png",
+       path = here("Output-Figures"),
+       dpi = 300, width = 10, height = 6)
+```
+
+## Rarefaction-by-area to 1 m²
+
+- Toscana 25 × 0.04 = 1.000 m² 
+- Catalunya 16 × 0.0625 = 1.000 m² 
+- Liguria 17 × 0.0588 = 0.9996 m²
+
+```{r}
+sample_equal_area_1m2 <- function(dat){
+
+  quadrats_keep <- dat %>%
+    distinct(Zone, Site, Transect, Photo_ID) %>%
+    group_by(Zone, Site) %>%
+    group_modify(~{
+
+      zone <- as.character(.y$Zone)
+
+      if(zone == "Catalunya") {
+
+        slice_sample(.x, n = 16)
+
+      } else if(zone == "Liguria") {
+
+        slice_sample(.x, n = 17)
+
+      } else {
+
+        slice_sample(.x, n = 25)
+
+      }
+
+    }) %>%
+    ungroup()
+
+  dat %>%
+    semi_join(
+      quadrats_keep,
+      by = c("Zone", "Site", "Transect", "Photo_ID")
+    )
+}
+```
+
+Generate one rarified dataset to check
+
+```{r}
+set.seed(7)
+
+all_cover_rarefied1m2 <- sample_equal_area_1m2(all_cover)
+```
+
+```{r}
+n_quadrats <- all_cover_rarefied1m2 %>%
+  group_by(Zone, Site, Transect) %>%
+  summarise(
+    Number_quadrat_transect = n_distinct(Photo_ID),
+    .groups = "drop"
+  )
+
+n_quadrats
+```
+
+Run rarefaction 
+
+```{r}
+alpha_site_all_1m2 <- purrr::map_dfr(
+  1:1000,
+  function(i){
+
+    dat_i <- sample_equal_area_1m2(all_cover)
+
+    alpha_fun(dat_i) %>%
+      mutate(
+        Iteration = i
+      )
+
+  }
+)
+```
+
+Alpha indices summary tables with mean values and sd
+
+```{r}
+alpha_summary_1m2 <- alpha_site_all_1m2 %>%
+  group_by(Site) %>%
+  summarise(
+    Richness_mean = mean(Richness),
+    Shannon_mean  = mean(Shannon),
+    Evenness_mean = mean(Evenness),
+    Simpson_mean = mean(Shannon),
+
+    Richness_sd = sd(Richness),
+    Shannon_sd  = sd(Shannon),
+    Evenness_sd = sd(Evenness),
+    Simpson_sd = sd(Shannon),
+
+    .groups = "drop"
+  )
+```
+
+# Session info
+
+```{r}
+sessionInfo()
+```
+
+# References
+
+```{r}
+library(report)
+report(sessionInfo())
+```

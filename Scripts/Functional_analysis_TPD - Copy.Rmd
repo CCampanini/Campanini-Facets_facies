@@ -1,0 +1,189 @@
+---
+title: "Functional Data analysis"
+author: "Claudia Campanini"
+date: '`r Sys.Date()`'
+output:
+  word_document:
+    toc: true
+  html_document:
+    toc: true
+    number_sections: true
+  pdf_document:
+    toc: true
+editor_options:
+  markdown:
+    wrap: 72
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = TRUE, tidy = "styler"
+)
+```
+
+# SETUP
+
+LOAD LIBRARIES FOR
+
+```{r load libraries for data wrangling}
+library(dplyr)
+library(magrittr) 
+library(stringr)
+library(tidyr)
+library(tibble)
+```
+
+```{r, show = F}
+library(here)
+library(ggplot2) # plotting
+library(readxl)   # to import excel data sets
+library(readxl) # read Excel
+```
+
+
+```{r}
+library(TPD)
+```
+
+# DATA PREPARATION
+
+Import community data (coverage by quadrat)
+
+```{r}
+cover_quad_scaled <-read.csv(here("Data","cover_quad_scaled.csv"))
+str(cover_quad_scaled)
+```
+
+Import trait matrix
+
+```{r import labels_group with taxonomic information}
+traits <-read_excel(here("Data","traits_compiled.xlsx"))
+str(traits)
+```
+
+
+Check for NAs in traits
+
+```{r}
+print("Count of missing values by column wise")
+sapply(traits, function(x) sum(is.na(x)))
+```
+
+Check for NAs in community
+
+```{r}
+print("Count of missing values by column wise")
+sapply(cover_quad_scaled, function(x) sum(is.na(x)))
+```
+
+Clean and assign variable type to each trait in the trait matrix
+
+```{r}
+traits %<>% 
+  # Assign trait category to each trait in the trait matrix
+  mutate(
+    across(c(Morphology,
+             Feeding, 
+             Photosyntetic.pigment,
+             Physical.defences), 
+           factor),
+    across(c(Maximum.longevity,
+             Solitary.colonial, 
+             Height,
+             Width,
+             Epibiosis,
+             Energetic.resource,
+             Age.at.reproduction,
+             Growth.rates),
+           ordered)
+  ) 
+
+traits %<>% as.data.frame(traits) %>%
+  rename(Class = Label)
+
+
+str(traits)
+```
+
+
+# FUNCTIONAL SPACE
+
+## Functional entities (FEs)
+
+Identify Functional Entities (FEs)
+
+```{r}
+Sp_FEs <- cover_quad_scaled %>% 
+  ungroup() %>% 
+  reframe(Class = as.character(unique(Class))) %>% 
+  left_join(traits[,1:13], by = "Class") %>% 
+  tidyr::unite("FE",2:13,sep ="", remove = F) %>% 
+  arrange(FE)
+
+print(paste("Number of functional entities FEs:",length(unique(Sp_FEs$FE))))
+```
+
+Create a matrix for functional entities
+
+```{r}
+FEs <- Sp_FEs %>%
+  select(-Class) %>% 
+  distinct(FE, .keep_all = T) %>%
+  arrange(FE) %>% 
+  tibble::column_to_rownames(var="FE")
+```
+
+
+```{r}
+gaw.groups <- gawdis(FEs, 
+              w.type = "equal",
+              groups.weight = T,
+              groups = c(1, 2, 3, 4, 5, 6, 7, 7, 7, 8, 9, 10)
+              )
+```
+## PCoA (Classical multidimensional scaling `cmdscale`)
+
+Build the multidimensional functional space using PCoA on the Gower
+dissimilarity matrix with grouping Four axes were retained according to
+the quality.fspaces results
+
+```{r}
+fit <- cmdscale(gaw.groups, 
+                eig= TRUE,
+                k = 4)
+str(fit)
+
+# Extract species coordinates in the four-dimensional functional space
+FEs_4D_coord <-(fit$points)
+colnames(FEs_4D_coord) <- c("PCoA1","PCoA2","PCoA3","PCoA4")
+head(FEs_4D_coord)
+```
+```{r}
+traits_pcoa <- as.data.frame(
+  fit$points
+)
+
+colnames(traits_pcoa) <-
+  c("PCoA1","PCoA2","PCoA3","PCoA4")
+```
+
+```{r}
+TPDs_result <- TPDs(
+  species = rownames(traits_pcoa),
+  traits = traits_pcoa
+)
+```
+
+
+# Session info
+
+```{r}
+sessionInfo()
+```
+
+# References
+
+```{r}
+library(report)
+report(sessionInfo())
+```

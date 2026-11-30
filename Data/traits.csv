@@ -1,0 +1,205 @@
+Species,Morphology,Solitary.colonial,Maximum.longevity,Height,Width,Epibiosis,Energetic.resource,Photosyntetic.pigment,Feeding,Age.at.reproduction,Growth.rates,Physicial.defences
+Acanthella acuta,k,2,4,3,3,3,3,a,c,3,3,b
+Acrosymphyton purpuriferum,f,1,3,2,2,3,1,d,a,2,4,d
+Adeonella calveti,g,2,4,4,4,2,3,a,b,3,3,e
+Agelas oroides,k,2,5,4,4,3,3,a,c,3,3,b
+Aglaophenia sp,c,2,1,1,1,2,3,a,b,1,5,a
+Alcyonium acaule,l,2,5,3,3,3,3,a,d,5,1,c
+Alcyonium coralloides,i,2,4,2,2,2,3,a,d,4,2,c
+Algal turf,c,2,2,1,3,2,1,f,a,2,5,a
+Amphiroa rubra,f,1,3,2,2,3,1,d,a,2,4,d
+Antennella siliquosa,c,2,1,1,1,2,3,a,b,1,5,a
+Anemonia viridis,h,1,5,3,4,3,2,g,d,3,3,e
+Aplidium conicum,b,2,3,2,3,2,3,a,c,3,3,a
+Aplidium fuscum,b,2,3,2,3,2,3,a,c,3,3,a
+Aplidium sp,b,2,3,2,3,2,3,a,c,3,3,a
+Aplysina cavernicola,k,2,5,4,4,3,3,a,c,3,3,b
+Axinella damicornis,k,2,4,3,3,3,3,a,c,3,3,b
+Axinella polypoides,l,2,4,5,5,3,3,a,c,3,3,b
+Axinella verrucosa,l,2,4,3,3,3,3,a,c,3,3,b
+Bivalvia,a,1,4,2,2,2,3,a,c,4,3,e
+Bare substrate,None,0,0,0,0,0,0,None,None,0,0,None
+Beania magellanica,g,2,4,2,2,3,3,a,b,3,3,e
+Brown macroalgae erect no id,e,1,2,3,2,2,1,c,a,2,5,a
+Brown turf algae,c,2,2,1,3,2,1,c,a,2,5,a
+Bryopsis type,c,1,2,2,2,2,1,b,a,2,5,a
+Caberea boryi,g,2,3,1,1,2,3,a,b,2,3,e
+Caberea dichotoma,g,2,3,1,1,2,3,a,b,2,3,e
+Cacospongia scalaris type,i,2,4,2,4,2,3,a,c,3,3,b
+Caryophyllia inornata,h,1,5,2,2,3,3,a,d,3,1,e
+Caryophyllia sp Corynactis viridis,h,1,4,2,2,3,3,a,d,3,1,e
+Caulerpacylindracea,d,2,3,3,3,2,1,b,a,2,5,a
+Cellaria sp,g,2,3,1,1,2,3,a,b,2,3,e
+Cellepora pumicosa,g,2,3,1,1,2,3,a,b,2,3,e
+Celleporina sp,g,2,3,1,1,2,3,a,b,2,3,e
+Chartella sp,g,2,4,4,4,2,3,a,b,3,3,e
+Chartella tenella,g,2,4,4,4,2,3,a,b,3,3,e
+Chondria type,c,1,2,2,2,2,1,b,a,2,5,a
+Chondrosia reniformis,k,2,5,4,4,3,3,a,c,3,3,b
+Clathrina clathrus,k,2,4,2,3,3,3,a,c,3,4,c
+Clathrina coriacea,k,2,4,2,3,3,3,a,c,3,4,c
+Clavelina dellavallei,j,2,2,2,2,3,3,a,c,2,4,a
+Clavelina lepadiformis,j,2,2,2,2,3,3,a,c,2,4,a
+Clavelina oblonga,j,2,2,2,2,3,3,a,c,2,4,a
+Clavularia crassa,g,2,4,1,1,2,3,a,d,4,2,c
+Cliona sp,a,2,4,1,3,3,2,g,c,3,2,b
+Cliona viridis,a,2,4,1,3,3,2,g,c,3,2,b
+Cliona schmidtii,a,2,4,1,3,3,2,g,c,3,2,b
+Codium bursa,k,1,4,4,4,3,1,b,a,3,2,a
+Contarinia squamariae,e,1,3,2,2,3,1,d,a,2,4,d
+Corallina elongata,f,1,3,2,2,3,1,d,a,2,4,d
+Corallium rubrum,l,2,5,4,4,3,3,a,d,5,1,c
+Corallium rubrum transplanted,l,2,5,4,4,3,3,a,d,5,1,c
+Cornularia cornucopiae,g,2,4,1,1,2,3,a,d,4,2,c
+Corticium candelabrum,i,2,4,2,3,2,3,a,c,3,3,b
+Corynactis viridis,h,1,4,2,2,3,3,a,d,3,1,e
+Crambe crambe,b,2,4,1,5,2,3,a,c,3,3,b
+Crella pulvinar,b,2,4,1,5,2,3,a,c,3,3,b
+Crisia sp,g,2,3,1,1,2,3,a,b,2,3,e
+Cystodytes dellechiajei,b,2,3,2,3,2,3,a,c,3,3,a
+Dead Encrusting corallinacea no id,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+Dead Poriferan,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+Dead black massive Poriferan,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+Dead calcareus algae,b,1,1,1,1,1,3,a,h,1,5,a
+Dead decomposing,b,2,1,1,1,1,3,a,h,1,5,a
+Dead sponge bryozoan,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+Dendroxea lenis,b,2,4,1,5,2,3,a,c,3,3,b
+Dentiporella sardonica,g,2,3,2,2,2,3,a,b,3,3,e
+Detritic sediment,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+Dictyopteris membranacea,e,1,2,3,2,2,1,c,a,2,5,a
+Dictyopteris type,e,1,2,3,2,2,1,c,a,2,5,a
+Dictyota dichotoma var intrincata,e,1,2,3,2,2,1,c,a,2,5,a
+Dictyota sp,e,1,2,3,2,2,1,c,a,2,5,a
+Dictyotales,e,1,2,3,2,2,1,c,a,2,5,a
+Didemnidae,b,2,3,1,1,2,3,a,c,3,3,a
+Didemnum fulgens,b,2,3,2,3,2,3,a,c,3,3,a
+Didemnum vexillum,b,2,3,2,3,2,3,a,c,3,3,a
+Diplastrella bistellata,b,2,4,1,5,2,3,a,c,3,3,b
+Diplosoma spongiforme,b,2,3,2,3,2,3,a,c,3,3,a
+Disporella hispida,b,2,4,1,2,2,3,a,b,3,3,e
+Dynamena Laomedea type,c,2,1,1,1,2,3,a,b,1,5,a
+Dysidea avara,i,2,4,2,3,3,3,a,c,3,3,b
+Dysidea fragilis,b,2,4,2,3,3,3,a,c,3,3,b
+Encrusting Briozoa no id,b,2,4,1,4,2,3,a,b,2,3,e
+Encrusting Briozoa no id Green,b,2,4,1,4,2,3,a,b,2,3,e
+Encrusting Briozoa no id Orange,b,2,4,1,4,2,3,a,b,2,3,e
+Encrusting calcareous no id,b,1,4,1,4,3,1,d,a,2,3,e
+Encrusting corallinacea no id,b,1,4,1,4,3,1,d,a,2,3,e
+Epizoanthus cerianthus type,g,2,4,2,3,2,3,a,d,3,4,a
+Epizoanthus arenaceus,g,2,4,2,3,2,3,a,d,3,4,a
+Erect corallinacea no id,f,1,3,2,2,3,1,d,a,2,4,d
+Erythroglossum Rodriguezella type,e,1,2,2,2,2,1,d,a,2,5,a
+Erythroglossum sandrianum,e,1,2,2,2,2,1,d,a,2,5,a
+Eudendrium sp,c,2,1,1,1,2,3,a,b,1,5,a
+Eunicella cavolinii,l,2,5,5,5,3,3,a,d,5,3,c
+Fasciospongia cavernosa,b,2,4,1,3,2,3,a,c,3,3,b
+Filamentous red algae,c,1,1,2,2,2,1,d,a,1,5,a
+Filamentous red algae falkenbergia type,c,1,1,2,2,2,1,d,a,1,5,a
+Filograna implexa Salamacina dysteri,b,2,2,1,2,1,3,a,b,2,4,e
+Flabellia petiolata,d,2,3,3,3,2,1,b,a,3,3,d
+Green macroalgae erect no id,e,1,2,3,2,2,1,b,a,2,5,a
+Green turf algae,c,2,2,1,3,2,1,b,a,2,5,a
+Gregarinidra gregaria,b,2,4,1,4,2,3,a,b,2,3,e
+Halecium halecium,c,2,1,1,1,2,3,a,b,1,5,a
+Haliclona fulva,i,2,4,2,3,2,3,a,c,3,3,b
+Haliclona mucosa,i,2,5,3,3,2,3,a,c,3,3,b
+Haliclona mediterranea,i,2,5,3,3,2,3,a,c,3,3,b
+Halimeda tuna,d,2,4,3,2,2,1,b,a,3,3,d
+Haliptilon virgatum,f,1,3,2,2,3,1,d,a,2,4,d
+Halocynthia papillosa,j,1,3,3,3,3,3,a,c,2,3,a
+Hemimycale columella,i,2,4,2,3,3,3,a,c,3,3,b
+Hexadella pruvoti,b,2,4,1,5,2,3,a,c,3,3,b
+Hexadella racovitzai,b,2,4,1,5,2,3,a,c,3,3,b
+Hexadella topsenti,b,2,4,1,5,2,3,a,c,3,3,b
+Hildebrandia rubra,b,1,4,1,4,3,1,d,a,2,3,e
+Hole shadows,None,0,0,0,0,0,0,None,None,0,0,None
+Hoplangia durotrix,g,2,5,2,3,3,3,a,d,3,2,e
+Hydrozoa turf,c,2,1,1,1,2,3,a,b,1,5,a
+Hymedesmia sp type,b,2,4,1,5,2,3,a,c,3,3,b
+Idmidronea sp,g,2,3,1,1,2,3,a,b,2,3,e
+Idmidronea sp Crisia sp,g,2,3,1,1,2,3,a,b,2,3,e
+Invertebrate mixture thin sponges layers,b,2,4,1,3,2,3,a,c,3,3,b
+Ircinia dendroides,k,2,5,4,4,3,3,a,c,3,3,b
+Ircinia oros,k,2,5,4,4,3,3,a,c,3,3,b
+Ircinia oros type Massive black,k,2,5,4,4,3,3,a,c,3,3,b
+Ircinia variabilis,k,2,5,4,4,3,2,e,c,3,3,b
+Laurencia sp,f,1,3,3,3,2,1,d,a,2,4,d
+Leptopsammia pruvoti,h,1,5,2,2,3,3,a,d,3,2,e
+Leptosammia pruvoti,h,1,5,2,2,3,3,a,d,3,2,e
+Liagora sp,f,1,3,2,2,3,1,d,a,2,4,d
+Lichenophora radiata,b,2,4,1,2,2,3,a,b,3,3,e
+Lithophyllum frondosum,b,1,4,3,3,2,1,d,a,2,4,e
+Lithophyllum incrustans,b,1,4,2,3,2,1,d,a,2,4,e
+Lithophyllum stictiforme,b,1,4,2,3,2,1,d,a,2,4,e
+Lima lima,a,1,4,2,2,2,3,a,c,4,3,e
+Madracis pharensis,i,2,5,1,3,3,2,e,d,3,2,e
+Margaretta cereoides,g,2,3,1,1,2,3,a,b,2,3,e
+Mesophyllum alternans,b,1,4,2,3,2,1,d,a,2,4,e
+Mesophyllum expansum,b,1,4,3,3,2,1,d,a,2,4,e
+Microporella verrucosa,l,2,4,2,2,3,3,a,b,3,1,e
+Miniacina mineacea,g,2,3,1,1,2,3,a,b,2,3,e
+Mixture.complex,c,2,1,1,1,2,2,f,e,1,5,f
+Myriapora truncata,l,2,4,3,3,3,3,a,b,3,1,e
+Nolella stipata,g,2,3,1,1,2,3,a,b,2,3,e
+Oscarella sp,i,2,4,2,3,2,3,a,c,3,3,b
+Other polychaeta,b,1,2,1,1,2,3,a,b,2,3,e
+Other sponge 1 black massive,k,2,5,4,4,3,3,a,c,3,3,b
+Other sponge 2 black encrusting,b,2,4,1,3,2,3,a,c,3,3,b
+Other sponge 3 orange encrusting,b,2,4,1,3,2,3,a,c,3,3,b
+Other sponge 4 yellow encrusting,b,2,4,1,3,2,3,a,c,3,3,b
+Other sponge 5 grey white emcrusting,b,2,4,1,3,2,3,a,c,3,3,b
+Other sponge 6 grey white massive,k,2,5,4,4,3,3,a,c,3,3,b
+Other sponge encrusting green,b,2,4,1,3,2,3,a,c,3,3,b
+Other sponge encrusting red,b,2,4,1,3,2,3,a,c,3,3,b
+Padina pavonica,e,1,2,3,2,2,1,c,a,2,5,a
+Palmophyllum crassum,b,1,4,1,3,2,1,b,a,2,4,a
+Paramuricea clavata,l,2,5,5,5,3,3,a,d,5,3,c
+Parazoanthus axinellae,g,2,4,2,3,2,3,a,d,3,4,a
+Pentapora fascialis,g,2,4,3,4,2,3,a,b,3,3,e
+Petrosia ficiformis,i,2,5,3,5,3,2,e,c,3,1,c
+Peyssonnelia sp,b,1,4,2,3,2,1,d,a,2,4,e
+Peyssonnelia squamarina,b,1,4,2,3,2,1,d,a,2,4,e
+Peyssonnelia rubra,b,1,4,2,3,2,1,d,a,2,4,e
+Phorbas tenacior,b,2,4,1,5,2,3,a,c,3,3,b
+Phorbas topsenti,b,2,4,1,5,2,3,a,c,3,3,b
+Plakina sp,b,2,4,1,3,2,3,a,c,3,3,b
+Platoma cyclocolpum,e,1,2,2,2,2,1,d,a,2,5,a
+Pleraplysilla spinifera,i,2,4,2,3,3,3,a,c,3,3,b
+Pleraplysilla spinifera Dysidea fragilis,i,2,4,2,3,3,3,a,c,3,3,b
+Polycitor Pseudodistoma_type,b,2,3,2,3,2,3,a,c,3,3,a
+Prosuberites longispinus,b,2,4,1,3,2,3,a,c,3,3,b
+Protula sp Serpula vermicularis,b,1,3,1,2,2,3,a,b,2,3,e
+Putty Ivegor,b,2,3,1,4,2,2,f,e,2,4,f
+Pycnoclavella nana,b,2,2,1,1,2,3,a,c,2,5,a
+Pycnoclavella sp,b,2,2,1,1,2,3,a,c,2,5,a
+Raspaciona aculeata,b,2,4,1,3,2,3,a,c,3,3,b
+Red encrusting algae,b,1,4,1,4,3,1,d,a,2,3,e
+Red laminar algae n id,e,1,2,2,2,2,1,d,a,2,5,a
+Red macroalgae erect no id,f,1,3,2,2,3,1,d,a,2,4,d
+Red macroalgae laminar no id,e,1,2,2,2,2,1,d,a,2,5,a
+Red turf algae,c,2,2,1,3,2,1,d,a,2,4,a
+Reteporella grimaldii,g,2,4,3,3,3,3,a,b,3,3,e
+Reteporella mediterranea,g,2,4,2,2,3,3,a,b,3,3,e
+Rhodymenia ardissonei,e,1,2,2,2,2,1,d,a,2,5,a
+Sargassum type,l,1,3,4,2,3,1,c,a,2,5,a
+Scalarispongia scalaris,k,2,5,4,4,3,3,a,c,3,3,b
+Schizomavella linearis,b,2,4,1,2,2,3,a,b,3,3,e
+Schizomavella mamillata,b,2,4,1,2,2,3,a,b,3,3,e
+Schizomavella sanguinia,b,2,4,1,2,2,3,a,b,3,3,e
+Schizomavella sp,b,2,4,1,2,2,3,a,b,3,3,e
+Schizoretepora serratimargo,g,2,4,2,3,2,3,a,b,3,3,e
+Scrupocellaria sp,g,2,3,1,1,2,3,a,b,2,3,e
+Serpulidae,b,1,2,1,1,2,3,a,b,2,3,e
+Smittina cervicornis,g,2,4,2,3,2,3,a,b,3,3,e
+Smittoidea sp,b,2,4,1,2,2,3,a,b,3,3,e
+Sphaerococcus coronopifolius,f,1,3,4,3,2,1,d,a,2,4,d
+Spirastrella cunctatrix,b,2,4,1,5,2,3,a,c,3,3,b
+Spongia virgultosa,b,2,4,1,3,2,3,a,c,3,3,b
+Spongosorites intrincatus,b,2,4,1,3,2,3,a,c,3,3,b
+Sycon raphanus,g,2,4,2,1,2,3,a,c,3,3,b
+Terpios granulosus,b,2,4,1,3,2,3,a,c,3,3,b
+Turbicellepora sp,b,2,4,1,2,2,3,a,b,3,3,e
+Valonia macrophysa,k,1,3,2,2,2,1,b,a,2,3,a
+Valonia utricularis,k,1,3,2,2,2,1,b,a,2,3,a
+Womersleyella type,c,1,1,2,2,2,1,d,a,1,5,a
+Zanardinia typus,b,1,4,1,3,2,1,c,a,2,4,a
