@@ -1,0 +1,29 @@
+eventID	parentEventID	eventRemarks	eventDate	minimumDepthInMeters	maximumDepthInMeters	eventDurationValue	eventDurationUnit	verbatimEventDate	verbatimEventTime	reportedWeather	reportedExtremeConditions
+CorFacies		Project									
+CorFacies_Catalonia	CorFacies	Expedition									
+CorFacies_Catalonia_2025_06_18_EG	CorFacies_Catalonia	Survey	2025-06-18	32	38					sunny, calm waters	No
+CorFacies_Catalonia_2025_06_18_EG1	CorFacies_Catalonia_2025_06_18_EG	Transect									
+CorFacies_Catalonia_2025_06_18_EG2	CorFacies_Catalonia_2025_06_18_EG	Transect									
+CorFacies_Catalonia_2025_06_18_EG3	CorFacies_Catalonia_2025_06_18_EG	Transect									
+CorFacies_Catalonia_2025_06_25_PL	CorFacies_Catalonia	Survey	2025-06-25	32	38					sunny, calm waters	No
+CorFacies_Catalonia_2025_06_25_PL1	CorFacies_Catalonia_2025_06_25_PL	Transect									
+CorFacies_Catalonia_2025_06_25_PL2	CorFacies_Catalonia_2025_06_25_PL	Transect									
+CorFacies_Catalonia_2025_06_25_PL3	CorFacies_Catalonia_2025_06_25_PL	Transect									
+CorFacies_Tuscany	CorFacies	Expedition									
+CorFacies_Tuscany_2025_08_04_CS	CorFacies_Tuscany	Survey	2025-08-04	32	38					sunny, calm waters	No
+CorFacies_Tuscany_2025_08_04_CS1	CorFacies_Tuscany_2025_08_04_CS	Transect									
+CorFacies_Tuscany_2025_08_04_CS2	CorFacies_Tuscany_2025_08_04_CS	Transect									
+CorFacies_Tuscany_2025_08_04_CS3	CorFacies_Tuscany_2025_08_04_CS	Transect									
+CorFacies_Tuscany_2025_08_05_PS	CorFacies_Tuscany	Survey	2025-08-05	32	38					sunny, calm waters	No
+CorFacies_Tuscany_2025_08_05_PS1	CorFacies_Tuscany_2025_08_05_PS	Transect									
+CorFacies_Tuscany_2025_08_05_PS2	CorFacies_Tuscany_2025_08_05_PS	Transect									
+CorFacies_Tuscany_2025_08_05_PS3	CorFacies_Tuscany_2025_08_05_PS	Transect									
+CorFacies_Liguria	CorFacies	Expedition									
+CorFacies_Liguria_2026_04_20_PF	CorFacies_Liguria	Survey	2026-04-20	32	38					drizzling, calm waters	No
+CorFacies_Liguria_2026_04_20_PF1	CorFacies_Liguria_2026_04_20_PF	Transect									
+CorFacies_Liguria_2026_04_20_PF2	CorFacies_Liguria_2026_04_20_PF	Transect									
+CorFacies_Liguria_2026_04_20_PF3	CorFacies_Liguria_2026_04_20_PF	Transect									
+CorFacies_Liguria_2026_04_21_GA	CorFacies_Liguria	Survey	21/04/2026	32	38					cloudy, calm waters	No
+CorFacies_Liguria_2026_04_21_GA1	CorFacies_Liguria_2026_04_21_GA	Transect									
+CorFacies_Liguria_2026_04_21_GA2	CorFacies_Liguria_2026_04_21_GA	Transect									
+CorFacies_Liguria_2026_04_21_GA3	CorFacies_Liguria_2026_04_21_GA	Transect									

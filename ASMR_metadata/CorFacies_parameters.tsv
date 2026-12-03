@@ -1,0 +1,3 @@
+eventID	parentEventID	protocolID	inSituAbioticParametersCollected	inSituAbioticParametersAnalyzed	exSituAbioticParametersAnalyzed	bioEcoParameters	EssentialClimateVariables	EssentialBiodiversityVariables	EssentialOceanVariables	ecosystemServicesName	ecosystemServicesScheme
+CorFacies		VideotransectCorFacies	Not collected	Not collected	Not collected	Abundance | Density | Size	Not collected	Species abundances | Morphology	Benthic invertebrates abundance & distribution	Not collected	Not applicable
+CorFacies		PhotoquadratCorFacies	Not collected	Not collected	Not collected	Cover | Trait diversity	Not collected	Community abundance | Taxonomic/phylogenetic diversity | Trait diversity	Benthic invertebrates abundance & distribution	Not collected	Not applicable

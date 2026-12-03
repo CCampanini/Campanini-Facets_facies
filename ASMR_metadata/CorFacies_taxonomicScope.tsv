@@ -1,0 +1,3 @@
+eventID	parentEventID	protocolID	targetTaxonomicScope	excludedTaxonomicScope	taxonCompletenessProtocols	taxonCompletenessReported	isTaxonomicScopeFullyReported	isAbsenceReported	absentTaxa	hasNonTargetTaxa	nonTargetTaxa	areNonTargetTaxaFullyReported
+CorFacies		VideotransectCorFacies	Not applicable	Not applicable	Not applicable	Not applicable		FALSE	Not applicable	Not applicable	Not applicable	FALSE
+CorFacies		PhotoquadratCorFacies	Not applicable	Not applicable	Not applicable	Not applicable		FALSE	Not applicable	Not applicable	Not applicable	FALSE
