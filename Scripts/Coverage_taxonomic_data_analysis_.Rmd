@@ -445,7 +445,7 @@ library(officer)
 
 taxon_list_ft <- flextable(
   taxon_list_site_formatted %>%
-    select(-Label_display, -Font)
+    select(-Label_display)
 )
 
 taxon_rows <- which(
@@ -1626,7 +1626,9 @@ structured_community <- grouped_merged_avg_cov_transect %>%
     "Hacelia attenuata", # Vagile taxon
     "Fish", # Vagile taxon
     "Bonellidae", # Vagile taxon
-    "Gastropoda" # Vagile taxon
+    "Gastropoda", # Vagile taxon
+    "Mucilage", # Vagile taxon
+    "Dead gorgonian" # Vagile taxon
   )) %>%
   filter(`Group name` != "Algal turf")
 ```
